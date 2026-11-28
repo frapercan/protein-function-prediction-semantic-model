@@ -3,17 +3,19 @@
 # literature ladder, with the names the author accepted on 2026-11-28; version 0.2 places the rungs
 # of the ladder (their order, their display position and their family), with the rung cards, the
 # names and the values he accepted the same day, and the code names of the ladder's third implementation
-# batch, which he accepted in bulk that evening. See README.md, "Status".
+# batch, which he accepted in bulk that evening; version 0.2.1 records the rest of that batch's code names,
+# accepted in bulk the same evening. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.0
+version: 0.2.1
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
   whose names he accepted on 2026-11-28; and the sixteen rungs of the ladder, each a concept card with
   its order, its display position and, but for the reading of an arm, the family of its method,
   accepted the same day. It also records the code names of the ladder's third implementation batch,
-  accepted the same evening.
+  accepted the same evening. Version 0.2.1 records the rest of that batch's code names (method codes,
+  recipe keys, record vocabulary, fields, store layout), accepted in bulk the same evening.
 concepts:
 - id: go_term
   status: candidate
@@ -482,6 +484,9 @@ concepts:
   - where: PROTEA, accepted names
     names:
     - channel_mask
+  - where: PROTEA third batch, accepted API fields
+    names:
+    - 'evidence_channels'
   naming_conflict: >-
     In the notes a channel is an embedding dimension; absent from the user interface and the glossary.
 - id: target_population
@@ -547,6 +552,9 @@ concepts:
   - where: protea-contracts, accepted names
     names:
     - donor_set_id
+  - where: PROTEA third batch, accepted API fields
+    names:
+    - 'donor_set'
   naming_conflict: Donors, reference and bank are mixed up; the counts are typed in two ways.
 - id: bank
   status: candidate
@@ -623,6 +631,9 @@ concepts:
   - where: laboratory
     names:
     - receta
+  - where: PROTEA third batch, accepted store layout
+    names:
+    - 'method-evidence/<method>/<window>/<sha256>.parquet'
   naming_conflict: The panel uses its own ids; recipe names parameters and the October method.
 - id: method_family
   status: candidate
@@ -783,6 +794,12 @@ concepts:
     names:
     - Mapa de familias
     - Mapa de temas
+  - where: PROTEA third batch, accepted record vocabulary
+    names:
+    - 'rows_past_rank_100'
+  - where: PROTEA third batch, accepted recipe keys
+    names:
+    - 'floor'
   naming_conflict: The panel names it after its units; the docs are silent; its ADRs are unmerged.
   ladder_order: 160
   ladder_position: 12a
@@ -1085,6 +1102,9 @@ concepts:
   - where: ladder design
     names:
     - recipe + signatures
+  - where: PROTEA third batch, accepted web labels
+    names:
+    - 'recipe channels + mirror channel'
 - id: donor_admission_route
   status: accepted
   label_en: donor admission route
@@ -1232,6 +1252,10 @@ concepts:
   - where: ladder design
     names:
     - tau*_c
+  - where: PROTEA third batch, accepted names
+    names:
+    - 'declared_thresholds'
+    - 'model_weights'
 - id: transport_diagnostic
   status: accepted
   label_en: transport diagnostic
@@ -1273,6 +1297,12 @@ concepts:
     names:
     - read_operating_point
     - evaluation_operating_point
+  - where: PROTEA third batch, accepted columns of evaluation_operating_point
+    names:
+    - 'cells'
+    - 't0_category_disagreement'
+    - 'strata_uri'
+    - 'strata_sha256'
 - id: simultaneous_intervals
   status: accepted
   label_en: simultaneous intervals
@@ -1622,6 +1652,33 @@ concepts:
   - where: calibration vocabulary
     names:
     - prior
+  - where: PROTEA third batch, accepted method codes
+    names:
+    - 'term-frequency-lafa-direct'
+    - 'term-frequency-propagated-reviewed-experimental'
+    - 'term-frequency-propagated-experimental'
+  - where: PROTEA third batch, accepted recipe keys
+    names:
+    - 'literal'
+    - 'rows'
+    - 'cap'
+    - 'floor'
+  - where: PROTEA third batch, accepted record vocabulary
+    names:
+    - 'denominators'
+    - 'branch'
+    - 'root_counts'
+    - 'proteins_per_aspect'
+    - 'root_direct_proteins'
+    - 'proteins_with_a_row'
+    - 'proteins_with_a_term'
+    - 'capped'
+    - 'threshold_proteins'
+    - 'terms_below_the_floor'
+    - 'root_proteins'
+    - 'proteins'
+    - 'denominator'
+    - 'population_sha256'
   ladder_order: 10
   ladder_position: '0'
   method_family: explainable-units
@@ -1646,6 +1703,15 @@ concepts:
   - where: calibration vocabulary
     names:
     - own_annotations
+  - where: PROTEA third batch, accepted method codes
+    names:
+    - 'own-annotations-recipe-channels'
+    - 'own-annotations-<channel words>'
+    - 'reviewed-field'
+    - '-lafa'
+  - where: PROTEA third batch, accepted record vocabulary
+    names:
+    - 'channel_bits'
   ladder_order: 20
   ladder_position: '1'
   method_family: explainable-units
@@ -1666,6 +1732,9 @@ concepts:
     names:
     - run_homology_transfer
     - top_hit_identity
+  - where: PROTEA third batch, accepted method codes
+    names:
+    - 'homology-top-hit'
   ladder_order: 30
   ladder_position: 2a
   method_family: explainable-units
@@ -1695,6 +1764,61 @@ concepts:
   - where: calibration vocabulary
     names:
     - homology_vote
+  - where: PROTEA third batch, accepted method codes
+    names:
+    - 'homology-bits'
+    - 'homology-bits-identity'
+    - '-local'
+    - '-global'
+    - '-same-aspect'
+    - '-top-<n>'
+    - '-by-sequence'
+  - where: PROTEA third batch, accepted recipe keys
+    names:
+    - 'formula'
+    - 'twins'
+    - 'search'
+  - where: PROTEA third batch, accepted pin roles
+    names:
+    - 'homology-table'
+    - 'homology-self-scores'
+  - where: PROTEA third batch, accepted fields
+    names:
+    - 'scores_dir'
+    - 'homology_self_scores_id'
+  - where: PROTEA third batch, accepted record vocabulary
+    names:
+    - 'targets_scored'
+    - 'hits_read'
+    - 'donors_with_a_state'
+    - 'voted'
+    - 'without_self_score'
+    - 'targets_with_twins_without_self_score'
+    - 'target_sequences_without_self_score'
+    - 'numerator'
+    - 'denominator'
+    - 'voters'
+    - 'voters_carrying'
+    - 'best_donor'
+    - 'best_donor_md5'
+    - 'best_fident'
+    - 'best_alnlen'
+    - 'best_evalue'
+    - 'best_is_twin'
+    - 'total_weight'
+    - 'without_self_score_examples'
+    - 'union'
+  - where: PROTEA third batch, accepted stage vocabulary
+    names:
+    - 'align'
+    - 'check'
+    - 'SAMPLE=full'
+    - 'self-scores.parquet'
+    - 'self-scores.json'
+  - where: PROTEA third batch, accepted store layout
+    names:
+    - 'homology-self-scores/<cut>/<manifest sha256>/'
+    - 'homology-self-scores-<cut>'
   ladder_order: 40
   ladder_position: 2b
   method_family: explainable-units
@@ -1719,6 +1843,11 @@ concepts:
   - where: calibration vocabulary
     names:
     - nearest_neighbour
+  - where: PROTEA third batch, accepted arm identity values
+    names:
+    - 'donor set <id8>'
+    - 'channels <a+b>'
+    - 'self-excluded-after-retrieval'
   ladder_order: 50
   ladder_position: '3'
   method_family: embedding-reranker
@@ -1810,6 +1939,54 @@ concepts:
     names:
     - SF-JEPA
     - tramos
+  - where: PROTEA third batch, accepted values
+    names:
+    - 'jepa-segments'
+  - where: PROTEA third batch, accepted bank manifest keys
+    names:
+    - 'own_encoder'
+    - 'training_record_sha256'
+    - 'max_segments'
+    - 'over_max_segments'
+  - where: PROTEA third batch, accepted training record keys
+    names:
+    - 'arm'
+    - 'encoder'
+    - 'initial_encoder'
+    - 'config_id'
+    - 'corpus'
+    - 'two_or_more_segments'
+    - 'pool'
+    - 'held_out'
+    - 'plan'
+    - 'plan_minutes'
+    - 'tokens_per_batch'
+    - 'tokens_per_step'
+    - 'weight_decay'
+    - 'betas'
+    - 'gradient_clip'
+    - 'warmup_share'
+    - 'final_share'
+    - 'momentum'
+    - 'hidden_share'
+    - 'width'
+    - 'eval_minutes'
+    - 'progress'
+    - 'spent_seconds'
+    - 'tokens_per_second'
+    - 'held_out_curve'
+    - 'gpu_peak_gb'
+  - where: PROTEA third batch, accepted stage vocabulary
+    names:
+    - 'train'
+    - 'sample'
+    - 'vectors'
+    - 'encoder.npz'
+    - 'initial-encoder.npz'
+    - 'own-encoder.json'
+    - 'state.pt'
+    - 'metrics.jsonl'
+    - 'stopped'
   ladder_order: 170
   ladder_position: 12b
   method_family: world-model

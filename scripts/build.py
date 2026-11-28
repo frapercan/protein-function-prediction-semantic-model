@@ -98,6 +98,11 @@ def skos_turtle(model: dict) -> str:
 
 
 #: The slots that place a rung card in the literature ladder.
+def markdown_text(text: str) -> str:
+    """A name or an example as Markdown shows it: an angle bracket is text, not a tag."""
+    return text.replace("<", "\\<")
+
+
 RUNG_SLOTS = ("ladder_order", "ladder_position", "method_family")
 
 
@@ -152,11 +157,14 @@ def glossary(model: dict) -> str:
         if c.get("values"):
             lines.append("- **Values:** " + ", ".join(f"`{v}`" for v in c["values"]))
         if c.get("examples"):
-            lines.append("- **Examples:** " + "; ".join(e.replace("<", "\\<") for e in c["examples"]))
+            lines.append("- **Examples:** " + "; ".join(markdown_text(e) for e in c["examples"]))
         if c.get("external_match"):
             lines.append(f"- **Outside the project:** {c['external_match']}")
         lines += ["", c["definition_en"], ""]
-        uses = "; ".join(f"{u['where']}: {', '.join(u['names'])}" for u in c.get("current_names", []))
+        uses = "; ".join(
+            f"{u['where']}: {', '.join(markdown_text(n) for n in u['names'])}"
+            for u in c.get("current_names", [])
+        )
         if uses:
             lines += [f"Names today: {uses}.", ""]
     return "\n".join(lines)
