@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2, under review.
+Version 0.2.1, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -36,6 +36,12 @@ Version 0.2, under review.
   transform), `delivered_reading` (coverage guarantee), `homology_self_scores` with its columns
   `scores_uri`, `scores_sha256` and `queries_without_self_score` (homology vote), `channel_mask`
   (evidence channel), and the count map's method code suffixes `-accession` and `-grid`.
+- Version 0.2.1 records the rest of the third batch's code names, which the author accepted in
+  bulk the same evening, as current names on the cards they belong to, each entry saying what
+  kind of name it is: the method codes of term frequency, own annotations and homology, the
+  recipe keys, the pin roles, the fields, the record vocabulary of the written counts, the
+  evidence files and the manifests, the segment encoder's bank and training record keys, the
+  stage vocabulary, the store layout, and the window page's and the web's names.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
