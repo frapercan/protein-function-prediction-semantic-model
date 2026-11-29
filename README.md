@@ -56,15 +56,17 @@ Version 0.2.3, under review.
 - Version 0.2.3, accepted by the author on 2026-11-29, adds the file stage, a new accepted card:
   a step of the platform that runs away from the server on files only, which every cluster job
   runs (the cut photo, the homology table, the banks and the segment encoder), with the names of
-  its module and of its metered copy. It records the code's spellings of the segment encoder's
-  train arguments (`PLAN_MINUTES`, `WALL_MINUTES`) and of the extract's optional ones
-  (`UNIREF_INNER`, `UNIREF_XML`), and states in the segment encoder's definition that it is
-  pretrained for each instance on a UniRef50 release before the cut and only optionally
-  fine-tuned on the photos' members (ADR-D67, decision 3). The filtered UniRef50 extract is its
-  lines everywhere: `--lines-record`, `--lines-sha256` and `uniref50.lines` retire
-  `--extract-record`, `--extract-sha256` and `uniref50.extract`. The old spellings of the renames
-  of version 0.2.1 that no current name still uses are retired on their cards (homology vote,
-  segment encoder).
+  its module, its metered copy and its one-job-per-folder lock. It records the code's spellings
+  of the segment encoder's train arguments (`PLAN_MINUTES`, `WALL_MINUTES`) and of the extract's
+  optional ones (`UNIREF_INNER`, `UNIREF_XML`), and states in the segment encoder's definition
+  that it is pretrained for each instance on a UniRef50 release before the cut and only
+  optionally fine-tuned on the photos' members (ADR-D67, decision 3). The filtered UniRef50
+  extract is its lines everywhere: `--lines-record`, `--lines-sha256` and `uniref50.lines` retire
+  `--extract-record`, `--extract-sha256` and `uniref50.extract`. A last round of fixes adds the
+  lines' counts, their uncompressed sha256 and their compressor, the sizes a sample was asked
+  for, the extract mode's arguments and side files, and the measured sample's folder. The old
+  spellings of the renames of version 0.2.1 that no current name still uses are retired on their
+  cards (homology vote, segment encoder).
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

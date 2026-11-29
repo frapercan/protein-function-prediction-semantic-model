@@ -22,8 +22,9 @@ description: >-
   sources, record keys, stage scripts, arguments and files, the lexicon bank's pilot), accepted in bulk
   on 2026-11-28 and 2026-11-29, with the two spellings they replaced as retired names. Version 0.2.3
   adds the file stage, states the segment encoder's pretraining in its definition, names the UniRef50
-  extract its lines everywhere and retires the old spellings of the renames of version 0.2.1 that no
-  current name still uses, as the author accepted on 2026-11-29.
+  extract its lines everywhere, records the names of a last round of fixes to them and retires the old
+  spellings of the renames of version 0.2.1 that no current name still uses, as the author accepted on
+  2026-11-29.
 concepts:
 - id: go_term
   status: candidate
@@ -2083,6 +2084,7 @@ concepts:
     - 'training.lock'
     - 'encoder.npz.partial'
     - 'own-encoder.json.partial'
+    - 'sample-<run>'
   - where: PROTEA third batch, accepted corpus sources
     names:
     - 'photo-members'
@@ -2128,6 +2130,7 @@ concepts:
     - 'iter_representatives'
     - 'Uniref50Refused'
     - 'uniref50_stream'
+    - 'uniref50.LINE_PREFIXES'
   - where: PROTEA third batch, accepted stage scripts and runbook
     names:
     - 'deploy/cluster/uniref50_extract.sh'
@@ -2139,6 +2142,16 @@ concepts:
     - 'archive'
     - 'extract'
     - 'lines'
+  - where: PROTEA third batch, accepted arguments of uniref50_stream extract
+    names:
+    - 'ARCHIVE'
+    - 'MD5'
+    - 'MD5_FILE'
+    - 'INNER'
+    - 'XML'
+    - 'FILTER'
+    - 'LINES'
+    - 'STEM'
   - where: PROTEA third batch, accepted arguments of uniref50_extract.sh
     names:
     - 'PYTHON'
@@ -2176,6 +2189,9 @@ concepts:
     - '<lines>.partial'
     - '<lines>.stream-md5'
     - '<lines>.stream-sha256'
+    - '<stem>.line-counts'
+    - '<stem>.uncompressed-sha256'
+    - '<stem>.compressor'
   - where: PROTEA third batch, accepted columns of accessions.parquet
     names:
     - 'accession'
@@ -2204,6 +2220,8 @@ concepts:
     - 'uniref50.lines'
     - 'record'
     - 'record_sha256'
+    - 'line_counts'
+    - 'requested'
   - where: PROTEA third batch, accepted keys of the lines' record
     names:
     - 'pass'
@@ -2218,6 +2236,9 @@ concepts:
     - 'file'
     - 'bytes'
     - 'sha256'
+    - 'uncompressed_sha256'
+    - 'compressor'
+    - 'line_counts'
     - 'seconds'
     - 'revision'
     - 'host'
@@ -2276,6 +2297,7 @@ concepts:
     - 'protea.core.file_stage'
     - 'file_stage.metered_copy'
     - 'PROGRESS_SECONDS'
+    - 'file_stage.one_job_at_a_time'
   - where: PROTEA third batch, accepted environment variables
     names:
     - 'PROGRESS_SECONDS'
@@ -2288,3 +2310,5 @@ concepts:
     - '--progress-seconds'
     - '--md5'
     - '--sha256'
+    - '--count-lines-starting'
+    - '--line-counts'
