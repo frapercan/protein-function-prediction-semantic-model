@@ -78,7 +78,12 @@ Version 0.2.4, under review.
   positive or a negative row in some outer fold's training folds is coarsened inside its
   sub-source's cell (its nearest band, then its channel with the routes pooled, then the whole
   cell) before any category step, and that step joins the same sub-source's whole cell in the
-  category the author's rule allows.
+  category the author's rule allows. It also records the accepted names that code uses and the
+  model did not hold yet: those of the ladder design's names table (the fit's inputs, the
+  calibrator `isotonic`, the merge rule `adjacent_out_of_fold_brier`, the identity, the fold
+  keys, the identity gate's four rules, the method gate, an applied set's inputs and the source
+  kinds) and the eight choices the ladder declaration's confirmations name, among them
+  `calibration_identity`.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
