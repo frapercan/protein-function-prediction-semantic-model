@@ -523,7 +523,10 @@ protein_function_prediction:recipe_channels a skos:Concept ;
 
 protein_function_prediction:regime_calibration a skos:Concept ;
     skos:definition "Rung 7: an isotonic map per calibration stratum that turns each source's scores into probabilities, fitted out of fold on the benchmark pairs of the fitting windows, with its merges chosen by nested selection."@en ;
-    skos:hiddenLabel "parity_check" ;
+    skos:hiddenLabel "fit_windows",
+        "fold_digest",
+        "out_of_fold",
+        "parity_check" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "regime calibration"@en,
         "calibración por régimen"@es ;

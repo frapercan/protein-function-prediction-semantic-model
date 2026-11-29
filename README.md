@@ -83,11 +83,16 @@ Version 0.2.4, under review.
   calibrator `isotonic`, the merge rule `adjacent_out_of_fold_brier`, the identity, the fold
   keys, the identity gate's four rules, the method gate, an applied set's inputs and the source
   kinds) and the eight choices the ladder declaration's confirmations name, among them
-  `calibration_identity`. Last, it lists the words the same code's surfaces carry that no
-  accepted list holds: its payload fields, result keys, record, artifact and store keys, job
-  events, pin roles, method codes, values and error codes. They stand on their cards under
-  entries marked pending, beside one word of PROTEA #1329 (`flat_grid`), until the author
-  accepts or renames them; once he does, their entries say accepted.
+  `calibration_identity`. Last, it records names addendum 4, which the author accepted in bulk
+  on 2026-11-29 ("Perfect. Yes to the list of names"). It holds the words the same code's
+  surfaces carry that no accepted list held: its payload fields, result keys, record, artifact
+  and store keys, job events, pin roles, method codes, values and error codes. It also holds
+  one word of PROTEA #1329, `flat_grid`. Six of these words take the spellings he accepted
+  with it: `fitting_windows`, `fold_assignment_digest`, `out_of_fold_artifact`, the out-of-fold
+  artifact's column `accession`, the identity gate's payload field `sub_sources`, and the
+  pick's `gains_by_cell`. `fit_windows`, `fold_digest` and `out_of_fold` are retired on the
+  regime calibration card. `protein`, `sources` and `gains` are not retired, because other
+  surfaces still use them.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
