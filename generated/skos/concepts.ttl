@@ -6,6 +6,7 @@
 
 protein_function_prediction:adoption_rule a skos:Concept ;
     skos:definition "An arm replaces its reference in the recipe when some cell is resolved in its favour by the simultaneous intervals with an estimated gain of at least 0.01, and no cell is resolved against it (the author, 2026-11-27). The family is always the nine cells; a verdict never deletes an arm."@en ;
+    skos:hiddenLabel "SELECTION_READ_ROLES" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "adoption rule"@en,
         "regla de adopción"@es ;
@@ -60,6 +61,13 @@ protein_function_prediction:benchmark_pairs a skos:Concept ;
 
 protein_function_prediction:calibrated_maximum a skos:Concept ;
     skos:definition "Rung 8, the identity gate: for each GO term, the maximum over a protein's calibrated sub-sources, recalibrated per cell out of fold and restored to the hierarchy, with the winner and the runner-up recorded. Three comparators from the literature are read against it."@en ;
+    skos:hiddenLabel "GateFeatures",
+        "gate_features",
+        "gate_of",
+        "no_runner_up",
+        "protea/core/operations/_calibration_gate.py",
+        "recipe.sources",
+        "with_gate" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "calibrated maximum"@en,
         "máximo calibrado"@es ;
@@ -70,7 +78,8 @@ protein_function_prediction:calibrated_maximum a skos:Concept ;
     protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:calibration_stratum a skos:Concept ;
-    skos:definition "The unit in which regime calibration fits one map: t0 category and aspect, sub-source, channel, admission route and identity band. A stratum without a positive or a negative row in some fold merges into the same sub-source's stratum of the adjacent category, and the merge is logged."@en ;
+    skos:definition "The unit in which regime calibration fits one map: t0 category and aspect, sub-source, channel, admission route and identity band. Adjacent bands, then routes, then channels merge where one pooled map is no worse out of fold. A stratum without a positive or a negative row in some outer fold's training folds is first coarsened inside its sub-source's cell: into its nearest band in the same channel and route, else into its channel with the routes pooled, else into the whole cell. Only a cell that is degenerate as one stratum joins the same sub-source's whole cell in another category (no knowledge toward limited; limited toward no knowledge, then partial; partial toward limited), and a cell that no direction can take is refused. Every merge is logged (the author, 2026-11-29)."@en ;
+    skos:hiddenLabel "protea/core/calibration/strata.py" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "calibration stratum"@en,
         "estrato de calibración"@es ;
@@ -143,6 +152,7 @@ protein_function_prediction:decision_record a skos:Concept ;
 
 protein_function_prediction:declared_threshold a skos:Concept ;
     skos:definition "The per-cell threshold of an arm, fixed before the selection window is read: the grid argmax of F on the pooled out-of-fold calibrated scores of the fitting windows."@en ;
+    skos:hiddenLabel "pinned_weights" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "declared threshold"@en,
         "umbral declarado"@es ;
@@ -240,6 +250,8 @@ protein_function_prediction:go_term a skos:Concept ;
 
 protein_function_prediction:hierarchy_restoration a skos:Concept ;
     skos:definition "After a fitted map, every GO term takes the maximum of its own score and those of its predicted descendants under the window's t0 graph, before the evaluator's four-decimal rendering and the grid, so that the evaluator's fill propagation and a maximum propagation give the same result."@en ;
+    skos:hiddenLabel "restored_output",
+        "restored_window_scores" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "hierarchy restoration"@en,
         "restauración de la jerarquía"@es ;
@@ -249,7 +261,8 @@ protein_function_prediction:hierarchy_restoration a skos:Concept ;
 
 protein_function_prediction:homology_vote a skos:Concept ;
     skos:definition "Rung 2b: a vote over all of a target's hits in the cut's homology table, each GO term scored by the bit score times the identity of the hits that carry it, over those of all the hits; its variants change the rule, the denominator, a cap on the hits and how twins are counted."@en ;
-    skos:hiddenLabel "left_out_without_a_self_score",
+    skos:hiddenLabel "HOMOLOGY_KIND",
+        "left_out_without_a_self_score",
         "self_scores_id",
         "target_sequences_without_a_self_score",
         "targets_with_twins_left_out",
@@ -267,6 +280,9 @@ protein_function_prediction:homology_vote a skos:Concept ;
 
 protein_function_prediction:information_accretion_table a skos:Concept ;
     skos:definition "A weight per GO term, computed per corpus and evidence regime and identified by its sha256 (ADR-D46)."@en ;
+    skos:hiddenLabel "FitContext.accretion",
+        "MaximumContext.accretion",
+        "accretion_sets" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "information accretion table"@en,
         "tabla de acreción de información"@es ;
@@ -367,6 +383,7 @@ protein_function_prediction:mirror_channel a skos:Concept ;
 
 protein_function_prediction:nearest_neighbour a skos:Concept ;
     skos:definition "Rung 3: the GO terms of a target's nearest neighbours in a protein language model's space, among the donors the declared pool admits at the cut, the target itself excluded by accession. Its literal variants reproduce FANTASIA, LAFA's ProtT5 search and the CAFA5 search; the mirror arm adds the signature channel."@en ;
+    skos:hiddenLabel "NEIGHBOUR_KIND" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "nearest neighbour"@en,
         "vecino más cercano"@es ;
@@ -418,6 +435,7 @@ protein_function_prediction:operating_point_reading a skos:Concept ;
 
 protein_function_prediction:out_of_fold_artifact a skos:Concept ;
     skos:definition "The scores a fitted level gives the rows of the fitting windows from the fold models that did not see them, kept with the level's weights; the levels above it read these scores, never the level's own fit."@en ;
+    skos:hiddenLabel "refuse_foreign_input" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "out-of-fold artifact"@en,
         "artefacto fuera de pliegue"@es ;
@@ -505,6 +523,10 @@ protein_function_prediction:recipe_channels a skos:Concept ;
 
 protein_function_prediction:regime_calibration a skos:Concept ;
     skos:definition "Rung 7: an isotonic map per calibration stratum that turns each source's scores into probabilities, fitted out of fold on the benchmark pairs of the fitting windows, with its merges chosen by nested selection."@en ;
+    skos:hiddenLabel "fit_windows",
+        "fold_digest",
+        "out_of_fold",
+        "parity_check" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "regime calibration"@en,
         "calibración por régimen"@es ;
@@ -668,6 +690,7 @@ protein_function_prediction:supervised_head a skos:Concept ;
 
 protein_function_prediction:t0_category a skos:Concept ;
     skos:definition "The knowledge category a method may use, decided from the protein's closed t0 experimental state alone, under the t0 rules for NOT rows and remapping: PK in an aspect where that state has a GO term, LK where it has one only in another aspect, NK otherwise. It never reads t1 or the window's truth; its disagreements with the evaluator's category are counted per window."@en ;
+    skos:hiddenLabel "KnownTerms" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "t0 category"@en,
         "categoría en t0"@es ;
@@ -745,6 +768,7 @@ protein_function_prediction:weighted_f_measures a skos:Concept ;
 
 protein_function_prediction:window_role a skos:Concept ;
     skos:definition "The use a study allows for a window: fitting, selection, or the single read already spent."@en ;
+    skos:hiddenLabel "SELECTION_ROLE" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "window role"@en,
         "papel de ventana"@es ;
@@ -769,7 +793,7 @@ protein_function_prediction:window_truth a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.3" ;
+    dcterms:hasVersion "0.2.4" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
