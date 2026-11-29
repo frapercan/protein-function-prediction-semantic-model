@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.2, under review.
+Version 0.2.3, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -53,6 +53,18 @@ Version 0.2.2, under review.
   the cut alone, their records and the writers every bank shares. The two spellings the fixes
   replaced, `--archive-md5` and `<dir>.stream-md5`, are the segment encoder's retired names. The
   file stage's metered copy has no card, so its names are not recorded yet.
+- Version 0.2.3, accepted by the author on 2026-11-29, adds the file stage, a new accepted card:
+  a step of the platform that runs away from the server on files only, which every cluster job
+  runs (the cut photo, the homology table, the banks and the segment encoder), with the names of
+  its module and of its metered copy. It records the code's spellings of the segment encoder's
+  train arguments (`PLAN_MINUTES`, `WALL_MINUTES`) and of the extract's optional ones
+  (`UNIREF_INNER`, `UNIREF_XML`), and states in the segment encoder's definition that it is
+  pretrained for each instance on a UniRef50 release before the cut and only optionally
+  fine-tuned on the photos' members (ADR-D67, decision 3). The filtered UniRef50 extract is its
+  lines everywhere: `--lines-record`, `--lines-sha256` and `uniref50.lines` retire
+  `--extract-record`, `--extract-sha256` and `uniref50.extract`. The old spellings of the renames
+  of version 0.2.1 that no current name still uses are retired on their cards (homology vote,
+  segment encoder).
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

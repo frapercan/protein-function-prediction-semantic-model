@@ -199,6 +199,19 @@ protein_function_prediction:exploration a skos:Concept ;
     protein_function_prediction_schema:status "candidate" ;
     protein_function_prediction_schema:top_category "activity" .
 
+protein_function_prediction:file_stage a skos:Concept ;
+    skos:definition "A step of the platform that runs away from the server, on files only and with no database: it checks the digests of what it reads, records the digests of what it writes, and prints its success line only when every step succeeded. Every cluster job runs one: the measure and the build of a cut photo, the homology table of a cut and its self scores, the banks, and the training and the vectors of the segment encoder, with the UniRef50 sample it is pretrained on."@en ;
+    skos:example "cut_photo_build.sh: the build of a cut photo",
+        "embedding_bank.sh and lexicon_bank.sh: the banks",
+        "homology_build.sh: the homology table of a cut",
+        "homology_self_scores.sh: the self scores of the homology vote",
+        "own_encoder_bank.sh: the segment encoder" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "file stage"@en,
+        "etapa de ficheros"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "activity" .
+
 protein_function_prediction:fitting_window_image_of_the_adoption_rule a skos:Concept ;
     skos:definition "How a choice among several declared candidates is picked, on the out-of-fold readings of the fitting windows: candidates that lose 0.01 or more in some cell are out; then the most cells gaining 0.01 or more, the largest smallest gain and the declared order decide. When no candidate gains 0.01 in a cell, the reference stays."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -236,6 +249,12 @@ protein_function_prediction:hierarchy_restoration a skos:Concept ;
 
 protein_function_prediction:homology_vote a skos:Concept ;
     skos:definition "Rung 2b: a vote over all of a target's hits in the cut's homology table, each GO term scored by the bit score times the identity of the hits that carry it, over those of all the hits; its variants change the rule, the denominator, a cap on the hits and how twins are counted."@en ;
+    skos:hiddenLabel "left_out_without_a_self_score",
+        "self_scores_id",
+        "target_sequences_without_a_self_score",
+        "targets_with_twins_left_out",
+        "unscored",
+        "unscored_examples" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "homology vote"@en,
         "voto por homología"@es ;
@@ -529,10 +548,15 @@ protein_function_prediction:search_space_transform a skos:Concept ;
     protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:segment_encoder a skos:Concept ;
-    skos:definition "Rung 12b: a label-free encoder of protein segments, trained on the member sequences of the instance's photos, whose vectors are searched as a protein language model's are. Each trained encoder is one embedding configuration, named after the sha256 of its weights."@en ;
+    skos:definition "Rung 12b: the platform's own label-free encoder of protein segments (jepa-segments), pretrained for each instance on a UniRef50 release before its cut (UniRef50 2022_03 for instance 211) and, as a declared variant, optionally fine-tuned afterwards on the member sequences of the instance's photos; its vectors are searched as a protein language model's are. Each trained encoder is one embedding configuration, named after the sha256 of its weights."@en ;
     skos:example "jepa-segments/<sha256 of the encoder weights>" ;
     skos:hiddenLabel "--archive-md5",
-        "<dir>.stream-md5" ;
+        "--extract-record",
+        "--extract-sha256",
+        "<dir>.stream-md5",
+        "read_on_their_first_segments",
+        "segments_read",
+        "uniref50.extract" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "segment encoder"@en,
         "codificador de segmentos"@es ;
@@ -745,7 +769,7 @@ protein_function_prediction:window_truth a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.2" ;
+    dcterms:hasVersion "0.2.3" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
@@ -769,6 +793,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:evaluation_window,
         protein_function_prediction:evidence_channel,
         protein_function_prediction:exploration,
+        protein_function_prediction:file_stage,
         protein_function_prediction:fitting_window_image_of_the_adoption_rule,
         protein_function_prediction:frame,
         protein_function_prediction:go_term,

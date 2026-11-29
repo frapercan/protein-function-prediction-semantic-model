@@ -5,10 +5,11 @@
 # names and the values he accepted the same day, and the code names of the ladder's third implementation
 # batch, which he accepted in bulk that evening; version 0.2.1 records the rest of that batch's code names,
 # accepted in bulk the same evening; version 0.2.2 records the names of the own segment encoder's pretraining,
-# accepted in bulk on 2026-11-28 and 2026-11-29. See README.md, "Status".
+# accepted in bulk on 2026-11-28 and 2026-11-29; version 0.2.3 adds the file stage and settles the spellings
+# the author accepted on 2026-11-29. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.2
+version: 0.2.3
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -19,7 +20,10 @@ description: >-
   recipe keys, record vocabulary, fields, store layout), accepted in bulk the same evening. Version 0.2.2
   records the names of the own segment encoder's pretraining on a declared UniRef50 sample (corpus
   sources, record keys, stage scripts, arguments and files, the lexicon bank's pilot), accepted in bulk
-  on 2026-11-28 and 2026-11-29, with the two spellings they replaced as retired names.
+  on 2026-11-28 and 2026-11-29, with the two spellings they replaced as retired names. Version 0.2.3
+  adds the file stage, states the segment encoder's pretraining in its definition, names the UniRef50
+  extract its lines everywhere and retires the old spellings of the renames of version 0.2.1 that no
+  current name still uses, as the author accepted on 2026-11-29.
 concepts:
 - id: go_term
   status: candidate
@@ -1873,6 +1877,13 @@ concepts:
     names:
     - 'homology-self-scores/<cut>/<manifest sha256>/'
     - 'homology-self-scores-<cut>'
+  deprecated_names:
+  - 'self_scores_id'
+  - 'left_out_without_a_self_score'
+  - 'targets_with_twins_left_out'
+  - 'target_sequences_without_a_self_score'
+  - 'unscored'
+  - 'unscored_examples'
   ladder_order: 40
   ladder_position: 2b
   method_family: explainable-units
@@ -1980,9 +1991,11 @@ concepts:
   canonical_name: segment encoder
   top_category: method
   definition_en: >-
-    Rung 12b: a label-free encoder of protein segments, trained on the member sequences of the
-    instance's photos, whose vectors are searched as a protein language model's are. Each trained
-    encoder is one embedding configuration, named after the sha256 of its weights.
+    Rung 12b: the platform's own label-free encoder of protein segments (jepa-segments), pretrained
+    for each instance on a UniRef50 release before its cut (UniRef50 2022_03 for instance 211) and,
+    as a declared variant, optionally fine-tuned afterwards on the member sequences of the instance's
+    photos; its vectors are searched as a protein language model's are. Each trained encoder is one
+    embedding configuration, named after the sha256 of its weights.
   examples:
   - jepa-segments/<sha256 of the encoder weights>
   current_names:
@@ -2093,6 +2106,8 @@ concepts:
   - where: PROTEA third batch, accepted arguments of own_encoder_bank.sh
     names:
     - 'CORPUS'
+    - 'PLAN_MINUTES'
+    - 'WALL_MINUTES'
     - 'INITIAL_ENCODER_DIR'
   - where: PROTEA third batch, accepted training flags
     names:
@@ -2133,6 +2148,8 @@ concepts:
     - 'UNIREF_MD5'
     - 'LINES'
     - 'REVISION'
+    - 'UNIREF_INNER'
+    - 'UNIREF_XML'
   - where: PROTEA third batch, accepted arguments of uniref50_prepare.sh
     names:
     - 'LINES'
@@ -2141,8 +2158,8 @@ concepts:
     - 'all'
   - where: PROTEA third batch, accepted UniRef50 sample flags
     names:
-    - '--extract-record'
-    - '--extract-sha256'
+    - '--lines-record'
+    - '--lines-sha256'
     - '--progress-seconds'
   - where: PROTEA third batch, accepted success lines
     names:
@@ -2184,10 +2201,10 @@ concepts:
     - 'sha256'
     - 'repeated_sequences'
     - 'repeated_examples'
-    - 'uniref50.extract'
+    - 'uniref50.lines'
     - 'record'
     - 'record_sha256'
-  - where: PROTEA third batch, accepted keys of the extract's record
+  - where: PROTEA third batch, accepted keys of the lines' record
     names:
     - 'pass'
     - 'release'
@@ -2224,6 +2241,50 @@ concepts:
   deprecated_names:
   - '--archive-md5'
   - '<dir>.stream-md5'
+  - '--extract-record'
+  - '--extract-sha256'
+  - 'uniref50.extract'
+  - 'segments_read'
+  - 'read_on_their_first_segments'
   ladder_order: 170
   ladder_position: 12b
   method_family: world-model
+# Version 0.2.3: the file stage, a concept the author accepted on 2026-11-29.
+- id: file_stage
+  status: accepted
+  label_en: file stage
+  label_es: etapa de ficheros
+  candidate_names:
+  - file stage
+  canonical_name: file stage
+  top_category: activity
+  definition_en: >-
+    A step of the platform that runs away from the server, on files only and with no database: it
+    checks the digests of what it reads, records the digests of what it writes, and prints its
+    success line only when every step succeeded. Every cluster job runs one: the measure and the
+    build of a cut photo, the homology table of a cut and its self scores, the banks, and the
+    training and the vectors of the segment encoder, with the UniRef50 sample it is pretrained on.
+  examples:
+  - 'cut_photo_build.sh: the build of a cut photo'
+  - 'homology_build.sh: the homology table of a cut'
+  - 'homology_self_scores.sh: the self scores of the homology vote'
+  - 'embedding_bank.sh and lexicon_bank.sh: the banks'
+  - 'own_encoder_bank.sh: the segment encoder'
+  current_names:
+  - where: PROTEA third batch, accepted code names
+    names:
+    - 'protea.core.file_stage'
+    - 'file_stage.metered_copy'
+    - 'PROGRESS_SECONDS'
+  - where: PROTEA third batch, accepted environment variables
+    names:
+    - 'PROGRESS_SECONDS'
+  - where: PROTEA third batch, accepted commands
+    names:
+    - 'python -m protea.core.file_stage metered-copy'
+  - where: PROTEA third batch, accepted flags of metered-copy
+    names:
+    - '--label'
+    - '--progress-seconds'
+    - '--md5'
+    - '--sha256'
