@@ -35,7 +35,7 @@ Names today: ORM: annotation_set; docs: annotation snapshot, reference set; glos
 
 One evaluated configuration within an exploration; never a family nor a method.
 
-Names today: ADR-D60: arm; ingestion: register an arm; laboratory: 189 brazos; user interface: arms stratified; PROTEA, accepted keys of an applied set's meta: input_identities, input_sets; PROTEA calibration and identity gate, accepted code names: window_fields.prediction_set_row, refuse_other_arms.
+Names today: ADR-D60: arm; ingestion: register an arm; laboratory: 189 brazos; user interface: arms stratified; PROTEA, accepted keys of an applied set's meta: input_identities, input_sets; PROTEA calibration and identity gate, accepted code names: window_fields.prediction_set_row, refuse_other_arms; PROTEA calibration and identity gate, pending error codes: WindowArmsDiffer.
 
 ## aspect
 
@@ -47,7 +47,7 @@ Names today: ADR-D60: arm; ingestion: register an arm; laboratory: 189 brazos; u
 
 A branch of GO: biological process, molecular function or cellular component, the Gene Ontology's own namespace names.
 
-Names today: code: Aspect; PROTEA codes: P, F, C; glossary: namespaces BPO, MFO, CCO; overview: branches; panel: proceso, función, componente.
+Names today: code: Aspect; PROTEA codes: P, F, C; glossary: namespaces BPO, MFO, CCO; overview: branches; panel: proceso, función, componente; PROTEA calibration and identity gate, pending values: BPO.
 
 ## bank
 
@@ -69,6 +69,8 @@ Names today: ORM: embedding_bank, lexicon_bank; ADR-D60: reference bank; laborat
 
 The (protein, aspect) pairs of a window's NK, LK and PK buckets: the pairs the evaluator averages over, since a target is scored only in the aspects where it gained GO terms. Every fit reads only these pairs.
 
+Names today: PROTEA calibration and identity gate, pending keys of a fitting window's record: evaluation_set_id, pairs_without_a_candidate.
+
 ## calibrated maximum
 
 - **Identifier:** `calibrated_maximum` (accepted)
@@ -78,7 +80,7 @@ The (protein, aspect) pairs of a window's NK, LK and PK buckets: the pairs the e
 
 Rung 8, the identity gate: for each GO term, the maximum over a protein's calibrated sub-sources, recalibrated per cell out of fold and restored to the hierarchy, with the winner and the runner-up recorded. Three comparators from the literature are read against it.
 
-Names today: PROTEA, accepted names: fit_calibrated_maximum, apply_calibrated_maximum, calibrated_maximum; PROTEA, accepted values of rule: calibrated_maximum, identity_weighted_mix, homology_then_neighbour_cascade, convex_mix_per_aspect; PROTEA calibration and identity gate, accepted keys of the fit's document: recipe.sub_sources, labels_by_kind, runner_up_shares, no_runner_up_shares; PROTEA calibration and identity gate, accepted code names: ComparatorFeatures, comparator_features, with_features, homology_input, arm_donors, top_global_identities; PROTEA calibration and identity gate, accepted modules: protea/core/operations/_comparator_features.py.
+Names today: PROTEA, accepted names: fit_calibrated_maximum, apply_calibrated_maximum, calibrated_maximum; PROTEA, accepted values of rule: calibrated_maximum, identity_weighted_mix, homology_then_neighbour_cascade, convex_mix_per_aspect; PROTEA calibration and identity gate, accepted keys of the fit's document: recipe.sub_sources, labels_by_kind, runner_up_shares, no_runner_up_shares; PROTEA calibration and identity gate, accepted code names: ComparatorFeatures, comparator_features, with_features, homology_input, arm_donors, top_global_identities; PROTEA calibration and identity gate, accepted modules: protea/core/operations/_comparator_features.py; PROTEA calibration and identity gate, pending keys of the fit's result: weights_id, method_id; PROTEA calibration and identity gate, pending keys of the apply's result: prediction_set_id, skipped; PROTEA calibration and identity gate, pending keys of the applies' written counts: rows_combined; PROTEA calibration and identity gate, pending keys of the fit's record: combination, alphas, shift_per_cell, mean_before, mean_after, winner_shares, cell_maps; PROTEA calibration and identity gate, pending job events: fit_calibrated_maximum.done, apply_calibrated_maximum.done; PROTEA calibration and identity gate, pending method codes: calibrated-maximum-\<12 hex of the content digest>.
 
 ## calibration stratum
 
@@ -88,7 +90,7 @@ Names today: PROTEA, accepted names: fit_calibrated_maximum, apply_calibrated_ma
 
 The unit in which regime calibration fits one map: t0 category and aspect, sub-source, channel, admission route and identity band. Adjacent bands, then routes, then channels merge where one pooled map is no worse out of fold. A stratum without a positive or a negative row in some outer fold's training folds is first coarsened inside its sub-source's cell: into its nearest band in the same channel and route, else into its channel with the routes pooled, else into the whole cell. Only a cell that is degenerate as one stratum joins the same sub-source's whole cell in another category (no knowledge toward limited; limited toward no knowledge, then partial; partial toward limited), and a cell that no direction can take is refused. Every merge is logged (the author, 2026-11-29).
 
-Names today: PROTEA, accepted names: cell, source, channel, route, identity_band; PROTEA calibration and identity gate, accepted modules: protea/core/calibration/calibration_stratum.py; PROTEA calibration and identity gate, accepted values of route: no_donor; PROTEA calibration and identity gate, accepted merge levels: forced_band, forced_route, forced_channel; PROTEA calibration and identity gate, accepted code names: MERGE_DIRECTIONS, FORCED_LEVELS, UnmergeableStratum.
+Names today: PROTEA, accepted names: cell, source, channel, route, identity_band; PROTEA calibration and identity gate, accepted modules: protea/core/calibration/calibration_stratum.py; PROTEA calibration and identity gate, accepted values of route: no_donor; PROTEA calibration and identity gate, accepted merge levels: forced_band, forced_route, forced_channel; PROTEA calibration and identity gate, accepted code names: MERGE_DIRECTIONS, FORCED_LEVELS, UnmergeableStratum; PROTEA calibration and identity gate, pending keys of the merge log: merges, level, node, joined, out_of_fold_squared_error_separate, out_of_fold_squared_error_pooled; PROTEA calibration and identity gate, pending values: *; PROTEA calibration and identity gate, pending values of identity_band (beside <=30 and 30-60 on the stratum card): none, 60-90, >90; PROTEA calibration and identity gate, pending merge levels: category; PROTEA calibration and identity gate, pending spellings of stratum keys and merge nodes: \<category>:\<aspect>|\<source>|\<channel>|\<route>|\<band>, \<source>/\<category>:\<aspect>, \<node>/\<route or channel>=\<value or pooled>, \<source>/\<aspect>.
 
 ## cell
 
@@ -98,7 +100,7 @@ Names today: PROTEA, accepted names: cell, source, channel, route, identity_band
 
 The reporting unit: one knowledge category by one aspect; nine per window.
 
-Names today: panel: nueve celdas; strata page: panel, setting; ledger: nine-cell board; operations: paired panels.
+Names today: panel: nueve celdas; strata page: panel, setting; ledger: nine-cell board; operations: paired panels; PROTEA calibration and identity gate, pending spellings: \<category>:\<CAFA aspect>.
 
 ## confirmation comparison
 
@@ -108,7 +110,7 @@ Names today: panel: nueve celdas; strata page: panel, setting; ledger: nine-cell
 
 The one comparison of a choice's pick against its reference on the selection window, under the adoption rule: if the verdict is not for the pick, the reference stays. The selection window is read once per choice.
 
-Names today: PROTEA calibration and identity gate, accepted code names: SELECTION_READ_STATUSES, refuse_a_confirmed_pair.
+Names today: PROTEA calibration and identity gate, accepted code names: SELECTION_READ_STATUSES, refuse_a_confirmed_pair; PROTEA calibration and identity gate, pending values read by the selection-read check: QUEUED, RUNNING, SUCCEEDED; PROTEA calibration and identity gate, pending error codes: PanelComparabilityError.
 
 ## count map
 
@@ -129,7 +131,7 @@ Names today: PROTEA: count_map, run_count_map; calibration vocabulary: count_map
 
 The recipe's last step: per protein and aspect, when no candidate GO term not yet known reaches the declared threshold, the best one is raised to it and flagged forced; when there is none, the best GO term of the frequency set is forced instead and flagged reserve. Adoption comparisons read arms without it, and its cost is its own declared comparison.
 
-Names today: PROTEA, accepted names: apply_coverage_guarantee, raise_best_unknown_term_to_declared_threshold, forced, reserve, delivered_reading; PROTEA calibration and identity gate, accepted keys of the guarantee's counts: without_a_threshold; PROTEA calibration and identity gate, accepted code names: FINAL_KINDS, written.
+Names today: PROTEA, accepted names: apply_coverage_guarantee, raise_best_unknown_term_to_declared_threshold, forced, reserve, delivered_reading; PROTEA calibration and identity gate, accepted keys of the guarantee's counts: without_a_threshold; PROTEA calibration and identity gate, accepted code names: FINAL_KINDS, written; PROTEA calibration and identity gate, pending fields of apply_coverage_guarantee: prediction_set_id, reserve_prediction_set_id; PROTEA calibration and identity gate, pending keys of the guarantee's result: prediction_set_id, method_id, skipped; PROTEA calibration and identity gate, pending keys of the guarantee's counts: pairs, covered, uncovered, ancestors_raised, ancestors_added; PROTEA calibration and identity gate, pending input labels of the delivered set: prediction_set, reserve_prediction_set; PROTEA calibration and identity gate, pending columns of the guarantee's evidence artifact: go_id, flag; PROTEA calibration and identity gate, pending keys of the guarantee's method recipe: step, raise; PROTEA calibration and identity gate, pending job events: apply_coverage_guarantee.done; PROTEA calibration and identity gate, pending method codes: coverage-guarantee-\<12 hex of the content digest>.
 
 ## cross-fitting
 
@@ -171,7 +173,7 @@ Names today: PROTEA: ADR D1-D65; laboratory: D1-D46, D47 en una ficha; October l
 
 The per-cell threshold of an arm, fixed before the selection window is read: the grid argmax of F on the pooled out-of-fold calibrated scores of the fitting windows.
 
-Names today: PROTEA, accepted names: declare_operating_threshold, operating_threshold, declared_threshold_id; ladder design: tau*_c; PROTEA third batch, accepted names: declared_thresholds, model_weights; PROTEA calibration and identity gate, accepted modules: protea/core/operating_point/declared_for.py; PROTEA calibration and identity gate, accepted code names: ReadAt, load_declared_threshold_for, declaring_document, refuse_unless_declared_for, declared_for.applied_weights, APPLIED_PIN_ROLES, refuse_late_weights.
+Names today: PROTEA, accepted names: declare_operating_threshold, operating_threshold, declared_threshold_id; ladder design: tau*_c; PROTEA third batch, accepted names: declared_thresholds, model_weights; PROTEA calibration and identity gate, accepted modules: protea/core/operating_point/declared_for.py; PROTEA calibration and identity gate, accepted code names: ReadAt, load_declared_threshold_for, declaring_document, refuse_unless_declared_for, declared_for.applied_weights, APPLIED_PIN_ROLES, refuse_late_weights; PROTEA calibration and identity gate, pending values of APPLIED_PIN_ROLES: regime-calibration, calibrated-maximum, declared-threshold; PROTEA calibration and identity gate, pending error codes: DeclaredThresholdUnreadable.
 
 ## donor admission route
 
@@ -254,7 +256,7 @@ Names today: PROTEA third batch, accepted code names: protea.core.file_stage, fi
 
 How a choice among several declared candidates is picked, on the out-of-fold readings of the fitting windows: candidates that lose 0.01 or more in some cell are out; then the most cells gaining 0.01 or more, the largest smallest gain and the declared order decide. When no candidate gains 0.01 in a cell, the reference stays.
 
-Names today: PROTEA, accepted names: pick_on_fitting_windows, candidates, reference, order; PROTEA, accepted choice labels of the ladder declaration: homology_variant, donor_pool_breadth, recipe_channels, depth_and_preset, search_space_transform, calibration_identity, reranker_objective, lexicon_variant; PROTEA calibration and identity gate, accepted keys of the pick's payload and result: choice, choice_declaration, choice_digest, image_from; PROTEA calibration and identity gate, accepted code names: CHOICE_RUNGS, IDENTITY_CHOICE.
+Names today: PROTEA, accepted names: pick_on_fitting_windows, candidates, reference, order; PROTEA, accepted choice labels of the ladder declaration: homology_variant, donor_pool_breadth, recipe_channels, depth_and_preset, search_space_transform, calibration_identity, reranker_objective, lexicon_variant; PROTEA calibration and identity gate, accepted keys of the pick's payload and result: choice, choice_declaration, choice_digest, image_from; PROTEA calibration and identity gate, accepted code names: CHOICE_RUNGS, IDENTITY_CHOICE; PROTEA calibration and identity gate, pending fields of pick_on_fitting_windows: label, weights_id; PROTEA calibration and identity gate, pending keys of the pick's result: pick, images, fitting, out_of_fold, fold_digest, th_step, picked, reference_stays, reason, table, gains, out, cells_gaining, smallest_gain; PROTEA calibration and identity gate, pending job events: pick_on_fitting_windows.picked.
 
 ## frame
 
@@ -299,7 +301,7 @@ Names today: PROTEA, accepted names: run_term_frequency, lafa_direct, propagated
 
 After a fitted map, every GO term takes the maximum of its own score and those of its predicted descendants under the window's t0 graph, before the evaluator's four-decimal rendering and the grid, so that the evaluator's fill propagation and a maximum propagation give the same result.
 
-Names today: PROTEA, accepted names: protea/core/operating_point/hierarchy.py; PROTEA calibration and identity gate, accepted code names: restored_scores.
+Names today: PROTEA, accepted names: protea/core/operating_point/hierarchy.py; PROTEA calibration and identity gate, accepted code names: restored_scores; PROTEA calibration and identity gate, pending keys of the restoration counts: rows_in, rows_out, raised, added.
 
 ## homology vote
 
@@ -322,7 +324,7 @@ Names today: PROTEA, accepted names: run_homology_transfer, bitscore_vote, bitsc
 
 A weight per GO term, computed per corpus and evidence regime and identified by its sha256 (ADR-D46).
 
-Names today: ORM: information_accretion_set; data: IA_cafa6.tsv; user interface: IA URL, Acreción de información; panel: información ganada; PROTEA calibration and identity gate, accepted fields of the fits: information_accretion_set_ids; PROTEA calibration and identity gate, accepted keys of a fit's document: information_accretion_sets.
+Names today: ORM: information_accretion_set; data: IA_cafa6.tsv; user interface: IA URL, Acreción de información; panel: información ganada; PROTEA calibration and identity gate, accepted fields of the fits: information_accretion_set_ids; PROTEA calibration and identity gate, accepted keys of a fit's document: information_accretion_sets; PROTEA calibration and identity gate, pending keys of a fit's record of an accretion set: content_sha256, annotation_set_id, corpus_release, evidence_regime, cohort.
 
 ## knowledge category
 
@@ -461,7 +463,7 @@ Names today: PROTEA, accepted names: embedding_only, vote_fraction, similarity_v
 
 Every choice a fit makes from labels (merges, rounds, leaves, penalties, epochs) is made without the labels of the fold it scores: for each outer fold, the choice comes from an inner fold of the others, and the full model's choice from the pooled inner curves.
 
-Names today: PROTEA, accepted names: protea/core/calibration/nested.py; PROTEA calibration and identity gate, accepted keys of the nested record: outer_folds; PROTEA calibration and identity gate, accepted code names: EmptyFoldModel, FoldLayout.training_parts.
+Names today: PROTEA, accepted names: protea/core/calibration/nested.py; PROTEA calibration and identity gate, accepted keys of the nested record: outer_folds; PROTEA calibration and identity gate, accepted code names: EmptyFoldModel, FoldLayout.training_parts; PROTEA calibration and identity gate, pending keys of the nested record: fold, training_folds, training_rows, inner_fold, inner_curve, rescale, full, pooled_curve.
 
 ## ontology snapshot
 
@@ -494,7 +496,7 @@ Names today: PROTEA, accepted names: read_operating_point, evaluation_operating_
 
 The scores a fitted level gives the rows of the fitting windows from the fold models that did not see them, kept with the level's weights; the levels above it read these scores, never the level's own fit.
 
-Names today: PROTEA, accepted names: out_of_fold_weights_id; PROTEA, accepted fields of fit_inputs: label_in_weights; PROTEA calibration and identity gate, accepted code names: _calibration_provenance.refuse_unless_applied_from.
+Names today: PROTEA, accepted names: out_of_fold_weights_id; PROTEA, accepted fields of fit_inputs: label_in_weights; PROTEA calibration and identity gate, accepted code names: _calibration_provenance.refuse_unless_applied_from; PROTEA calibration and identity gate, pending columns of the out-of-fold artifact: protein, score, fold; PROTEA calibration and identity gate, pending store layout: model-weights/\<kind>/out-of-fold-\<sha256>.parquet.
 
 ## own annotations
 
@@ -548,7 +550,7 @@ The accessions linked by a shared sequence at any cut of an instance: the connec
 
 The per-cell calibration of an arm, rung 5: fitted out of fold on the benchmark pairs of the fitting windows and applied to the arm's set on the selection window. Every arm is compared through its reading, and its declared threshold lives on that scale.
 
-Names today: PROTEA, accepted fields of compare_paired_panels: method_gate; PROTEA, accepted values of method_gate: direct, through_reading; PROTEA, accepted axis pseudo-fields: reading.
+Names today: PROTEA, accepted fields of compare_paired_panels: method_gate; PROTEA, accepted values of method_gate: direct, through_reading; PROTEA, accepted axis pseudo-fields: reading; PROTEA calibration and identity gate, pending fields of the compare_paired_panels.method_axis event: gate.
 
 ## recipe
 
@@ -590,7 +592,7 @@ Names today: PROTEA: RECIPE_CHANNELS.
 
 Rung 7: an isotonic map per calibration stratum that turns each source's scores into probabilities, fitted out of fold on the benchmark pairs of the fitting windows, with its merges chosen by nested selection.
 
-Names today: PROTEA, accepted names: fit_regime_calibration, apply_regime_calibration, regime_calibration; PROTEA, accepted fields of a fit's sources: fit_inputs; PROTEA, accepted fields of fit_inputs: prediction_sets; PROTEA, accepted fields of fit_regime_calibration: identity; PROTEA, accepted values of identity: local, global; PROTEA, accepted values of calibrator and merge: isotonic, adjacent_out_of_fold_brier; PROTEA, accepted fields of the calibration applies: inputs; PROTEA calibration and identity gate, accepted fields of the calibration applies: fitting_window_check; PROTEA calibration and identity gate, accepted keys of the weights' meta: content_digest; PROTEA calibration and identity gate, accepted code names: calibration_stratum.SOURCE_KINDS, content_digest, refuse_late_reads, refuse_undeclared_fitting_window; PROTEA calibration and identity gate, accepted modules: protea/core/operations/_calibration_provenance.py; PROTEA calibration and identity gate, accepted test helpers: tests/helpers/calibration_world.py.
+Names today: PROTEA, accepted names: fit_regime_calibration, apply_regime_calibration, regime_calibration; PROTEA, accepted fields of a fit's sources: fit_inputs; PROTEA, accepted fields of fit_inputs: prediction_sets; PROTEA, accepted fields of fit_regime_calibration: identity; PROTEA, accepted values of identity: local, global; PROTEA, accepted values of calibrator and merge: isotonic, adjacent_out_of_fold_brier; PROTEA, accepted fields of the calibration applies: inputs; PROTEA calibration and identity gate, accepted fields of the calibration applies: fitting_window_check; PROTEA calibration and identity gate, accepted keys of the weights' meta: content_digest; PROTEA calibration and identity gate, accepted code names: calibration_stratum.SOURCE_KINDS, content_digest, refuse_late_reads, refuse_undeclared_fitting_window; PROTEA calibration and identity gate, accepted modules: protea/core/operations/_calibration_provenance.py; PROTEA calibration and identity gate, accepted test helpers: tests/helpers/calibration_world.py; PROTEA calibration and identity gate, pending fields of the fits' payload: name, fit_windows, sources, label; PROTEA calibration and identity gate, pending fields of the calibration applies: calibration_weights_id, evaluation_set_id; PROTEA calibration and identity gate, pending keys of the fit's result: weights_id, method_id, fold_digest, sources; PROTEA calibration and identity gate, pending keys of the apply's result: sets, prediction_set_id, skipped; PROTEA calibration and identity gate, pending keys of the fits' weights documents: version, th_step, description, instance, ontology_snapshot_id, trained_on_annotation_set_id, windows, read_weights, id, sources, out_of_fold, uri; PROTEA calibration and identity gate, pending keys of the fitted method's recipe: calibration, digest; PROTEA calibration and identity gate, pending keys of a source's entry: maps, coverage, stratum_values, restoration, rows_scored_by_the_source_map; PROTEA calibration and identity gate, pending keys of a source's record: before, after, nested, keys, map, venn_abers, positives; PROTEA calibration and identity gate, pending keys of the coverage record: fitting_rows; PROTEA calibration and identity gate, pending keys of the maps: maps, source_map, starts, values; PROTEA calibration and identity gate, pending keys of the Venn-Abers widths: positions, width_mean, width_median, width_max; PROTEA calibration and identity gate, pending keys of the applies' written counts: targets, rows_read, rows_without_an_aspect; PROTEA calibration and identity gate, pending job events: fit_regime_calibration.source, fit_regime_calibration.done, apply_regime_calibration.done, calibration.fitting_window; PROTEA calibration and identity gate, pending pin roles: calibration-input; PROTEA calibration and identity gate, pending values of the fitted methods: fit, native; PROTEA calibration and identity gate, pending method codes: regime-calibration-\<12 hex of the content digest>; PROTEA calibration and identity gate, pending error codes: CalibrationRefused, LeakageRefusal.
 
 ## reranker over sources
 
@@ -667,7 +669,7 @@ Names today: PROTEA: lexicon, lexico-93k; panel: Mapa de temas; laboratory: léx
 
 The one assignment of protein groups to five folds in an instance, from the sha256 of a declared seed and each group's smallest accession, shared by every fit of the instance and recorded by its digest.
 
-Names today: PROTEA, accepted names: folds, ladder-folds-1; PROTEA, accepted keys of folds: count, seed; PROTEA calibration and identity gate, accepted keys of a fit's document: fold_assignment; PROTEA calibration and identity gate, accepted code names: PhotoWithoutManifest, assignment_key.
+Names today: PROTEA, accepted names: folds, ladder-folds-1; PROTEA, accepted keys of folds: count, seed; PROTEA calibration and identity gate, accepted keys of a fit's document: fold_assignment; PROTEA calibration and identity gate, accepted code names: PhotoWithoutManifest, assignment_key; PROTEA calibration and identity gate, pending keys of the fold assignment's record: photo_ids, photo_releases, digest, groups, largest_group, photos; PROTEA calibration and identity gate, pending store layout: calibration-folds/\<sha256>.json; PROTEA calibration and identity gate, pending error codes: FoldsDiffer.
 
 ## simultaneous intervals
 
@@ -678,7 +680,7 @@ Names today: PROTEA, accepted names: folds, ladder-folds-1; PROTEA, accepted key
 
 The 95 % percentile intervals of a paired comparison that hold for its nine cells together: one per-cell level, raised until 95 % of the shared protein resamples keep every cell inside its interval, with the number of resamples raised until the Monte Carlo error of every bound is below 0.001.
 
-Names today: PROTEA, accepted names: interval_family, simultaneous, simultaneous_level, joint_coverage, monte_carlo_error.
+Names today: PROTEA, accepted names: interval_family, simultaneous, simultaneous_level, joint_coverage, monte_carlo_error; PROTEA comparison of a flat arm, pending key of the compare_paired_panels result and of its grid event: flat_grid.
 
 ## source
 
@@ -760,7 +762,7 @@ Names today: PROTEA, accepted names: export_head_training_set, load_head_weights
 
 The knowledge category a method may use, decided from the protein's closed t0 experimental state alone, under the t0 rules for NOT rows and remapping: PK in an aspect where that state has a GO term, LK where it has one only in another aspect, NK otherwise. It never reads t1 or the window's truth; its disagreements with the evaluator's category are counted per window.
 
-Names today: PROTEA, accepted names: protea/core/t0_category.py; PROTEA calibration and identity gate, accepted code names: t0_state, lafa_frame.ByAspect.
+Names today: PROTEA, accepted names: protea/core/t0_category.py; PROTEA calibration and identity gate, accepted code names: t0_state, lafa_frame.ByAspect; PROTEA calibration and identity gate, pending error codes: T0CategoryUndefined.
 
 ## target population
 

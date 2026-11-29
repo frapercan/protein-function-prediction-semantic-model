@@ -83,7 +83,11 @@ Version 0.2.4, under review.
   calibrator `isotonic`, the merge rule `adjacent_out_of_fold_brier`, the identity, the fold
   keys, the identity gate's four rules, the method gate, an applied set's inputs and the source
   kinds) and the eight choices the ladder declaration's confirmations name, among them
-  `calibration_identity`.
+  `calibration_identity`. Last, it lists the words the same code's surfaces carry that no
+  accepted list holds: its payload fields, result keys, record, artifact and store keys, job
+  events, pin roles, method codes, values and error codes. They stand on their cards under
+  entries marked pending, beside one word of PROTEA #1329 (`flat_grid`), until the author
+  accepts or renames them; once he does, their entries say accepted.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
