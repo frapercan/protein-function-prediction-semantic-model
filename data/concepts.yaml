@@ -4,10 +4,11 @@
 # of the ladder (their order, their display position and their family), with the rung cards, the
 # names and the values he accepted the same day, and the code names of the ladder's third implementation
 # batch, which he accepted in bulk that evening; version 0.2.1 records the rest of that batch's code names,
-# accepted in bulk the same evening. See README.md, "Status".
+# accepted in bulk the same evening; version 0.2.2 records the names of the own segment encoder's pretraining,
+# accepted in bulk on 2026-11-28 and 2026-11-29. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.1
+version: 0.2.2
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -15,7 +16,10 @@ description: >-
   its order, its display position and, but for the reading of an arm, the family of its method,
   accepted the same day. It also records the code names of the ladder's third implementation batch,
   accepted the same evening. Version 0.2.1 records the rest of that batch's code names (method codes,
-  recipe keys, record vocabulary, fields, store layout), accepted in bulk the same evening.
+  recipe keys, record vocabulary, fields, store layout), accepted in bulk the same evening. Version 0.2.2
+  records the names of the own segment encoder's pretraining on a declared UniRef50 sample (corpus
+  sources, record keys, stage scripts, arguments and files, the lexicon bank's pilot), accepted in bulk
+  on 2026-11-28 and 2026-11-29, with the two spellings they replaced as retired names.
 concepts:
 - id: go_term
   status: candidate
@@ -576,6 +580,56 @@ concepts:
   - where: laboratory
     names:
     - banco corto = tanda de prueba
+  - where: PROTEA third batch, accepted stage vocabulary
+    names:
+    - 'pilot'
+    - 'lexicon/<name>/pilot-<run>.json'
+  - where: PROTEA third batch, accepted arguments of lexicon_bank.sh
+    names:
+    - 'SHARDS'
+    - 'JOB_MINUTES'
+    - 'cut'
+  - where: PROTEA third batch, accepted lexicon bank flags
+    names:
+    - '--passes'
+  - where: PROTEA third batch, accepted success lines
+    names:
+    - 'LEXICON_BANK_COMPLETE <name> sha256 <sha>'
+  - where: PROTEA third batch, accepted keys of lexicon-bank.json
+    names:
+    - 'passes.cut.segments'
+  - where: PROTEA third batch, accepted keys of the pilot's record
+    names:
+    - 'pass'
+    - 'population'
+    - 'slice_residues'
+    - 'budget'
+    - 'environment'
+    - 'measured'
+    - 'shard'
+    - 'sequences'
+    - 'residues'
+    - 'segments'
+    - 'mean_length'
+    - 'seconds'
+    - 'sequences_per_second'
+    - 'residues_per_second'
+    - 'projection'
+    - 'hours'
+    - 'job_minutes'
+    - 'shard_seconds'
+    - 'ranges'
+    - 'first'
+    - 'last'
+    - 'minutes'
+  - where: PROTEA third batch, accepted code names
+    names:
+    - 'protea.core.lexicon_bank.build.pilot_pass'
+    - 'project'
+    - 'spread'
+    - 'PILOT_SLICE_RESIDUES'
+    - 'protea.core.embedding_bank.build.write_population'
+    - 'protea.core.embedding_bank.build.write_bank_manifest'
   naming_conflict: Bank names representations, donor sets and trial batches.
 - id: stratum
   status: candidate
@@ -1948,6 +2002,13 @@ concepts:
     - 'training_record_sha256'
     - 'max_segments'
     - 'over_max_segments'
+    - 'corpus'
+    - 'uniref50'
+    - 'initial_encoder'
+    - 'lexicon'
+    - 'plan'
+    - 'jobs'
+    - 'held_out_curve'
   - where: PROTEA third batch, accepted training record keys
     names:
     - 'arm'
@@ -1976,6 +2037,25 @@ concepts:
     - 'tokens_per_second'
     - 'held_out_curve'
     - 'gpu_peak_gb'
+    - 'corpus.source'
+    - 'uniref50'
+    - 'prepare_sha256'
+    - 'sequences'
+    - 'jobs'
+    - 'run_id'
+    - 'revision'
+    - 'first_step'
+    - 'last_step'
+    - 'tokens'
+    - 'seconds'
+    - 'card'
+    - 'ended_by'
+    - 'plan.save_minutes'
+    - 'initial_encoder.model_name'
+    - 'initial_encoder.training_record_sha256'
+    - 'initial_encoder.corpus'
+    - 'initial_encoder.uniref50'
+    - 'initial_encoder.members'
   - where: PROTEA third batch, accepted stage vocabulary
     names:
     - 'train'
@@ -1987,6 +2067,163 @@ concepts:
     - 'state.pt'
     - 'metrics.jsonl'
     - 'stopped'
+    - 'training.lock'
+    - 'encoder.npz.partial'
+    - 'own-encoder.json.partial'
+  - where: PROTEA third batch, accepted corpus sources
+    names:
+    - 'photo-members'
+    - 'uniref50'
+  - where: PROTEA third batch, accepted values of ended_by
+    names:
+    - 'plan'
+    - 'wall_minutes'
+    - 'signal'
+    - 'max_steps'
+  - where: PROTEA third batch, accepted keys of state.pt
+    names:
+    - 'identity'
+    - 'plan_minutes'
+    - 'seed'
+    - 'corpus'
+    - 'corpus_sha256'
+    - 'lexicon_bank_manifest_sha256'
+    - 'lexicon_sha256'
+    - 'initial_encoder_sha256'
+  - where: PROTEA third batch, accepted arguments of own_encoder_bank.sh
+    names:
+    - 'CORPUS'
+    - 'INITIAL_ENCODER_DIR'
+  - where: PROTEA third batch, accepted training flags
+    names:
+    - '--corpus'
+    - '--initial-encoder'
+  - where: PROTEA third batch, accepted code names
+    names:
+    - 'protea.core.own_encoder.training_phrase'
+    - 'PHOTO_MEMBERS'
+    - 'UNIREF50'
+    - 'CORPUS_SOURCES'
+    - 'train.split_declared'
+    - 'protea.core.own_encoder.uniref50'
+    - 'LINE_FILTER'
+    - 'prepare_pass'
+    - 'rank_key'
+    - 'select'
+    - 'iter_representatives'
+    - 'Uniref50Refused'
+    - 'uniref50_stream'
+  - where: PROTEA third batch, accepted stage scripts and runbook
+    names:
+    - 'deploy/cluster/uniref50_extract.sh'
+    - 'deploy/cluster/uniref50_prepare.sh'
+    - 'deploy/cluster/uniref50_stream.sh'
+    - 'deploy/cluster/own_encoder_pretraining.md'
+  - where: PROTEA third batch, accepted modes of uniref50_stream
+    names:
+    - 'archive'
+    - 'extract'
+    - 'lines'
+  - where: PROTEA third batch, accepted arguments of uniref50_extract.sh
+    names:
+    - 'PYTHON'
+    - 'CODE_DIR'
+    - 'UNIPROT_RELEASE'
+    - 'UNIREF_ARCHIVE'
+    - 'UNIREF_MD5'
+    - 'LINES'
+    - 'REVISION'
+  - where: PROTEA third batch, accepted arguments of uniref50_prepare.sh
+    names:
+    - 'LINES'
+    - 'LINES_SHA256'
+    - 'TRAINING'
+    - 'all'
+  - where: PROTEA third batch, accepted UniRef50 sample flags
+    names:
+    - '--extract-record'
+    - '--extract-sha256'
+    - '--progress-seconds'
+  - where: PROTEA third batch, accepted success lines
+    names:
+    - 'UNIREF50_LINES_EXTRACTED <lines> sha256 <sha>'
+    - 'UNIREF50_SAMPLE_PREPARED <dir> prepare.json sha256 <sha>'
+  - where: PROTEA third batch, accepted UniRef50 sample files
+    names:
+    - 'training-accessions.txt'
+    - 'held-out-accessions.txt'
+    - 'accessions.parquet'
+    - '<dir>.partial'
+    - '<dir>.stream-sha256'
+    - '<lines>.json'
+    - '<lines>.partial'
+    - '<lines>.stream-md5'
+    - '<lines>.stream-sha256'
+  - where: PROTEA third batch, accepted columns of accessions.parquet
+    names:
+    - 'accession'
+    - 'md5'
+    - 'held_out'
+  - where: PROTEA third batch, accepted keys of the UniRef50 sample's prepare.json
+    names:
+    - 'photos: []'
+    - 'uniref50'
+    - 'release'
+    - 'published'
+    - 'cut_release'
+    - 'cut_date'
+    - 'archive_md5'
+    - 'seed'
+    - 'revision'
+    - 'entries'
+    - 'rule'
+    - 'held_out'
+    - 'training'
+    - 'file'
+    - 'accessions'
+    - 'sha256'
+    - 'repeated_sequences'
+    - 'repeated_examples'
+    - 'uniref50.extract'
+    - 'record'
+    - 'record_sha256'
+  - where: PROTEA third batch, accepted keys of the extract's record
+    names:
+    - 'pass'
+    - 'release'
+    - 'archive'
+    - 'archive_bytes'
+    - 'archive_md5'
+    - 'inner'
+    - 'xml'
+    - 'filter'
+    - 'grep'
+    - 'file'
+    - 'bytes'
+    - 'sha256'
+    - 'seconds'
+    - 'revision'
+    - 'host'
+  - where: PROTEA third batch, accepted progress labels
+    names:
+    - 'archive:'
+    - 'written:'
+    - 'lines:'
+    - 'streaming:'
+    - 'ranked:'
+    - 'split:'
+  - where: PROTEA third batch, accepted Picasso layout
+    names:
+    - 'fscratch/uniref-2022_03/'
+    - 'fscratch/uniref-2022_03/uniref50-2022_03.lines.gz'
+    - 'fscratch/uniref-2022_03/uniref50-2022_03.lines.gz.json'
+    - 'fscratch/protea-emb/uniref50-2022_03-seed0'
+    - 'fscratch/protea-emb/own-encoder/pretrained-uniref50'
+    - 'fscratch/protea-emb/own-encoder/fine-tuned-211'
+    - 'fscratch/protea-emb/own-encoder/members-160-211.txt'
+  deprecated_names:
+  - '--archive-md5'
+  - '<dir>.stream-md5'
   ladder_order: 170
   ladder_position: 12b
   method_family: world-model
