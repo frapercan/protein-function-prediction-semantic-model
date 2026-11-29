@@ -10,7 +10,7 @@
 @prefix linkml: <https://w3id.org/linkml/> .
 @prefix pav: <http://purl.org/pav/> .
 <https://w3id.org/protein-function-prediction-semantic-model.owl.ttl> dcterms:title "Semantic model of protein function prediction" ;
-	pav:version "0.2.3" ;
+	pav:version "0.2.4" ;
 	a owl:Ontology ;
 	rdfs:label "protein_function_prediction_semantic_model" ;
 	skos:definition "The single versioned description of the concepts of protein function prediction, of the components that implement or document them, and of the relations between them. It is named after the problem, not after any tool: PROTEA, the open science platform, is one of its components. Its first ring is concept, component and relation; the model itself is a SKOS concept scheme. Two words are reserved: ontology names only the Gene Ontology, and term names only a GO term." .

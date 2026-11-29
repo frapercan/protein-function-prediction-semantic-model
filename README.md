@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.3, under review.
+Version 0.2.4, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -67,6 +67,18 @@ Version 0.2.3, under review.
   for, the extract mode's arguments and side files, and the measured sample's folder. The old
   spellings of the renames of version 0.2.1 that no current name still uses are retired on their
   cards (homology vote, segment encoder).
+- Version 0.2.4 records the names of the calibration and the identity gate (rungs 7 and 8, the
+  coverage guarantee and the pick on the fitting windows), which the author accepted in bulk on
+  2026-11-29, as current names on the cards they belong to, each entry saying what kind of name
+  it is: the names new in the code's review (among them the merge levels `forced_band`,
+  `forced_route` and `forced_channel`, a choice's `choice_declaration` and `choice_digest`, the
+  refusals and the modules) and the current spellings of its renames. The old spelling of a
+  rename is retired on the same card unless a current name still uses it. The calibration
+  stratum's definition states the order the author confirmed the same day: a stratum without a
+  positive or a negative row in some outer fold's training folds is coarsened inside its
+  sub-source's cell (its nearest band, then its channel with the routes pooled, then the whole
+  cell) before any category step, and that step joins the same sub-source's whole cell in the
+  category the author's rule allows.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

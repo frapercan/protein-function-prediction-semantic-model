@@ -6,10 +6,11 @@
 # batch, which he accepted in bulk that evening; version 0.2.1 records the rest of that batch's code names,
 # accepted in bulk the same evening; version 0.2.2 records the names of the own segment encoder's pretraining,
 # accepted in bulk on 2026-11-28 and 2026-11-29; version 0.2.3 adds the file stage and settles the spellings
-# the author accepted on 2026-11-29. See README.md, "Status".
+# the author accepted on 2026-11-29; version 0.2.4 records the names of the calibration and the identity gate,
+# accepted in bulk the same day. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.3
+version: 0.2.4
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -24,7 +25,11 @@ description: >-
   adds the file stage, states the segment encoder's pretraining in its definition, names the UniRef50
   extract its lines everywhere, records the names of a last round of fixes to them and retires the old
   spellings of the renames of version 0.2.1 that no current name still uses, as the author accepted on
-  2026-11-29.
+  2026-11-29. Version 0.2.4 records the names of the calibration and the identity gate (rungs 7 and 8,
+  the coverage guarantee and the pick on the fitting windows), accepted in bulk on 2026-11-29: the names
+  new in its review and the current spellings of its renames, the old spellings retired unless a current
+  name still uses them; and the calibration stratum's definition states the merge order the author
+  confirmed the same day.
 concepts:
 - id: go_term
   status: candidate
@@ -259,6 +264,11 @@ concepts:
     names:
     - validación
     - test
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'SELECTION_WINDOW_ROLE'
+  deprecated_names:
+  - 'SELECTION_ROLE'
   naming_conflict: >-
     Two vocabularies in one column; test is 227->230 in the laboratory and v226-v230 in the reranker's.
 - id: frame
@@ -439,6 +449,16 @@ concepts:
   - where: panel
     names:
     - información ganada
+  - where: PROTEA calibration and identity gate, accepted fields of the fits
+    names:
+    - 'information_accretion_set_ids'
+  - where: PROTEA calibration and identity gate, accepted keys of a fit's document
+    names:
+    - 'information_accretion_sets'
+  deprecated_names:
+  - 'FitContext.accretion'
+  - 'MaximumContext.accretion'
+  - 'accretion_sets'
   naming_conflict: >-
     The glossary describes a fixed CAFA6 table; the user interface and the panel use different names.
 - id: truth_evidence_codes
@@ -747,6 +767,10 @@ concepts:
   - where: user interface
     names:
     - arms stratified
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'window_fields.prediction_set_row'
+    - 'refuse_other_arms'
   naming_conflict: Arm names a configuration, a method and a family.
 - id: source
   status: candidate
@@ -1315,6 +1339,20 @@ concepts:
     names:
     - 'declared_thresholds'
     - 'model_weights'
+  - where: PROTEA calibration and identity gate, accepted modules
+    names:
+    - 'protea/core/operating_point/declared_for.py'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'ReadAt'
+    - 'load_declared_threshold_for'
+    - 'declaring_document'
+    - 'refuse_unless_declared_for'
+    - 'declared_for.applied_weights'
+    - 'APPLIED_PIN_ROLES'
+    - 'refuse_late_weights'
+  deprecated_names:
+  - 'pinned_weights'
 - id: transport_diagnostic
   status: accepted
   label_en: transport diagnostic
@@ -1408,6 +1446,11 @@ concepts:
     - adoption_rule
     - one_cell_at_effect_none_against
     - below_effect
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'ADOPTION_ROLES'
+  deprecated_names:
+  - 'SELECTION_READ_ROLES'
 - id: coverage_guarantee
   status: accepted
   label_en: coverage guarantee
@@ -1429,6 +1472,13 @@ concepts:
     - forced
     - reserve
     - delivered_reading
+  - where: PROTEA calibration and identity gate, accepted keys of the guarantee's counts
+    names:
+    - 'without_a_threshold'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'FINAL_KINDS'
+    - 'written'
 - id: regime_calibration
   status: accepted
   label_en: regime calibration
@@ -1448,6 +1498,29 @@ concepts:
     - fit_regime_calibration
     - apply_regime_calibration
     - regime_calibration
+  - where: PROTEA, accepted fields of a fit's sources
+    names:
+    - 'fit_inputs'
+  - where: PROTEA calibration and identity gate, accepted fields of the calibration applies
+    names:
+    - 'fitting_window_check'
+  - where: PROTEA calibration and identity gate, accepted keys of the weights' meta
+    names:
+    - 'content_digest'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'calibration_stratum.SOURCE_KINDS'
+    - 'content_digest'
+    - 'refuse_late_reads'
+    - 'refuse_undeclared_fitting_window'
+  - where: PROTEA calibration and identity gate, accepted modules
+    names:
+    - 'protea/core/operations/_calibration_provenance.py'
+  - where: PROTEA calibration and identity gate, accepted test helpers
+    names:
+    - 'tests/helpers/calibration_world.py'
+  deprecated_names:
+  - 'parity_check'
   ladder_order: 100
   ladder_position: '7'
   method_family: embedding-reranker
@@ -1461,8 +1534,13 @@ concepts:
   top_category: data
   definition_en: >-
     The unit in which regime calibration fits one map: t0 category and aspect, sub-source, channel,
-    admission route and identity band. A stratum without a positive or a negative row in some fold
-    merges into the same sub-source's stratum of the adjacent category, and the merge is logged.
+    admission route and identity band. Adjacent bands, then routes, then channels merge where one pooled
+    map is no worse out of fold. A stratum without a positive or a negative row in some outer fold's
+    training folds is first coarsened inside its sub-source's cell: into its nearest band in the same
+    channel and route, else into its channel with the routes pooled, else into the whole cell. Only a
+    cell that is degenerate as one stratum joins the same sub-source's whole cell in another category
+    (no knowledge toward limited; limited toward no knowledge, then partial; partial toward limited),
+    and a cell that no direction can take is refused. Every merge is logged (the author, 2026-11-29).
   current_names:
   - where: PROTEA, accepted names
     names:
@@ -1471,6 +1549,24 @@ concepts:
     - channel
     - route
     - identity_band
+  - where: PROTEA calibration and identity gate, accepted modules
+    names:
+    - 'protea/core/calibration/calibration_stratum.py'
+  - where: PROTEA calibration and identity gate, accepted values of route
+    names:
+    - 'no_donor'
+  - where: PROTEA calibration and identity gate, accepted merge levels
+    names:
+    - 'forced_band'
+    - 'forced_route'
+    - 'forced_channel'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'MERGE_DIRECTIONS'
+    - 'FORCED_LEVELS'
+    - 'UnmergeableStratum'
+  deprecated_names:
+  - 'protea/core/calibration/strata.py'
 - id: calibrated_maximum
   status: accepted
   label_en: calibrated maximum
@@ -1489,6 +1585,31 @@ concepts:
     - fit_calibrated_maximum
     - apply_calibrated_maximum
     - calibrated_maximum
+  - where: PROTEA calibration and identity gate, accepted keys of the fit's document
+    names:
+    - 'recipe.sub_sources'
+    - 'labels_by_kind'
+    - 'runner_up_shares'
+    - 'no_runner_up_shares'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'ComparatorFeatures'
+    - 'comparator_features'
+    - 'with_features'
+    - 'homology_input'
+    - 'arm_donors'
+    - 'top_global_identities'
+  - where: PROTEA calibration and identity gate, accepted modules
+    names:
+    - 'protea/core/operations/_comparator_features.py'
+  deprecated_names:
+  - 'recipe.sources'
+  - 'no_runner_up'
+  - 'protea/core/operations/_calibration_gate.py'
+  - 'GateFeatures'
+  - 'gate_features'
+  - 'with_gate'
+  - 'gate_of'
   ladder_order: 110
   ladder_position: '8'
   method_family: embedding-reranker
@@ -1509,6 +1630,13 @@ concepts:
     names:
     - folds
     - ladder-folds-1
+  - where: PROTEA calibration and identity gate, accepted keys of a fit's document
+    names:
+    - 'fold_assignment'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'PhotoWithoutManifest'
+    - 'assignment_key'
 - id: cross_fitting
   status: accepted
   label_en: cross-fitting
@@ -1538,6 +1666,11 @@ concepts:
   - where: PROTEA, accepted names
     names:
     - out_of_fold_weights_id
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - '_calibration_provenance.refuse_unless_applied_from'
+  deprecated_names:
+  - 'refuse_foreign_input'
 - id: supervised_head
   status: accepted
   label_en: supervised head
@@ -1608,6 +1741,12 @@ concepts:
   - where: PROTEA, accepted names
     names:
     - protea/core/t0_category.py
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 't0_state'
+    - 'lafa_frame.ByAspect'
+  deprecated_names:
+  - 'KnownTerms'
 - id: hierarchy_restoration
   status: accepted
   label_en: hierarchy restoration
@@ -1625,6 +1764,12 @@ concepts:
   - where: PROTEA, accepted names
     names:
     - protea/core/operating_point/hierarchy.py
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'restored_scores'
+  deprecated_names:
+  - 'restored_output'
+  - 'restored_window_scores'
 - id: protein_group
   status: accepted
   label_en: protein group
@@ -1655,6 +1800,13 @@ concepts:
   - where: PROTEA, accepted names
     names:
     - protea/core/calibration/nested.py
+  - where: PROTEA calibration and identity gate, accepted keys of the nested record
+    names:
+    - 'outer_folds'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'EmptyFoldModel'
+    - 'FoldLayout.training_parts'
 - id: fitting_window_image_of_the_adoption_rule
   status: accepted
   label_en: fitting-window image of the adoption rule
@@ -1675,6 +1827,16 @@ concepts:
     - candidates
     - reference
     - order
+  - where: PROTEA calibration and identity gate, accepted keys of the pick's payload and result
+    names:
+    - 'choice'
+    - 'choice_declaration'
+    - 'choice_digest'
+    - 'image_from'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'CHOICE_RUNGS'
+    - 'IDENTITY_CHOICE'
 - id: confirmation_comparison
   status: accepted
   label_en: confirmation comparison
@@ -1687,6 +1849,11 @@ concepts:
     The one comparison of a choice's pick against its reference on the selection window, under the
     adoption rule: if the verdict is not for the pick, the reference stays. The selection window is read
     once per choice.
+  current_names:
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'SELECTION_READ_STATUSES'
+    - 'refuse_a_confirmed_pair'
 - id: term_frequency
   status: accepted
   label_en: GO term frequency
@@ -1878,6 +2045,9 @@ concepts:
     names:
     - 'homology-self-scores/<cut>/<manifest sha256>/'
     - 'homology-self-scores-<cut>'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'calibration_stratum.HOMOLOGY_VOTE'
   deprecated_names:
   - 'self_scores_id'
   - 'left_out_without_a_self_score'
@@ -1885,6 +2055,7 @@ concepts:
   - 'target_sequences_without_a_self_score'
   - 'unscored'
   - 'unscored_examples'
+  - 'HOMOLOGY_KIND'
   ladder_order: 40
   ladder_position: 2b
   method_family: explainable-units
@@ -1914,6 +2085,11 @@ concepts:
     - 'donor set <id8>'
     - 'channels <a+b>'
     - 'self-excluded-after-retrieval'
+  - where: PROTEA calibration and identity gate, accepted code names
+    names:
+    - 'calibration_stratum.NEAREST_NEIGHBOUR'
+  deprecated_names:
+  - 'NEIGHBOUR_KIND'
   ladder_order: 50
   ladder_position: '3'
   method_family: embedding-reranker
