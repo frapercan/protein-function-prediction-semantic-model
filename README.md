@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.1, under review.
+Version 0.2.2, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -42,6 +42,17 @@ Version 0.2.1, under review.
   recipe keys, the pin roles, the fields, the record vocabulary of the written counts, the
   evidence files and the manifests, the segment encoder's bank and training record keys, the
   stage vocabulary, the store layout, and the window page's and the web's names.
+- Version 0.2.2 records the names of the own segment encoder's pretraining on a declared UniRef50
+  sample, which the author accepted in bulk on 2026-11-28 and, after a round of fixes, on
+  2026-11-29, as current names on the cards they belong to, each entry saying what kind of name
+  it is. On the segment encoder: its corpus sources (`photo-members`, `uniref50`), the keys its
+  training record, its state and its bank manifest gain, its arguments, flags, files and code,
+  and the sample it is pretrained on (the extract of the release's lines and the sample drawn
+  from them: their scripts, modes, arguments, flags, success lines, files, record keys, progress
+  labels and their place on the cluster). On the bank: the lexicon bank's pilot, its manifest of
+  the cut alone, their records and the writers every bank shares. The two spellings the fixes
+  replaced, `--archive-md5` and `<dir>.stream-md5`, are the segment encoder's retired names. The
+  file stage's metered copy has no card, so its names are not recorded yet.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
