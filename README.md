@@ -305,15 +305,29 @@ Version 0.2.14, under review.
   successor, `spec_as_stored`, `current_recipe` and the parity report's `earlier_codes`. Each earlier
   spelling is retired on the card of its new name unless another surface still uses it, as
   `experimental` is not: PROTEA keeps the earlier spellings that stored records carry as aliases
-  (`protea.core.earlier_names`), and drops the earlier code names. The names of #1373 (the module
-  `protea.core.contracts.short_name` and its constants, the method contract's two limits, migration
-  `6b1e4d8a2f57` and its tests) sit on the method, whose codes set the limit, since no card holds the
-  short descriptor. The method also records the four fields of ADR-D53's laboratory payload that
-  `run_method` refuses, which the names gate of PROTEA #1367 flagged: `bundle_mount`, `bundle_path`,
-  `image_id` and `method_name`. The model's own text no longer uses a competition's name as a name:
-  the definitions of GO term frequency, top-hit identity and nearest neighbour and the literal
-  variant's examples name their variants and donors by content and cite LAFA and CAFA5 as sources;
-  the cell's spelling names its aspect by its three-letter code; the t0 category records
+  (`protea.core.earlier_names`), and drops the earlier code names. It adds one accepted card, the
+  short descriptor (`short_descriptor`), which the author accepted the same night: the short, unique
+  and stable identifier every entity carries (cut photos, banks, windows, methods and the rest), a
+  lowercase slug of at most 77 characters, derived from what distinguishes the entity from its siblings
+  and never rewritten once a row exists (ADR-D58, with its dated note in PROTEA #1373). It carries
+  labels in the five locales, the column `short_name` that holds it in the nine tables whose rows carry
+  one, and the names of #1373: the module `protea.core.contracts.short_name` and its constants, the
+  method contract's two limits (which retire `_SLUG_MAX`), migration `6b1e4d8a2f57` with its constants,
+  and its tests. The method records the four fields of ADR-D53's laboratory payload that `run_method`
+  refuses, which the names gate of PROTEA #1367 flagged: `bundle_mount`, `bundle_path`, `image_id` and
+  `method_name`. As the author decided the same night, the version also records the names #1372
+  renamed in its code without listing them, each earlier spelling retired on its card: on own
+  annotations, `own_graph_positives`; on the t0 category, `own_graph_window`; on the prediction set,
+  `write_three_column_predictions`; on GO term frequency, the payload's validator
+  `the_literal_counts_the_reviewed_experimental_population`; on the weighted maximum F-measure,
+  `DROP_EVENTS` and the evaluation's four test modules; on the frame, the web's `EARLIER_FRAMES`, the
+  test helper `tests/helpers/acceptance.py` and the frame's six test modules; on the window truth, the
+  constants of migration `3c8f1a6d2b94` and two test modules; on the aspect, the private maps of the
+  three-letter codes and the web's `ASPECT_THREE_LETTER_CODE`; and on the component,
+  `tests/test_earlier_names_still_read.py`. The model's own text no longer uses a competition's name
+  as a name: the definitions of GO term frequency, top-hit identity and nearest neighbour and the
+  literal variant's examples name their variants and donors by content and cite LAFA and CAFA5 as
+  sources; the cell's spelling names its aspect by its three-letter code; the t0 category records
   `own_graph_frame.ByAspect`; and the where labels that named an earlier spelling name the current one.
   Last, it records the names of PROTEA #1377 (a receipt says only what the run record supports, and a
   result's strip only what it records), which the author accepted in bulk the same night. On the

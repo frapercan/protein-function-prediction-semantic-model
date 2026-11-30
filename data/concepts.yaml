@@ -18,11 +18,11 @@
 # component and records the names of PROTEA #1365 to #1368 and of stage S9b of the ladder's toy driver,
 # accepted in bulk on 2026-11-30, and gives the segment encoder the two roles of a comparison its rung
 # lacked; version 0.2.13 records the final names of PROTEA #1367, its image-run codes named by their donors
-# and by their content, and the names of PROTEA #1363 on the component; version 0.2.14 records the names of
-# PROTEA #1372, every name that carried a competition's name renamed by its content with the earlier
-# spellings retired, of PROTEA #1373, a short name's limit widened to 77 characters, and of PROTEA #1377, a
-# receipt's run block and a result's frame material, with four fields of the laboratory payload that
-# run_method refuses. See README.md, "Status".
+# and by their content, and the names of PROTEA #1363 on the component; version 0.2.14 adds the card of the
+# short descriptor and records the names of PROTEA #1372, every name that carried a competition's name
+# renamed by its content with the earlier spellings retired, of PROTEA #1373, a short name's limit widened
+# to 77 characters, and of PROTEA #1377, a receipt's run block and a result's frame material, with four
+# fields of the laboratory payload that run_method refuses. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
 version: 0.2.14
@@ -129,10 +129,16 @@ description: >-
   accepted them on 2026-11-30, with five more of #1372 he accepted the same evening, when he decided that
   a set stored under an earlier code resolves by alias. Each new name sits on the card of its concept,
   and each earlier spelling is retired on that card unless another surface still uses it: PROTEA keeps
-  the earlier spellings that stored records carry as aliases, and drops the earlier code names. The
-  names of #1373 sit on the method, whose codes set the limit, since no card holds the short descriptor.
-  It also records on the method the four fields of the laboratory payload that run_method refuses, which
-  the names gate of PROTEA #1367 flagged. The model's own text no longer uses a competition's name as a
+  the earlier spellings that stored records carry as aliases, and drops the earlier code names. It adds
+  one accepted card, the short descriptor, which the author accepted the same night: the short, unique
+  and stable identifier every entity carries, a lowercase slug of at most 77 characters, never rewritten
+  once a row exists (ADR-D58), with labels in the five locales, the column short_name that holds it, and
+  the names of #1373. It also records on the method the four fields of the laboratory payload that
+  run_method refuses, which the names gate of PROTEA #1367 flagged, and, as the author decided the same
+  night, the names #1372 renamed in its code without listing them: two code names of the own-graph
+  frame's readers, a script's function, a validator, a constant of the stratum page, the private maps of
+  the three-letter codes, the constants of the two migrations, two web constants, and the test modules
+  it adds or renames. The model's own text no longer uses a competition's name as a
   name: its definitions, examples, spellings and where labels name variants, donors and codes by their
   content, and cite a competition only as a source. Last, it records the names of PROTEA #1377, which
   the author accepted in bulk the same night: on the prediction set, the fields of a receipt's run block
@@ -734,6 +740,20 @@ concepts:
     names:
     - 'architecture/own-graph-frame'
     - 'own-graph-frame-check-211-227.json'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted web constant of a result's provenance strip (apps/web/lib/evalProvenance.ts), by the author's decision of 2026-11-30 on the names its list had left out: the earlier spellings of a result frame, each with the frame it names now (lafa as parity)"
+    names:
+    - 'EARLIER_FRAMES'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted test helper module, by the author's decision of 2026-11-30 on the names its list had left out: where the reference pipeline's acceptance package lives on the machine, as PROTEA_ACCEPTANCE_PACKAGE_DIR, or its earlier name, says"
+    names:
+    - 'tests/helpers/acceptance.py'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted test modules of the own-graph frame, by the author's decision of 2026-11-30 on the names its list had left out: the state at a window's start as the frame states it, the frame step by step, the migration that lets a window be built by it, the evaluation's parity on it with the evaluator, the frame against Postgres, and the acceptance of the reference window. They replace tests/test_cut_state_lafa.py, tests/test_lafa_frame.py, tests/test_lafa_frame_migration.py, tests/test_lafa_frame_parity.py, tests/test_lafa_frame_store.py and tests/test_lafa_profile_acceptance.py, now retired"
+    names:
+    - 'tests/test_cut_state_own_graph.py'
+    - 'tests/test_own_graph_frame.py'
+    - 'tests/test_own_graph_frame_migration.py'
+    - 'tests/test_own_graph_frame_parity.py'
+    - 'tests/test_own_graph_frame_store.py'
+    - 'tests/test_own_graph_profile_acceptance.py'
   deprecated_names:
   - 'october-headline-frame'
   - 'lafa-frame'
@@ -753,6 +773,12 @@ concepts:
   - 'PROTEA_LAFA_ACCEPTANCE_DIR'
   - 'architecture/lafa-frame'
   - 'lafa-frame-check-211-227.json'
+  - 'tests/test_cut_state_lafa.py'
+  - 'tests/test_lafa_frame.py'
+  - 'tests/test_lafa_frame_migration.py'
+  - 'tests/test_lafa_frame_parity.py'
+  - 'tests/test_lafa_frame_store.py'
+  - 'tests/test_lafa_profile_acceptance.py'
   naming_conflict: >-
     One word for the study and for the comparability key; the laboratory also uses it for a lexicon cut.
 # Version 0.2.7: split from the frame in the naming round of 2026-11-30; it takes the held-out test
@@ -853,10 +879,21 @@ concepts:
   - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted migration, after 6b1e4d8a2f57: it widens three check constraints (evaluation_set's binding rule and truth rules, evaluation_result's frame) so that a row may hold binding_and_ancestors_t1 and parity beside the earlier names; it changes the catalog only and writes no row"
     names:
     - '3c8f1a6d2b94_the_binding_rule_and_the_parity_frame_say_what_they_are'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted constants of migration 3c8f1a6d2b94, by the author's decision of 2026-11-30 on the names its list had left out: the checks of the binding rule, the truth rules and the result frame the earlier migrations installed, which its downgrade restores, and the query that counts the rows written under a current name, which the downgrade refuses on"
+    names:
+    - 'PREVIOUS_BINDING_RULE_CHECK'
+    - 'PREVIOUS_TRUTH_RULES_CHECK'
+    - 'PREVIOUS_RESULT_FRAME_CHECK'
+    - '_ROWS_UNDER_A_CURRENT_NAME'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted test modules, by the author's decision of 2026-11-30 on the names its list had left out: the protein-binding rule the reference declares, and the migration that admits the binding rule's and the parity frame's current names. The first replaces tests/test_cafa_binding_rule.py, now retired"
+    names:
+    - 'tests/test_binding_and_ancestors_rule.py'
+    - 'tests/test_the_binding_rule_and_the_parity_frame_migration.py'
   deprecated_names:
   - 'cafa'
   - 'CAFA_BINDING_TERMS'
   - 'drop_cafa_binding_only_f'
+  - 'tests/test_cafa_binding_rule.py'
   naming_conflict: >-
     The glossary calls t0 the truth; the user interface mixes two names; the panel says full truth with
     two policies.
@@ -948,6 +985,13 @@ concepts:
     - 'NAMESPACE_TO_THREE_LETTER_CODE'
     - 'THREE_LETTER_CODE_TO_NAMESPACE'
     - 'aspectThreeLetterCode'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted private maps of protea.core.domain.aspect, by the author's decision of 2026-11-30 on the names its list had left out: an aspect's three-letter code by its one-letter code, the one-letter code of a three-letter code, the aspect of a three-letter code, and a three-letter code's integer in the reranker's features; and the web's map of an aspect's three-letter code (apps/web/lib/stratumProteins.ts). They replace _CODE_TO_CAFA, _CAFA_TO_CODE, _CAFA_TO_ASPECT, _CAFA_TO_RERANKER_CODE and ASPECT_CAFA, now retired"
+    names:
+    - '_CODE_TO_THREE_LETTER_CODE'
+    - '_THREE_LETTER_CODE_TO_CODE'
+    - '_THREE_LETTER_CODE_TO_ASPECT'
+    - '_THREE_LETTER_CODE_TO_RERANKER_CODE'
+    - 'ASPECT_THREE_LETTER_CODE'
   deprecated_names:
   - 'ASPECT_CAFA_CODES'
   - 'Aspect.cafa'
@@ -956,6 +1000,11 @@ concepts:
   - 'NAMESPACE_TO_CAFA'
   - 'CAFA_TO_NAMESPACE'
   - 'aspectCafa'
+  - '_CODE_TO_CAFA'
+  - '_CAFA_TO_CODE'
+  - '_CAFA_TO_ASPECT'
+  - '_CAFA_TO_RERANKER_CODE'
+  - 'ASPECT_CAFA'
   naming_conflict: Aspect, namespace, branch and sub-ontology; two sets of codes.
 - id: cell
   status: accepted
@@ -2008,36 +2057,6 @@ concepts:
     - 'earlier_codes'
     - 'earlier'
     - 'current'
-  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted module that holds ADR-D58's limit on a short name, the one every check reads"
-    names:
-    - 'protea.core.contracts.short_name'
-  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted constants of that module: the most characters a short name may have, 77, the longest short name the platform derives (own-annotations-phylogenetic-orthology-reviewed-field-signature-own-graph-227); the form of a short name, as a regular expression the database reads; and the check constraint built from both that closes a short_name column. SHORT_NAME_MAX, 64 in the method model and in run_count_map until then, and SHORT_NAME_CHECK, until then the cut photo's and the evidence channel table's own, keep their spellings in the one module"
-    names:
-    - 'SHORT_NAME_MAX'
-    - 'SHORT_NAME_PATTERN'
-    - 'SHORT_NAME_CHECK'
-  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted private constants of the method contract (protea.core.contracts.method), which imports nothing outside the standard library: its restatement of SHORT_NAME_MAX for a method's code, which a test holds equal to it, and the most characters a method pin's role may have, the width of method_pin.role (64). They replace _SLUG_MAX, now retired"
-    names:
-    - '_SHORT_NAME_MAX'
-    - '_ROLE_MAX'
-  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted migration, which widens every short_name column and method.code from 64 to 77 characters and replaces the eight checks of a short name's length, changing the catalog only and writing no row; and its constant, the 64-character check the earlier migrations installed, which its downgrade restores"
-    names:
-    - '6b1e4d8a2f57_a_short_name_holds_every_name_the_platform_derives'
-    - 'PREVIOUS_SHORT_NAME_CHECK'
-  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted test modules: one derives every short name the platform makes at its widest input, fails when one does not fit and pins the longest as the limit; the other checks the widening migration's chain, texts and columns, and its downgrade's refusal on Postgres"
-    names:
-    - 'tests/test_the_short_name_holds_every_derived_name.py'
-    - 'tests/test_the_short_name_widening_migration.py'
-  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted test helper module, which loads a migration by its revision for the tests that compare a model's check with its migrations', and its names: a migration loaded by its revision id, the widening migration loaded by path, its revision id, its file, and the folder of the migration files (alembic/versions)"
-    names:
-    - 'tests/helpers/short_name_widening.py'
-    - 'load_revision'
-    - 'widening_migration'
-    - 'WIDENING_REVISION'
-    - 'WIDENING_PATH'
-    - 'VERSIONS'
-  deprecated_names:
-  - '_SLUG_MAX'
   naming_conflict: The panel uses its own ids; recipe names parameters and the October method.
 - id: method_family
   status: accepted
@@ -2233,6 +2252,64 @@ concepts:
   - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted test module, the guard: it refuses a competition's name in any name or value the code declares or spells, but a source cited by its own name, an earlier name spelled as a value and a listed path"
     names:
     - 'tests/test_no_name_carries_a_competition.py'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted test module, by the author's decision of 2026-11-30 on the names its list had left out: every earlier name a stored record or a caller cites still reads, and every writer writes the current one"
+    names:
+    - 'tests/test_earlier_names_still_read.py'
+# Version 0.2.14: accepted by the author on 2026-11-30, the card of ADR-D58's short name, which holds
+# the names of PROTEA #1373.
+- id: short_descriptor
+  status: accepted
+  label_en: short descriptor
+  label_es: descriptor breve
+  label_de: kurzer Deskriptor
+  label_pt: descritor curto
+  label_zh: 简短描述符
+  candidate_names:
+  - short descriptor
+  canonical_name: short descriptor
+  top_category: data
+  definition_en: >-
+    The short, unique and stable identifier every entity carries (cut photos, banks, windows, methods
+    and the rest), a lowercase slug of at most 77 characters, derived from what distinguishes the
+    entity from its siblings and never rewritten once a row exists (ADR-D58, with its dated note in
+    PROTEA #1373).
+  current_names:
+  - where: "PROTEA, ADR-D58's column in each of the nine tables whose rows carry one (cut_photo, evidence_channel_table, lexicon_bank, embedding_bank, segment_families, window_placement, homology_self_scores, homology_table and method), recorded with the card"
+    names:
+    - 'short_name'
+  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted module that holds ADR-D58's limit on a short name, the one every check reads"
+    names:
+    - 'protea.core.contracts.short_name'
+  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted constants of that module: the most characters a short name may have, 77, the longest short name the platform derives (own-annotations-phylogenetic-orthology-reviewed-field-signature-own-graph-227); the form of a short name, as a regular expression the database reads; and the check constraint built from both that closes a short_name column. SHORT_NAME_MAX, 64 in the method model and in run_count_map until then, and SHORT_NAME_CHECK, until then the cut photo's and the evidence channel table's own, keep their spellings in the one module"
+    names:
+    - 'SHORT_NAME_MAX'
+    - 'SHORT_NAME_PATTERN'
+    - 'SHORT_NAME_CHECK'
+  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted private constants of the method contract (protea.core.contracts.method), which imports nothing outside the standard library: its restatement of SHORT_NAME_MAX for a method's code, which a test holds equal to it, and the most characters a method pin's role may have, the width of method_pin.role (64). They replace _SLUG_MAX, now retired"
+    names:
+    - '_SHORT_NAME_MAX'
+    - '_ROLE_MAX'
+  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted migration, which widens every short_name column and method.code from 64 to 77 characters and replaces the eight checks of a short name's length, changing the catalog only and writing no row; and its constant, the 64-character check the earlier migrations installed, which its downgrade restores"
+    names:
+    - '6b1e4d8a2f57_a_short_name_holds_every_name_the_platform_derives'
+    - 'PREVIOUS_SHORT_NAME_CHECK'
+  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted test modules: one derives every short name the platform makes at its widest input, fails when one does not fit and pins the longest as the limit; the other checks the widening migration's chain, texts and columns, and its downgrade's refusal on Postgres"
+    names:
+    - 'tests/test_the_short_name_holds_every_derived_name.py'
+    - 'tests/test_the_short_name_widening_migration.py'
+  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted test helper module, which loads a migration by its revision for the tests that compare a model's check with its migrations', and its names: a migration loaded by its revision id, the widening migration loaded by path, its revision id, its file, and the folder of the migration files (alembic/versions)"
+    names:
+    - 'tests/helpers/short_name_widening.py'
+    - 'load_revision'
+    - 'widening_migration'
+    - 'WIDENING_REVISION'
+    - 'WIDENING_PATH'
+    - 'VERSIONS'
+  - where: "PROTEA #1373, a short name holds every name the platform derives (ADR-D58, decision 2, and its note of 2026-11-30), accepted private constant of that migration, by the author's decision of 2026-11-30 on the names its list had left out: the query that counts the short names and method codes longer than 64 characters, which the restored columns could not hold, so that the downgrade refuses while there is one"
+    names:
+    - '_NAMES_PAST_THE_EARLIER_LIMIT'
+  deprecated_names:
+  - '_SLUG_MAX'
 - id: model_weights
   status: accepted
   label_en: model weights
@@ -2635,6 +2712,9 @@ concepts:
     names:
     - 'tests/test_a_receipt_says_only_what_the_run_record_supports.py'
     - 'apps/web/tests/aRunSaysItDidNotFinishOnlyOnEvidence.test.tsx'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted function of scripts/evaluate_external_tool.py, by the author's decision of 2026-11-30 on the names its list had left out: it writes an external tool's predictions for the window's targets as three columns. It replaces write_cafa_predictions, now retired"
+    names:
+    - 'write_three_column_predictions'
   deprecated_names:
   - '/v1/embeddings/prediction-sets/{set_id}/predictions-cafa.tsv'
   - 'predictions_cafa_<id>.tsv'
@@ -2643,6 +2723,7 @@ concepts:
   - 'iter_predictions_cafa_tsv'
   - 'protea.services._embeddings_cafa_helpers'
   - '_CAMPAIGN'
+  - 'write_cafa_predictions'
 - id: prediction_explanation
   status: accepted
   label_en: prediction explanation
@@ -2773,6 +2854,15 @@ concepts:
     - 'EVALUATOR_NORM'
     - 'EVALUATOR_PROP'
     - 'EVALUATOR_NO_ORPHANS'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted constant of the stratum page's reader of a namespace the evaluation dropped (protea.api.routers._stratum_drops), by the author's decision of 2026-11-30 on the names its list had left out: the event the evaluation records a refused namespace with, under its current name and its earlier one, which stored events keep"
+    names:
+    - 'DROP_EVENTS'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted test modules of evaluate_prediction_set, by the author's decision of 2026-11-30 on the names its list had left out: the operation, its helpers, its strata and its summary. They replace tests/test_run_cafa_evaluation.py, tests/test_run_cafa_helpers.py, tests/test_run_cafa_strata.py and tests/test_run_cafa_summary.py, now retired"
+    names:
+    - 'tests/test_evaluate_prediction_set.py'
+    - 'tests/test_evaluate_prediction_set_helpers.py'
+    - 'tests/test_evaluate_prediction_set_strata.py'
+    - 'tests/test_evaluate_prediction_set_summary.py'
   deprecated_names:
   - 'f_w'
   - 'run_cafa_evaluation'
@@ -2800,6 +2890,10 @@ concepts:
   - 'CAFAEVAL_NORM'
   - 'CAFAEVAL_PROP'
   - 'CAFAEVAL_NO_ORPHANS'
+  - 'tests/test_run_cafa_evaluation.py'
+  - 'tests/test_run_cafa_helpers.py'
+  - 'tests/test_run_cafa_strata.py'
+  - 'tests/test_run_cafa_summary.py'
 - id: exploration
   status: accepted
   label_en: exploration
@@ -4096,9 +4190,13 @@ concepts:
   - where: "PROTEA #1372, every name says what the thing is, never a competition's, existing code name of the calibration gate, renamed with its module (protea.core.own_graph_frame): a protein's GO terms by aspect, the type a t0 state is read as. It replaces lafa_frame.ByAspect, now retired"
     names:
     - 'own_graph_frame.ByAspect'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted code name of the calibration gate (protea.core.operations._calibration_frame), by the author's decision of 2026-11-30 on the names its list had left out: a window of the own-graph frame, whose t0 side a method may read, or a refusal, since a calibration keys its strata by the t0 category, read on that frame only. It replaces lafa_window, now retired"
+    names:
+    - 'own_graph_window'
   deprecated_names:
   - 'KnownTerms'
   - 'lafa_frame.ByAspect'
+  - 'lafa_window'
 - id: hierarchy_restoration
   status: accepted
   label_en: hierarchy restoration
@@ -4340,11 +4438,15 @@ concepts:
   - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted method code of the direct variant over the reviewed experimental members. A renamed code names a new method: the methods under the earlier code, term-frequency-lafa-direct, now retired, stay as history, and PROTEA resolves that code to this one (method_code_successor)"
     names:
     - 'term-frequency-direct-reviewed-experimental'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted validator of run_term_frequency's payload, by the author's decision of 2026-11-30 on the names its list had left out: the direct variant counts the reviewed experimental population. It replaces the_literal_counts_lafas_population, now retired"
+    names:
+    - 'the_literal_counts_the_reviewed_experimental_population'
   deprecated_names:
   - 'term-frequency-lafa-direct-container'
   - 'lafa_direct'
   - 'LAFA_TERMS_PER_ASPECT'
   - 'term-frequency-lafa-direct'
+  - 'the_literal_counts_lafas_population'
   ladder_order: 10
   ladder_position: '0'
   method_family: explainable-units
@@ -4408,6 +4510,9 @@ concepts:
   - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted constant of run_own_annotations: the own annotations method's code on the own-graph frame, own-annotations-nonexp-own-graph. It replaces LAFA_CODE, now retired"
     names:
     - 'OWN_GRAPH_CODE'
+  - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted code name of run_own_annotations, by the author's decision of 2026-11-30 on the names its list had left out: the targets' own GO terms as the own-graph frame states t0, from t0's rows alone. It replaces lafa_positives, now retired"
+    names:
+    - 'own_graph_positives'
   deprecated_names:
   - 'own-annotations-nonexp-lafa-container'
   - 'own-annotations-recipe-channels-lafa-container'
@@ -4416,6 +4521,7 @@ concepts:
   - 'own-annotations-<channel words>-lafa'
   - '-lafa'
   - 'LAFA_CODE'
+  - 'lafa_positives'
   ladder_order: 20
   ladder_position: '1'
   method_family: explainable-units

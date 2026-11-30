@@ -43,12 +43,17 @@ protein_function_prediction:arm a skos:Concept ;
 
 protein_function_prediction:aspect a skos:Concept ;
     skos:definition "A branch of GO: biological process, molecular function or cellular component, the Gene Ontology's own namespace names."@en ;
-    skos:hiddenLabel "ASPECT_CAFA_CODES",
+    skos:hiddenLabel "ASPECT_CAFA",
+        "ASPECT_CAFA_CODES",
         "Aspect.cafa",
         "Aspect.from_cafa",
         "CAFA_OF",
         "CAFA_TO_NAMESPACE",
         "NAMESPACE_TO_CAFA",
+        "_CAFA_TO_ASPECT",
+        "_CAFA_TO_CODE",
+        "_CAFA_TO_RERANKER_CODE",
+        "_CODE_TO_CAFA",
         "aspectCafa" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "aspect"@en,
@@ -344,7 +349,13 @@ protein_function_prediction:frame a skos:Concept ;
         "protea.core._lafa_frame_data",
         "protea.core.lafa_frame",
         "refuse_unless_lafa",
-        "resolve_lafa_window" ;
+        "resolve_lafa_window",
+        "tests/test_cut_state_lafa.py",
+        "tests/test_lafa_frame.py",
+        "tests/test_lafa_frame_migration.py",
+        "tests/test_lafa_frame_parity.py",
+        "tests/test_lafa_frame_store.py",
+        "tests/test_lafa_profile_acceptance.py" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "frame"@en,
         "marco"@es ;
@@ -498,7 +509,6 @@ protein_function_prediction:mark_release a skos:Concept ;
 
 protein_function_prediction:method a skos:Concept ;
     skos:definition "A PROTEA method row: family, semantic code, instance cut and recipe, with an id derived from its specification."@en ;
-    skos:hiddenLabel "_SLUG_MAX" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "method"@en,
         "método"@es ;
@@ -628,6 +638,7 @@ protein_function_prediction:own_annotations a skos:Concept ;
     skos:definition "Rung 1: a protein's own annotations at t0 that are not experimental (curated, phylogenetic and electronic evidence), given to it as predictions: the floor every transfer has to clear. The literal variant reproduces democafa's non-experimental baseline; the recipe variant reads the recipe channels."@en ;
     skos:hiddenLabel "-lafa",
         "LAFA_CODE",
+        "lafa_positives",
         "own-annotations-<channel words>-lafa",
         "own-annotations-nonexp-lafa",
         "own-annotations-nonexp-lafa-container",
@@ -672,7 +683,8 @@ protein_function_prediction:prediction_set a skos:Concept ;
         "iter_predictions_cafa_tsv",
         "predictions_cafa_<id>.tsv",
         "prepare_cafa_export",
-        "protea.services._embeddings_cafa_helpers" ;
+        "protea.services._embeddings_cafa_helpers",
+        "write_cafa_predictions" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "prediction set"@en,
         "conjunto de predicciones"@es ;
@@ -854,6 +866,18 @@ protein_function_prediction:shared_fold_assignment a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:short_descriptor a skos:Concept ;
+    skos:definition "The short, unique and stable identifier every entity carries (cut photos, banks, windows, methods and the rest), a lowercase slug of at most 77 characters, derived from what distinguishes the entity from its siblings and never rewritten once a row exists (ADR-D58, with its dated note in PROTEA #1373)."@en ;
+    skos:hiddenLabel "_SLUG_MAX" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "kurzer Deskriptor"@de,
+        "short descriptor"@en,
+        "descriptor breve"@es,
+        "descritor curto"@pt,
+        "简短描述符"@zh ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:simultaneous_intervals a skos:Concept ;
     skos:definition "The 95 % percentile intervals of a paired comparison that hold for its nine cells together: one per-cell level, raised until 95 % of the shared protein resamples keep every cell inside its interval, with the number of resamples raised until the Monte Carlo error of every bound is below 0.001."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -918,7 +942,8 @@ protein_function_prediction:supervised_head a skos:Concept ;
 protein_function_prediction:t0_category a skos:Concept ;
     skos:definition "The knowledge category a method may use, decided from the protein's closed t0 experimental state alone, under the t0 rules for NOT rows and remapping: PK in an aspect where that state has a GO term, LK where it has one only in another aspect, NK otherwise. It never reads t1 or the window's truth; its disagreements with the evaluator's category are counted per window."@en ;
     skos:hiddenLabel "KnownTerms",
-        "lafa_frame.ByAspect" ;
+        "lafa_frame.ByAspect",
+        "lafa_window" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "t0 category"@en,
         "categoría en t0"@es ;
@@ -939,7 +964,8 @@ protein_function_prediction:term_frequency a skos:Concept ;
     skos:hiddenLabel "LAFA_TERMS_PER_ASPECT",
         "lafa_direct",
         "term-frequency-lafa-direct",
-        "term-frequency-lafa-direct-container" ;
+        "term-frequency-lafa-direct-container",
+        "the_literal_counts_lafas_population" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "Häufigkeit der GO-Terme"@de,
         "GO term frequency"@en,
@@ -1022,7 +1048,11 @@ protein_function_prediction:weighted_maximum_f_measure a skos:Concept ;
         "protea.core.operations._run_cafa_summary",
         "protea.core.operations.run_cafa_evaluation",
         "run_cafa_evaluation",
-        "run_cafa_evaluation.*" ;
+        "run_cafa_evaluation.*",
+        "tests/test_run_cafa_evaluation.py",
+        "tests/test_run_cafa_helpers.py",
+        "tests/test_run_cafa_strata.py",
+        "tests/test_run_cafa_summary.py" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "weighted maximum F-measure"@en,
         "medida F máxima ponderada"@es ;
@@ -1062,7 +1092,8 @@ protein_function_prediction:window_truth a skos:Concept ;
     skos:definition "The experimental GO terms gained from t0 to t1 under the rules of the window; what is known at t0 are known annotations."@en ;
     skos:hiddenLabel "CAFA_BINDING_TERMS",
         "cafa",
-        "drop_cafa_binding_only_f" ;
+        "drop_cafa_binding_only_f",
+        "tests/test_cafa_binding_rule.py" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "window truth"@en,
         "verdad de una ventana"@es ;
@@ -1159,6 +1190,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:segment_family,
         protein_function_prediction:segmental_lexicon,
         protein_function_prediction:shared_fold_assignment,
+        protein_function_prediction:short_descriptor,
         protein_function_prediction:simultaneous_intervals,
         protein_function_prediction:source,
         protein_function_prediction:source_release,
