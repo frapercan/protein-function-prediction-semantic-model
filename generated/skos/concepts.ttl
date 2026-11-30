@@ -210,10 +210,11 @@ protein_function_prediction:exploration a skos:Concept ;
     protein_function_prediction_schema:top_category "activity" .
 
 protein_function_prediction:file_stage a skos:Concept ;
-    skos:definition "A step of the platform that runs away from the server, on files only and with no database: it checks the digests of what it reads, records the digests of what it writes, and prints its success line only when every step succeeded. Every cluster job runs one: the measure and the build of a cut photo, the homology table of a cut and its self scores, the banks, and the training and the vectors of the segment encoder, with the UniRef50 sample it is pretrained on."@en ;
+    skos:definition "A step of the platform that runs away from the server, on files only and with no database: it checks the digests of what it reads, records the digests of what it writes, and prints its success line only when every step succeeded. Every cluster job runs one: the measure and the build of a cut photo, the homology table of a cut, its self scores and the homology diagnostics of the toy windows, the banks, and the training and the vectors of the segment encoder, with the UniRef50 sample it is pretrained on."@en ;
     skos:example "cut_photo_build.sh: the build of a cut photo",
         "embedding_bank.sh and lexicon_bank.sh: the banks",
         "homology_build.sh: the homology table of a cut",
+        "homology_diagnostics.sh: the homology diagnostics of the toy windows",
         "homology_self_scores.sh: the self scores of the homology vote",
         "own_encoder_bank.sh: the segment encoder" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -245,6 +246,17 @@ protein_function_prediction:go_term a skos:Concept ;
     skos:prefLabel "GO term"@en,
         "término GO"@es ;
     protein_function_prediction_schema:external_match "Gene Ontology: term" ;
+    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:held_out_test_window a skos:Concept ;
+    skos:altLabel "frame digest stamp"@en,
+        "guard boundary"@en,
+        "revision stamp"@en ;
+    skos:definition "The held-out test 227->230, kept for the final frozen method alone; revision and digest stamps; the guard boundary is the last readable release, 227."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "held-out test window"@en,
+        "prueba reservada, sellos y frontera de guarda"@es ;
     protein_function_prediction_schema:status "candidate" ;
     protein_function_prediction_schema:top_category "data" .
 
@@ -485,7 +497,7 @@ protein_function_prediction:protein_group a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:reading_of_an_arm a skos:Concept ;
-    skos:definition "The per-cell calibration of an arm, rung 5: fitted out of fold on the benchmark pairs of the fitting windows and applied to the arm's set on the selection window. Every arm is compared through its reading, and its declared threshold lives on that scale."@en ;
+    skos:definition "The per-cell calibration of an arm, rung 5: fitted out of fold on the benchmark pairs of the fitting windows and applied to the arm's set on the selection window. Every arm is compared through its reading, and its declared threshold lives on that scale. Every single-source reading compared against another arm labels its one source single-source, so both sides of a comparison carry one label; distinct sub-source labels appear only inside the multi-source fits of rung 7 (the author, 2026-11-30)."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "reading of an arm"@en,
         "lectura de una configuración evaluada"@es ;
@@ -654,17 +666,6 @@ protein_function_prediction:space_statistics a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
-protein_function_prediction:spent_test_window a skos:Concept ;
-    skos:altLabel "frame digest stamp"@en,
-        "guard boundary"@en,
-        "revision stamp"@en ;
-    skos:definition "The single read of 227->230; revision and digest stamps; the guard boundary is the last readable release, 227."@en ;
-    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "spent test window"@en,
-        "prueba gastada, sellos y frontera de guarda"@es ;
-    protein_function_prediction_schema:status "candidate" ;
-    protein_function_prediction_schema:top_category "data" .
-
 protein_function_prediction:stratum a skos:Concept ;
     skos:altLabel "band"@en,
         "nearest experimental donor identity"@en ;
@@ -720,6 +721,7 @@ protein_function_prediction:term_frequency a skos:Concept ;
 
 protein_function_prediction:top_hit_identity a skos:Concept ;
     skos:definition "Rung 2a: the GO terms of a target's best hit in the cut's homology table, each scored by the hit's sequence identity: the CAFA BLAST baseline. Its literal variant reads the CAFA5 donors."@en ;
+    skos:hiddenLabel "search-parity" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "top-hit identity"@en,
         "identidad del mejor acierto"@es ;
@@ -767,8 +769,9 @@ protein_function_prediction:weighted_f_measures a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:window_role a skos:Concept ;
-    skos:definition "The use a study allows for a window: fitting, selection, or the single read already spent."@en ;
-    skos:hiddenLabel "SELECTION_ROLE" ;
+    skos:definition "The use a study allows for a window: fitting, selection, or the held-out test, on which only the final frozen method is evaluated, once, by the author's word."@en ;
+    skos:hiddenLabel "SELECTION_ROLE",
+        "test_spent" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "window role"@en,
         "papel de ventana"@es ;
@@ -793,7 +796,7 @@ protein_function_prediction:window_truth a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.4" ;
+    dcterms:hasVersion "0.2.5" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
@@ -821,6 +824,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:fitting_window_image_of_the_adoption_rule,
         protein_function_prediction:frame,
         protein_function_prediction:go_term,
+        protein_function_prediction:held_out_test_window,
         protein_function_prediction:hierarchy_restoration,
         protein_function_prediction:homology_vote,
         protein_function_prediction:information_accretion_table,
@@ -860,7 +864,6 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:source,
         protein_function_prediction:source_release,
         protein_function_prediction:space_statistics,
-        protein_function_prediction:spent_test_window,
         protein_function_prediction:stratum,
         protein_function_prediction:supervised_head,
         protein_function_prediction:t0_category,

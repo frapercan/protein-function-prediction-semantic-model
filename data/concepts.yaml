@@ -7,10 +7,11 @@
 # accepted in bulk the same evening; version 0.2.2 records the names of the own segment encoder's pretraining,
 # accepted in bulk on 2026-11-28 and 2026-11-29; version 0.2.3 adds the file stage and settles the spellings
 # the author accepted on 2026-11-29; version 0.2.4 records the names of the calibration and the identity gate,
-# accepted in bulk the same day. See README.md, "Status".
+# accepted in bulk the same day; version 0.2.5 records names addendum 5, accepted in bulk on 2026-11-30,
+# and names the held-out test's window role held_out_test. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.4
+version: 0.2.5
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -36,6 +37,13 @@ description: >-
   addendum 4, accepted in bulk on 2026-11-29: the words that code's surfaces carry and no accepted list
   held (payload fields, result keys, record and store keys, job events, pin roles, method codes, values
   and error codes), with one word of PROTEA #1329, six of them at the spellings accepted with it.
+  Version 0.2.5 records names addendum 5, accepted in bulk on 2026-11-30: the names stage S9 of the
+  literature ladder's toy driver writes (weights names, job descriptions, record keys and its recall
+  record), the source label of a single-source reading, the cluster status helper's file, the homology
+  diagnostics of the toy windows with their two settings at the spellings the author chose, the reader
+  of recall beyond rank of PROTEA #1317 as existing names, and lexico-final beside lexico-93k. It also
+  renames the window role test_spent to held_out_test, as the author decided the same night, and the
+  card of the 227->230 test becomes the held-out test window.
 concepts:
 - id: go_term
   status: candidate
@@ -246,11 +254,12 @@ concepts:
   - window role
   top_category: data
   definition_en: >-
-    The use a study allows for a window: fitting, selection, or the single read already spent.
+    The use a study allows for a window: fitting, selection, or the held-out test, on which only the
+    final frozen method is evaluated, once, by the author's word.
   values:
   - training
   - validation
-  - test_spent
+  - held_out_test
   current_names:
   - where: PROTEA, legacy
     names:
@@ -260,7 +269,7 @@ concepts:
     names:
     - training
     - validation
-    - test_spent
+    - held_out_test
   - where: split_registry
     names:
     - train
@@ -275,6 +284,7 @@ concepts:
     - 'SELECTION_WINDOW_ROLE'
   deprecated_names:
   - 'SELECTION_ROLE'
+  - 'test_spent'
   naming_conflict: >-
     Two vocabularies in one column; test is 227->230 in the laboratory and v226-v230 in the reranker's.
 - id: frame
@@ -823,7 +833,7 @@ concepts:
   - where: count map
     names:
     - first source
-  - where: ADR-D65, unmerged
+  - where: ADR-D65, merged (PROTEA c3107993, status Proposed)
     names:
     - explainable sources
   naming_conflict: A data origin and a component of a family share the word.
@@ -842,6 +852,7 @@ concepts:
     names:
     - lexicon
     - lexico-93k
+    - lexico-final
   - where: panel
     names:
     - Mapa de temas
@@ -912,6 +923,28 @@ concepts:
   - where: PROTEA third batch, accepted recipe keys
     names:
     - 'floor'
+  - where: PROTEA third batch, existing script of the reader of recall beyond rank
+    names:
+    - 'scripts/count_map_recall_beyond_rank.py'
+  - where: PROTEA third batch, existing record keys of the reader of recall beyond rank
+    names:
+    - 'prediction_set_id'
+    - 'evaluation_set_id'
+    - 'limit_per_entry'
+    - 'rows'
+    - 'rank'
+    - 'recall'
+    - 'nk'
+    - 'lk'
+    - 'pk'
+    - 'all'
+    - 'true_pairs'
+    - 'within_rank'
+    - 'past_rank'
+    - 'missed'
+    - 'recall_within_rank'
+    - 'recall_at_the_floor'
+    - 'recall_past_rank'
   naming_conflict: The panel names it after its units; the docs are silent; its ADRs are unmerged.
   ladder_order: 160
   ladder_position: 12a
@@ -1064,19 +1097,19 @@ concepts:
     names:
     - D31-D34
   naming_conflict: Five series reuse D numbers.
-- id: spent_test_window
+- id: held_out_test_window
   status: candidate
-  label_en: spent test window
-  label_es: prueba gastada, sellos y frontera de guarda
+  label_en: held-out test window
+  label_es: prueba reservada, sellos y frontera de guarda
   candidate_names:
-  - spent test window
+  - held-out test window
   - revision stamp
   - frame digest stamp
   - guard boundary
   top_category: data
   definition_en: >-
-    The single read of 227->230; revision and digest stamps; the guard boundary is the last readable release,
-    227.
+    The held-out test 227->230, kept for the final frozen method alone; revision and digest stamps; the
+    guard boundary is the last readable release, 227.
   current_names:
   - where: user interface
     names:
@@ -1111,6 +1144,26 @@ concepts:
   - 'rung 0: GO term frequency'
   - 'rung 3: the protein language model nearest neighbour'
   - 'rung 8: the calibrated maximum'
+  current_names:
+  - where: literature ladder driver, stage S9, accepted job descriptions
+    names:
+    - 'Ladder toy, stage S9, rung 12a: <what the job does>'
+    - 'Ladder toy, stage S9, rung 5: <what the job does>'
+  - where: literature ladder driver, stage S9, accepted record keys
+    names:
+    - 'lexicon_variant_choice'
+    - 'known_optimism'
+    - 'expected_axis'
+    - 'deferred'
+    - 'count_maps'
+    - 'evaluations'
+    - 'recall_beyond_rank'
+    - 'transport_threshold'
+    - 'readings'
+    - 'comparisons'
+  - where: literature ladder driver, stage S9, accepted record file
+    names:
+    - 'records/S9-count-map-recall.json'
 - id: rung
   status: accepted
   label_en: rung
@@ -1406,6 +1459,10 @@ concepts:
   definition_en: >-
     A threshold declared on raw scores on the fitting windows and read on another window: it shows how a
     raw scale travels from window to window, and decides nothing.
+  current_names:
+  - where: literature ladder driver, stage S9, accepted weights names
+    names:
+    - 'ladder-toy-transport-threshold-count-map-families-permissive-lexico-93k-raw'
 - id: reading_of_an_arm
   status: accepted
   label_en: reading of an arm
@@ -1417,7 +1474,10 @@ concepts:
   definition_en: >-
     The per-cell calibration of an arm, rung 5: fitted out of fold on the benchmark pairs of the fitting
     windows and applied to the arm's set on the selection window. Every arm is compared through its
-    reading, and its declared threshold lives on that scale.
+    reading, and its declared threshold lives on that scale. Every single-source reading compared against
+    another arm labels its one source single-source, so both sides of a comparison carry one label;
+    distinct sub-source labels appear only inside the multi-source fits of rung 7 (the author,
+    2026-11-30).
   current_names:
   - where: PROTEA, accepted fields of compare_paired_panels
     names:
@@ -1432,6 +1492,14 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted fields of the compare_paired_panels.method_axis event
     names:
     - 'gate'
+  - where: literature ladder driver, accepted source label of a single-source reading (sources[].label)
+    names:
+    - 'single-source'
+  - where: literature ladder driver, stage S9, accepted weights names
+    names:
+    - 'ladder-toy-reading-count-map-families-permissive-lexico-93k'
+    - 'ladder-toy-reading-ankh-base-level-1-truth'
+    - 'ladder-toy-reading-ankh-base-ours'
   ladder_order: 70
   ladder_position: '5'
 - id: operating_point_reading
@@ -2316,6 +2384,114 @@ concepts:
   - where: PROTEA third batch, accepted method codes
     names:
     - 'homology-top-hit'
+  - where: PROTEA homology diagnostics, accepted success line
+    names:
+    - 'HOMOLOGY_DIAGNOSTICS_BUILT <OUT>'
+  - where: PROTEA homology diagnostics, accepted job script, its Slurm name and its positional argument
+    names:
+    - 'deploy/cluster/homology_diagnostics.sh'
+    - 'homology-diagnostics'
+    - 'TARGETS'
+  - where: PROTEA homology diagnostics, accepted log lines
+    names:
+    - 'targets <list> sha256 <sha>'
+    - 'report exit <code> (<status>); sha256 <sha>'
+  - where: PROTEA homology diagnostics, accepted module, pass and flag
+    names:
+    - 'protea.core.homology.diagnostics'
+    - 'report'
+    - '--targets'
+  - where: PROTEA homology diagnostics, accepted code names
+    names:
+    - 'REPORT'
+    - 'SETTINGS'
+    - 'POOL_BREADTH'
+    - 'TARGETS_FASTA'
+    - 'POOL_FASTA'
+    - 'md5_list_sha256'
+    - 'target_md5s'
+    - 'pool_md5s'
+    - 'search_command'
+    - 'report_pass'
+  - where: PROTEA homology diagnostics, accepted code names spelled as in the homology table's builder
+    names:
+    - 'OUTPUTS'
+    - 'HIT_COLUMNS'
+    - 'prepare_pass'
+    - 'search_pass'
+    - 'hits_table'
+  - where: PROTEA homology diagnostics, accepted layout of its targets and its output folder
+    names:
+    - 'TARGETS/<cut>.md5'
+    - 'OUT/<cut>/targets.fasta'
+    - 'OUT/<cut>/pool.fasta'
+    - 'OUT/<cut>/<setting>/hits.parquet'
+    - 'OUT/diagnostics.json'
+  - where: PROTEA homology diagnostics, accepted layout spelled as in the homology table's builder
+    names:
+    - 'OUT/prepare.json'
+    - 'OUT/search.json'
+    - 'OUT/mmseqs.log'
+  - where: PROTEA homology diagnostics, accepted settings, as the author renamed them on 2026-11-30
+    names:
+    - 'mmseqs2-defaults'
+    - 'blast-like-breadth'
+  - where: PROTEA homology diagnostics, accepted keys of diagnostics.json
+    names:
+    - 'settings'
+    - 'cuts'
+    - 'searches'
+    - 'targets'
+    - 'targets_md5_list_sha256'
+    - 'targets_fasta_sha256'
+    - 'pool'
+    - 'pool.members'
+    - 'pool.sequences'
+    - 'pool.md5_list_sha256'
+    - 'pool.fasta_sha256'
+    - 'targets_with_hits'
+    - 'hits_per_target'
+    - 'top_hit_identity'
+    - 'p10'
+    - 'p25'
+    - 'p75'
+    - 'p90'
+    - 'targets_with_hits_in_both_settings'
+    - 'targets_whose_top_hit_differs'
+  - where: PROTEA homology diagnostics, accepted column of hits.parquet
+    names:
+    - 'nident'
+  - where: PROTEA homology diagnostics, existing spellings it reuses
+    names:
+    - 'status'
+    - 'complete'
+    - 'refused'
+    - 'revision'
+    - 'mmseqs.version'
+    - 'mmseqs.binary_sha256'
+    - 'command'
+    - 'seconds'
+    - 'hits'
+    - 'self_hits_dropped'
+    - 'photo'
+    - 'outputs'
+    - 'refusals.missing_outputs'
+    - 'refusals.search_ran'
+    - 'breadth_level'
+    - 'experimental'
+    - 'members_without_sequence'
+    - 'members_without_sequence_examples'
+    - 'min'
+    - 'p50'
+    - 'max'
+    - 'query_md5'
+    - 'target_md5'
+    - 'fident'
+    - 'alnlen'
+    - 'evalue'
+    - 'bits'
+  deprecated_names:
+  - 'search-parity'
   ladder_order: 30
   ladder_position: 2a
   method_family: explainable-units
@@ -2817,12 +2993,14 @@ concepts:
     A step of the platform that runs away from the server, on files only and with no database: it
     checks the digests of what it reads, records the digests of what it writes, and prints its
     success line only when every step succeeded. Every cluster job runs one: the measure and the
-    build of a cut photo, the homology table of a cut and its self scores, the banks, and the
-    training and the vectors of the segment encoder, with the UniRef50 sample it is pretrained on.
+    build of a cut photo, the homology table of a cut, its self scores and the homology diagnostics
+    of the toy windows, the banks, and the training and the vectors of the segment encoder, with the
+    UniRef50 sample it is pretrained on.
   examples:
   - 'cut_photo_build.sh: the build of a cut photo'
   - 'homology_build.sh: the homology table of a cut'
   - 'homology_self_scores.sh: the self scores of the homology vote'
+  - 'homology_diagnostics.sh: the homology diagnostics of the toy windows'
   - 'embedding_bank.sh and lexicon_bank.sh: the banks'
   - 'own_encoder_bank.sh: the segment encoder'
   current_names:
@@ -2846,3 +3024,6 @@ concepts:
     - '--sha256'
     - '--count-lines-starting'
     - '--line-counts'
+  - where: PROTEA cluster status helper, accepted file name
+    names:
+    - 'deploy/cluster/manifest_status.sh'
