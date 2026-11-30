@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.4, under review.
+Version 0.2.5, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -93,6 +93,23 @@ Version 0.2.4, under review.
   pick's `gains_by_cell`. `fit_windows`, `fold_digest` and `out_of_fold` are retired on the
   regime calibration card. `protein`, `sources` and `gains` are not retired, because other
   surfaces still use them.
+- Version 0.2.5 records names addendum 5, which the author accepted in bulk on 2026-11-30, as
+  current names on the cards they belong to, each entry saying what kind of name it is. From
+  stage S9 of the literature ladder's toy driver (the count map's half of route step A7), the
+  first driver names in the model: the weights names of the count map's transport threshold
+  (transport diagnostic) and of the stage's three readings, the count map's and the two Ankh
+  base neighbour arms' (reading of an arm), and the job descriptions of rungs 12a and 5, the
+  stage record's keys and its recall record (literature ladder). The source label of a reading is `single-source`: every single-source reading
+  compared against another arm carries it, and distinct sub-source labels appear only inside
+  the multi-source fits of rung 7, as the reading of an arm's definition now says. From PROTEA
+  #1330, the cluster status helper's file, `deploy/cluster/manifest_status.sh` (file stage).
+  From PROTEA #1331, the homology diagnostics of the toy windows (top-hit identity): the job,
+  its module, code names, layout, report keys and column, with the two settings at the
+  spellings the author chose, `mmseqs2-defaults` and `blast-like-breadth`; `search-parity` is
+  retired, `defaults` is not, because other surfaces still use it. The file stage counts the
+  diagnostics among its jobs. The reader of recall beyond rank that PROTEA #1317 added is
+  recorded as existing names (count map), and `lexico-final` stands beside `lexico-93k`
+  (segmental lexicon).
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
