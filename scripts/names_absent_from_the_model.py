@@ -33,20 +33,26 @@ WHAT IT DOES NOT READ YET: the API's request and response models, the vocabulari
 protea-contracts owns (the feature families among them), job events, refusal codes, and the
 values a payload field's own ``Literal`` annotation allows.
 
+WHAT IT LEAVES OUT. The platform's account and job tables (``OUT_OF_SCOPE_TABLES``: its users,
+their sessions, keys, tokens, quotas and audit, the anonymous quotas, the visitors' events, the
+support entries, and the jobs with their events and comments) and the columns only they use: the
+author decided on 2026-11-30 that they stay out of the model. A column another table also uses is
+still read, from that table alone. The report counts what it leaves out and says why.
+
 WHAT THE MODEL RECORDS. Every card's identifier, English label, canonical name, candidate
 names, current names, values and examples, and apart from them its retired names. A label is
 also read in its code spelling (``cut photo`` records ``cut_photo``); every other name only
 verbatim. A name counts as recorded when the model holds the same spelling on any card, whatever
 kind of name it is there: the report does not ask whether it is recorded as the same kind.
 
-WHAT IT PRINTS. For each kind, how many distinct names PROTEA uses, how many the model records,
-how many it retired and PROTEA still uses, and every absent one (neither recorded nor retired)
-with where PROTEA declares it. An absent code spelling (one with an underscore, a dot or a
-hyphen) that the model mentions without recording it, inside a longer recorded name (an event
-such as ``compare_paired_panels.method_axis``), in a where label or in a definition, names the
-cards that mention it; a plain word such as ``score`` is not searched, since prose holds it
-everywhere. The retired names PROTEA still uses are listed apart, because a retired spelling is
-one the code was meant to drop.
+WHAT IT PRINTS. For each kind, how many distinct names PROTEA uses, how many it leaves out, how
+many the model records, how many it retired and PROTEA still uses, and every absent one (neither
+recorded nor retired) with where PROTEA declares it. An absent code spelling (one with an
+underscore, a dot or a hyphen) that the model mentions without recording it, inside a longer
+recorded name (an event such as ``compare_paired_panels.method_axis``), in a where label or in a
+definition, names the cards that mention it; a plain word such as ``score`` is not searched,
+since prose holds it everywhere. The retired names PROTEA still uses are listed apart, because a
+retired spelling is one the code was meant to drop.
 
 Usage:
   uv run python scripts/names_absent_from_the_model.py --protea ../PROTEA
@@ -84,6 +90,29 @@ NOT_FIELDS = frozenset({"model_config"})
 
 #: The calls that map an ORM class's attribute to a column.
 COLUMN_CALLS = frozenset({"mapped_column", "Column"})
+
+#: The tables the report leaves out, with the columns only they use: the platform's accounts and
+#: jobs, which the author decided on 2026-11-30 stay out of the model.
+OUT_OF_SCOPE_TABLES = frozenset({
+    "anon_quota",
+    "api_key",
+    "auth_audit",
+    "email_token",
+    "user",
+    "user_quota",
+    "user_session",
+    "visitor_event",
+    "support_entry",
+    "job",
+    "job_comment",
+    "job_event",
+})
+#: Why they are left out, as the report says it.
+OUT_OF_SCOPE_REASON = (
+    "The account and job tables stay out of the model, as the author decided on 2026-11-30: "
+    "the users, their sessions, keys, tokens, quotas and audit, the anonymous quotas, the "
+    "visitors' events, the support entries, and the jobs with their events and comments."
+)
 
 #: The constant that lists the kinds of weights.
 WEIGHT_KINDS = "WEIGHT_KINDS"
@@ -537,7 +566,8 @@ def read_model(concepts: Path) -> Model:
 
 @dataclass
 class KindReport:
-    """One kind of name: what PROTEA uses, what the model records, retires and lacks."""
+    """One kind of name: what PROTEA uses, what the model records, retires and lacks, and what
+    the report leaves out."""
 
     kind: str
     places: dict[str, list[str]]
@@ -545,10 +575,33 @@ class KindReport:
     retired: dict[str, list[str]]
     absent: dict[str, list[str]]
     mentioned: dict[str, list[str]]
+    left_out: set[str] = field(default_factory=set)
+
+
+def out_of_scope(use: Use) -> bool:
+    """Whether a use is one of the out-of-scope tables or a column of one."""
+    if use.kind == "table":
+        return use.name in OUT_OF_SCOPE_TABLES
+    return use.kind == "column" and use.where in OUT_OF_SCOPE_TABLES
+
+
+def leave_out(uses: Iterable[Use]) -> tuple[list[Use], dict[str, set[str]]]:
+    """The uses the report reads, and by kind the names it leaves out: the out-of-scope tables
+    and the columns only they use. A column another table also uses keeps that table's uses."""
+    uses = list(uses)
+    kept = [use for use in uses if not out_of_scope(use)]
+    still_read = {(use.kind, use.name) for use in kept}
+    left: dict[str, set[str]] = defaultdict(set)
+    for use in uses:
+        if out_of_scope(use) and (use.kind, use.name) not in still_read:
+            left[use.kind].add(use.name)
+    return kept, left
 
 
 def compare(uses: Iterable[Use], model: Model) -> list[KindReport]:
-    """For each kind, the names PROTEA uses split into recorded and absent, and the retired ones."""
+    """For each kind, the names PROTEA uses split into recorded and absent, the retired ones, and
+    the ones the report leaves out."""
+    uses, left = leave_out(uses)
     by_kind: dict[str, dict[str, list[str]]] = {kind: defaultdict(list) for kind in KINDS}
     for use in uses:
         places = by_kind[use.kind][use.name]
@@ -563,7 +616,7 @@ def compare(uses: Iterable[Use], model: Model) -> list[KindReport]:
             name: where for name, where in places.items() if name not in recorded and name not in retired
         }
         mentioned = {name: cards for name in absent if (cards := model.mentions(name))}
-        reports.append(KindReport(kind, places, recorded, retired, absent, mentioned))
+        reports.append(KindReport(kind, places, recorded, retired, absent, mentioned, left[kind]))
     return reports
 
 
@@ -572,6 +625,29 @@ def places_text(places: list[str]) -> str:
     shown = "; ".join(f"`{place}`" for place in places[:PLACES_SHOWN])
     rest = len(places) - PLACES_SHOWN
     return shown + (f"; and {rest} more" if rest > 0 else "")
+
+
+def out_of_scope_section(reports: list[KindReport]) -> list[str]:
+    """What the report leaves out, how many names, and why."""
+    left = {r.kind: r.left_out for r in reports}
+    tables = sorted(left.get("table", set()))
+    columns = left.get("column", set())
+    total = len(set().union(*left.values()))
+    lines = [
+        f"## Out of scope: {total} names",
+        "",
+        OUT_OF_SCOPE_REASON,
+        "The report leaves out these tables and the columns only they use; a column another table",
+        "also uses is read from that table alone.",
+        "",
+        f"- Tables, {len(tables)}: " + (", ".join(f"`{table}`" for table in tables) or "none"),
+        f"- Columns only they use: {len(columns)}",
+    ]
+    missing = sorted(OUT_OF_SCOPE_TABLES - set(tables))
+    if missing:
+        listed = ", ".join(f"`{table}`" for table in missing)
+        lines.append(f"- Listed as out of scope, and not declared by PROTEA: {listed}")
+    return [*lines, ""]
 
 
 def render(
@@ -585,21 +661,25 @@ def render(
         "",
         "A name is recorded when the model holds the same spelling on any card, retired when a card",
         "retires it, and absent when it is neither. Mentioned: an absent code spelling the model holds",
-        "inside a longer name, in a where label or in a definition.",
+        "inside a longer name, in a where label or in a definition. Out of scope: a name the report",
+        "leaves out, as the next section says.",
         "",
-        "| Kind | Used | Recorded | Retired, still used | Absent | Absent, mentioned |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Kind | Used | Out of scope | Recorded | Retired, still used | Absent | Absent, mentioned |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for r in reports:
         lines.append(
-            f"| {r.kind} | {len(r.places)} | {len(r.recorded)} | {len(r.retired)} | "
-            f"{len(r.absent)} | {len(r.mentioned)} |"
+            f"| {r.kind} | {len(set(r.places) | r.left_out)} | {len(r.left_out)} | "
+            f"{len(r.recorded)} | {len(r.retired)} | {len(r.absent)} | {len(r.mentioned)} |"
         )
-    parts = ("places", "recorded", "retired", "absent", "mentioned")
-    distinct = [len(set().union(*(getattr(r, part) for r in reports))) for part in parts]
+    used = set().union(*(set(r.places) | r.left_out for r in reports))
+    parts = ("left_out", "recorded", "retired", "absent", "mentioned")
+    distinct = [len(used), *(len(set().union(*(getattr(r, part) for r in reports))) for part in parts)]
     lines += ["| all kinds, distinct names | " + " | ".join(map(str, distinct)) + " |", ""]
+    lines += out_of_scope_section(reports)
     for r in reports:
-        lines += [f"## {r.kind.capitalize()}: {len(r.absent)} absent of {len(r.places)}", ""]
+        scope = f", and {len(r.left_out)} out of scope" if r.left_out else ""
+        lines += [f"## {r.kind.capitalize()}: {len(r.absent)} absent of {len(r.places)}{scope}", ""]
         for name, places in r.absent.items():
             mentioned = f". Mentioned on {', '.join(r.mentioned[name])}" if name in r.mentioned else ""
             lines.append(f"- `{name}`: {places_text(places)}{mentioned}")

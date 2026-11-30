@@ -191,8 +191,9 @@ uv run pytest                     # lint, validation, reserved words, generated 
 
 The names report reads one revision of PROTEA, parsing its code without importing it, and prints
 by kind (operations, payload fields, weights kinds, tables, columns, declared keys and declared
-values) the names the code uses that the model does not record, with counts. It exits 0 whatever
-it finds:
+values) the names the code uses that the model does not record, with counts. It leaves out the
+platform's account and job tables and the columns only they use, which the author decided on
+2026-11-30 stay out of the model, and says how many names that is. It exits 0 whatever it finds:
 
 ```sh
 uv run python scripts/names_absent_from_the_model.py --protea ../PROTEA --ref origin/develop

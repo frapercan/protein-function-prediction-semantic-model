@@ -110,6 +110,25 @@ PROTEA = {
     """,
 }
 
+#: Two of the account and job tables the report leaves out: a column only one of them maps
+#: (operation), one both map (owner_id), and two an in-scope table maps too (id, photo_sha256).
+ACCOUNTS = {
+    "protea/infrastructure/orm/models/job.py": """
+        class Job(Base):
+            __tablename__ = "job"
+            id: Mapped[int] = mapped_column(primary_key=True)
+            operation: Mapped[str] = mapped_column(String)
+            owner_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
+
+
+        class User(Base):
+            __tablename__ = "user"
+            id: Mapped[int] = mapped_column(primary_key=True)
+            owner_id: Mapped[int] = mapped_column()
+            photo_sha256: Mapped[str] = mapped_column(String(64))
+    """,
+}
+
 #: The model in miniature: a label read in its code spelling, names recorded verbatim, a value,
 #: a retired name, an event that holds an operation's name and a definition that mentions a key.
 MODEL = """
@@ -263,14 +282,48 @@ def test_the_report_counts_and_lists_by_kind(script, protea: Path, concepts: Pat
     model = script.read_model(concepts)
     by_kind = script.compare(uses, model)
     text = script.render(by_kind, notes, protea="PROTEA", model=model, concepts="concepts.yaml")
-    assert "| operation | 3 | 0 | 0 | 3 | 1 |" in text
-    assert "| declared key | 7 | 1 | 1 | 5 | 1 |" in text
+    assert "| operation | 3 | 0 | 0 | 0 | 3 | 1 |" in text
+    assert "| declared key | 7 | 0 | 1 | 1 | 5 | 1 |" in text
     assert "## Operation: 3 absent of 3" in text
     where = "protea/core/operations/fit_thing.py (status mirror)"
     assert f"- `compare_paired_panels`: `{where}`. Mentioned on stratum" in text
     assert "- declared key `tau_grid`: retired on stratum" in text
     assert "## Weights kind: 2 absent of 2" in text
     assert "- the catalog registers NamelessOperation, whose literal name is not found" in text
+
+
+def test_the_account_and_job_tables_and_the_columns_only_they_use_are_left_out(
+    script, tmp_path: Path, concepts: Path
+) -> None:
+    protea = write_tree(tmp_path / "PROTEA", {**PROTEA, **ACCOUNTS})
+    by_kind = reports(script, protea, concepts)
+    table, column = by_kind["table"], by_kind["column"]
+    assert table.left_out == {"job", "user"}
+    assert set(table.places) == {"cut_photo"}
+    assert column.left_out == {"operation", "owner_id"}
+    assert column.places["id"] == ["cut_photo"]
+    assert column.places["photo_sha256"] == ["cut_photo"]
+    assert all(not r.left_out for kind, r in by_kind.items() if kind not in {"table", "column"})
+
+
+def test_the_report_says_how_many_names_it_leaves_out_and_why(
+    script, tmp_path: Path, concepts: Path
+) -> None:
+    protea = write_tree(tmp_path / "PROTEA", {**PROTEA, **ACCOUNTS})
+    uses, notes = script.names_in_protea(script.read_sources(protea, None))
+    model = script.read_model(concepts)
+    text = script.render(script.compare(uses, model), notes, protea="PROTEA", model=model, concepts="c")
+    assert "| table | 3 | 2 | 1 | 0 | 0 | 0 |" in text
+    assert "| column | 5 | 2 | 0 | 0 | 3 | 0 |" in text
+    assert "## Out of scope: 4 names" in text
+    assert script.OUT_OF_SCOPE_REASON in text
+    assert "- Tables, 2: `job`, `user`" in text
+    assert "- Columns only they use: 2" in text
+    assert "- Listed as out of scope, and not declared by PROTEA: `anon_quota`, `api_key`," in text
+    assert "## Table: 0 absent of 1, and 2 out of scope" in text
+    assert "## Column: 3 absent of 3, and 2 out of scope" in text
+    assert "`operation`" not in text and "`owner_id`" not in text
+    assert "- `photo_sha256`: `cut_photo`\n" in text
 
 
 def test_the_script_exits_0_whatever_it_finds(script, protea: Path, concepts: Path, capsys) -> None:
