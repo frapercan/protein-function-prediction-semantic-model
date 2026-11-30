@@ -80,8 +80,8 @@ description: >-
   and result keys, and the two columns of the cut photo that record how far it went. Version 0.2.10
   adds the six concepts the author accepted on 2026-11-30 for the pieces of PROTEA no card fitted (the
   allowance of PROTEA #1363): the homology table, the embedding configuration, the prediction set, the
-  current UniProt entry, the residue vocabulary and the model weights, each with the 18 operations and 10
-  tables that implement or store it as current names. The four table spellings that sat on cards of
+  current UniProt entry, the residue vocabulary and the model weights, with the 17 operations and 10
+  tables that implement or store them as current names. The four table spellings that sat on cards of
   another meaning move to their own: protein to the universe of a cut, prediction_set to the prediction
   set, model_weights to the model weights and embedding_config to the embedding configuration. The job
   system's probe ping stays outside the model, with the job tables.
