@@ -44,6 +44,7 @@ protein_function_prediction:bank a skos:Concept ;
     skos:altLabel "embedding bank"@en,
         "lexicon bank"@en ;
     skos:definition "Representations stored per member of a photo and verified by a manifest (ADR-D62, D63)."@en ;
+    skos:hiddenLabel "spread" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "bank"@en,
         "banco"@es ;
@@ -587,7 +588,10 @@ protein_function_prediction:segment_encoder a skos:Concept ;
     skos:hiddenLabel "--archive-md5",
         "--extract-record",
         "--extract-sha256",
+        "--plan-minutes",
         "<dir>.stream-md5",
+        "PLAN_MINUTES",
+        "plan_minutes",
         "read_on_their_first_segments",
         "segments_read",
         "uniref50.extract" ;

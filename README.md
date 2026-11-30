@@ -145,7 +145,9 @@ Version 0.2.6, under review.
   calibrated maximum, and GO term for its text vectors). No card holds an API key's role
   (#1345), the response compression and the receipt's words for a step of September's
   campaign (#1344), or the model's own report script (model #9), so those names are not
-  recorded.
+  recorded. The spellings the plan of steps replaces, `PLAN_MINUTES`, `plan_minutes` and
+  `--plan-minutes`, are retired on the segment encoder card, and the pilot's placement by shard
+  number, `spread`, on the bank card: no code uses them once #1340 and #1346 merge.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

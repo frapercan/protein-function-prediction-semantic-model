@@ -49,7 +49,9 @@ description: >-
   encoder's plan of steps and its nested reading, the evaluation inputs stored once, the evidence
   channel stored at photo load, the literature ladder in the web, the lexicon bank's cut pilot by length
   and its replan, the evaluator's single parse of a window's pivot ontology and single read of a
-  prediction file, and an operating point reading's single read of each grid file.
+  prediction file, and an operating point reading's single read of each grid file. It retires the
+  spellings the plan of steps replaces, PLAN_MINUTES, plan_minutes and --plan-minutes, and the pilot's
+  placement by shard number, spread, which those pull requests leave unused.
 concepts:
 - id: go_term
   status: candidate
@@ -836,7 +838,6 @@ concepts:
     names:
     - 'protea.core.lexicon_bank.build.pilot_pass'
     - 'project'
-    - 'spread'
     - 'PILOT_SLICE_RESIDUES'
     - 'protea.core.embedding_bank.build.write_population'
     - 'protea.core.embedding_bank.build.write_bank_manifest'
@@ -920,6 +921,8 @@ concepts:
   - where: "PROTEA #1346, the cut pilot by length, accepted code name of protea.core.lexicon_bank.build"
     names:
     - 'replan_pass'
+  deprecated_names:
+  - 'spread'
   naming_conflict: Bank names representations, donor sets and trial batches.
 - id: stratum
   status: candidate
@@ -3093,7 +3096,6 @@ concepts:
     - 'pool'
     - 'held_out'
     - 'plan'
-    - 'plan_minutes'
     - 'tokens_per_batch'
     - 'tokens_per_step'
     - 'weight_decay'
@@ -3157,7 +3159,6 @@ concepts:
   - where: PROTEA third batch, accepted keys of state.pt
     names:
     - 'identity'
-    - 'plan_minutes'
     - 'seed'
     - 'corpus'
     - 'corpus_sha256'
@@ -3167,7 +3168,6 @@ concepts:
   - where: PROTEA third batch, accepted arguments of own_encoder_bank.sh
     names:
     - 'CORPUS'
-    - 'PLAN_MINUTES'
     - 'WALL_MINUTES'
     - 'INITIAL_ENCODER_DIR'
   - where: PROTEA third batch, accepted training flags
@@ -3421,6 +3421,9 @@ concepts:
   - 'uniref50.extract'
   - 'segments_read'
   - 'read_on_their_first_segments'
+  - '--plan-minutes'
+  - 'PLAN_MINUTES'
+  - 'plan_minutes'
   ladder_order: 170
   ladder_position: 12b
   method_family: world-model
