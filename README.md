@@ -159,6 +159,7 @@ Version 0.2.6, under review.
 | `generated/` | JSON Schema, OWL in Turtle, Pydantic classes and the SKOS concept scheme, built from the two sources. |
 | `docs/glossary.md` | The glossary, built from the concepts. |
 | `scripts/build.py` | Builds everything under `generated/` and the glossary. |
+| `scripts/names_absent_from_the_model.py` | Reports the names PROTEA's code uses that the model does not record; a report, not a gate. |
 | `tests/` | The checks run locally and in CI. |
 
 Nothing under `generated/` or `docs/glossary.md` is edited by hand: change the schema or the
@@ -186,6 +187,16 @@ Requires [uv](https://docs.astral.sh/uv/).
 uv sync --frozen                  # the pinned tools: LinkML 1.12.1 and pytest
 uv run python scripts/build.py    # rebuild generated/ and docs/glossary.md
 uv run pytest                     # lint, validation, reserved words, generated files up to date
+```
+
+The names report reads one revision of PROTEA, parsing its code without importing it, and prints
+by kind (operations, payload fields, weights kinds, tables, columns, declared keys and declared
+values) the names the code uses that the model does not record, with counts. It leaves out the
+platform's account and job tables and the columns only they use, which the author decided on
+2026-11-30 stay out of the model, and says how many names that is. It exits 0 whatever it finds:
+
+```sh
+uv run python scripts/names_absent_from_the_model.py --protea ../PROTEA --ref origin/develop
 ```
 
 CI runs the same checks on every pull request and on `main`, and refuses commit messages or
