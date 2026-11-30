@@ -20,7 +20,17 @@ protein_function_prediction:annotation_set a skos:Concept ;
     skos:prefLabel "annotation set"@en,
         "conjunto de anotaciones"@es ;
     protein_function_prediction_schema:external_match "Gene Ontology: GAF 2.2 file" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:annotation_source a skos:Concept ;
+    skos:definition "A data origin of GO annotations, such as GOA or QuickGO."@en ;
+    skos:example "GOA",
+        "QuickGO" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "annotation source"@en,
+        "fuente de anotaciones"@es ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:arm a skos:Concept ;
@@ -28,7 +38,7 @@ protein_function_prediction:arm a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "arm"@en,
         "configuración evaluada"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:aspect a skos:Concept ;
@@ -40,15 +50,12 @@ protein_function_prediction:aspect a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
-protein_function_prediction:bank a skos:Concept ;
-    skos:altLabel "embedding bank"@en,
-        "lexicon bank"@en ;
-    skos:definition "Representations stored per member of a photo and verified by a manifest (ADR-D62, D63)."@en ;
-    skos:hiddenLabel "spread" ;
+protein_function_prediction:band a skos:Concept ;
+    skos:definition "An interval of one axis under a single scheme, such as a length band or an identity band."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "bank"@en,
-        "banco"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    skos:prefLabel "band"@en,
+        "banda"@es ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:benchmark_pairs a skos:Concept ;
@@ -92,7 +99,26 @@ protein_function_prediction:cell a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "cell"@en,
         "celda"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:closest_identity a skos:Concept ;
+    skos:definition "The identity of a target to the closest protein whose function was measured when the window opened, taken from the homology table of the cut; not rung 2a's top-hit identity, which is a method."@en ;
+    skos:hiddenLabel "nearest experimental donor identity" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "closest identity"@en,
+        "identidad más cercana"@es ;
+    protein_function_prediction_schema:external_match "MMseqs2: fident" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:code_revision a skos:Concept ;
+    skos:definition "The revision of the code a record was produced under, which every record stamps."@en ;
+    skos:hiddenLabel "revision stamp" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "code revision"@en,
+        "revisión del código"@es ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:confirmation_comparison a skos:Concept ;
@@ -137,7 +163,7 @@ protein_function_prediction:cut_photo a skos:Concept ;
     skos:prefLabel "cut photo"@en,
         "foto del corte"@es ;
     protein_function_prediction_schema:external_match "W3C PROV-O: prov:Collection" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:decision_record a skos:Concept ;
@@ -148,7 +174,7 @@ protein_function_prediction:decision_record a skos:Concept ;
     skos:prefLabel "decision record"@en,
         "registro de decisión"@es ;
     protein_function_prediction_schema:external_match "Nygard 2011: architecture decision record" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "document" .
 
 protein_function_prediction:declared_threshold a skos:Concept ;
@@ -181,16 +207,24 @@ protein_function_prediction:donor_set a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "donor set"@en,
         "conjunto donante"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:embedding_bank a skos:Concept ;
+    skos:definition "The vectors of one embedding configuration, stored per member of a photo and verified by a manifest (ADR-D62)."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "embedding bank"@en,
+        "banco de embeddings"@es ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:evaluation_window a skos:Concept ;
-    skos:definition "Cut t0, cut t1, truth rules, target population and pivot ontology, with a descriptor of its population rule."@en ;
+    skos:definition "Cut t0, cut t1, truth rules, target population and pivot snapshot, with a descriptor of its population rule."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "evaluation window"@en,
         "ventana de evaluación"@es ;
     protein_function_prediction_schema:external_match "CAFA: time-delayed evaluation" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:evidence_channel a skos:Concept ;
@@ -198,7 +232,17 @@ protein_function_prediction:evidence_channel a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "evidence channel"@en,
         "canal de evidencia"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:experimental_evidence_codes a skos:Concept ;
+    skos:definition "The GO evidence codes that count as experimental: evidence_codes.EXPERIMENTAL (13), cited and never retyped."@en ;
+    skos:hiddenLabel "truth evidence codes" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "experimental evidence codes"@en,
+        "códigos de evidencia experimental"@es ;
+    protein_function_prediction_schema:external_match "Evidence and Conclusion Ontology: experimental evidence" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:exploration a skos:Concept ;
@@ -207,7 +251,7 @@ protein_function_prediction:exploration a skos:Concept ;
     skos:prefLabel "exploration"@en,
         "exploración"@es ;
     protein_function_prediction_schema:external_match "W3C PROV-O: prov:Activity" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "activity" .
 
 protein_function_prediction:file_stage a skos:Concept ;
@@ -233,12 +277,20 @@ protein_function_prediction:fitting_window_image_of_the_adoption_rule a skos:Con
     protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:frame a skos:Concept ;
-    skos:altLabel "frame digest"@en ;
-    skos:definition "The windows of a study with their roles; the comparability key of a number is the digest of window, pivot, accretion and population."@en ;
+    skos:definition "The windows of a study with their roles and the truth rules they share."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "frame"@en,
         "marco"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:frame_digest a skos:Concept ;
+    skos:definition "The comparability key of a number: the digest of its window, pivot snapshot, information accretion table and population."@en ;
+    skos:hiddenLabel "frame digest stamp" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "frame digest"@en,
+        "resumen del marco"@es ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:go_term a skos:Concept ;
@@ -247,18 +299,15 @@ protein_function_prediction:go_term a skos:Concept ;
     skos:prefLabel "GO term"@en,
         "término GO"@es ;
     protein_function_prediction_schema:external_match "Gene Ontology: term" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:held_out_test_window a skos:Concept ;
-    skos:altLabel "frame digest stamp"@en,
-        "guard boundary"@en,
-        "revision stamp"@en ;
-    skos:definition "The held-out test 227->230, kept for the final frozen method alone; revision and digest stamps; the guard boundary is the last readable release, 227."@en ;
+    skos:definition "The held-out test 227->230, kept for the final frozen method alone."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "held-out test window"@en,
-        "prueba reservada, sellos y frontera de guarda"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+        "ventana de prueba reservada"@es ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:hierarchy_restoration a skos:Concept ;
@@ -300,7 +349,7 @@ protein_function_prediction:information_accretion_table a skos:Concept ;
     skos:prefLabel "information accretion table"@en,
         "tabla de acreción de información"@es ;
     protein_function_prediction_schema:external_match "Clark and Radivojac 2013: information accretion" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:knowledge_category a skos:Concept ;
@@ -317,7 +366,7 @@ protein_function_prediction:knowledge_cut a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "knowledge cut"@en,
         "corte de conocimiento"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:knowledge_transition a skos:Concept ;
@@ -325,16 +374,17 @@ protein_function_prediction:knowledge_transition a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "knowledge transition"@en,
         "transición de conocimiento"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
-protein_function_prediction:knowledge_world_model a skos:Concept ;
-    skos:definition "The world-model family: a JEPA predictor of the future state of knowledge; SF-JEPA only as the name of the laboratory code."@en ;
+protein_function_prediction:lexicon_bank a skos:Concept ;
+    skos:definition "The segmental lexicon's segmentation of the members of a photo into spans of themes, stored per member and verified by a manifest (ADR-D63)."@en ;
+    skos:hiddenLabel "spread" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "knowledge world model"@en,
-        "modelo del mundo del conocimiento"@es ;
-    protein_function_prediction_schema:status "candidate" ;
-    protein_function_prediction_schema:top_category "method_family" .
+    skos:prefLabel "lexicon bank"@en,
+        "banco del léxico"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:literal_variant a skos:Concept ;
     skos:definition "A variant of a rung that reproduces a published method as its own code does, kept for fidelity and for parity with that code, and never adopted. Beside it, the recipe variant is the one that may enter the recipe."@en ;
@@ -358,13 +408,22 @@ protein_function_prediction:literature_ladder a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "activity" .
 
+protein_function_prediction:mark_release a skos:Concept ;
+    skos:definition "The last GOA release the universe may read, 227."@en ;
+    skos:hiddenLabel "guard boundary" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "mark release"@en,
+        "versión de la marca"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:method a skos:Concept ;
     skos:definition "A PROTEA method row: family, semantic code, instance cut and recipe, with an id derived from its specification."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "method"@en,
         "método"@es ;
     protein_function_prediction_schema:external_match "W3C PROV-O: prov:Plan" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "component" .
 
 protein_function_prediction:method_family a skos:Concept ;
@@ -372,7 +431,7 @@ protein_function_prediction:method_family a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "method family"@en,
         "familia de métodos"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "component" .
 
 protein_function_prediction:mirror_arm a skos:Concept ;
@@ -429,13 +488,12 @@ protein_function_prediction:nested_selection a skos:Concept ;
     protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:ontology_snapshot a skos:Concept ;
-    skos:altLabel "pivot ontology"@en ;
-    skos:definition "A loaded GO release; the pivot ontology is the snapshot in whose universe of GO terms a window is scored."@en ;
+    skos:definition "A loaded GO release: its GO terms and the relations between them, as the release published them."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "ontology snapshot"@en,
         "instantánea de ontología"@es ;
     protein_function_prediction_schema:external_match "Gene Ontology: release (data-version)" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:operating_point_reading a skos:Concept ;
@@ -479,13 +537,22 @@ protein_function_prediction:own_annotations a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
 
+protein_function_prediction:pivot_snapshot a skos:Concept ;
+    skos:definition "The ontology snapshot in whose universe of GO terms a window is scored."@en ;
+    skos:hiddenLabel "pivot ontology" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "pivot snapshot"@en,
+        "instantánea pivote"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:prediction_explanation a skos:Concept ;
     skos:definition "Why a GO term was predicted for a protein, with a type declared per family and checkable against stored data."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "prediction explanation"@en,
         "explicación de predicción"@es ;
     protein_function_prediction_schema:external_match "W3C PROV-O: prov:wasDerivedFrom" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:protein_group a skos:Concept ;
@@ -609,16 +676,15 @@ protein_function_prediction:segment_family a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "segment family"@en,
         "familia de tramos"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:segmental_lexicon a skos:Concept ;
-    skos:altLabel "theme"@en ;
     skos:definition "A model learned without labels that cuts each sequence into spans of themes; the themes are its units."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "segmental lexicon"@en,
-        "léxico segmental y tema"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+        "léxico segmental"@es ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "component" .
 
 protein_function_prediction:shared_fold_assignment a skos:Concept ;
@@ -639,15 +705,12 @@ protein_function_prediction:simultaneous_intervals a skos:Concept ;
     protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:source a skos:Concept ;
-    skos:altLabel "annotation source"@en,
-        "evidence source"@en ;
-    skos:definition "An annotation source is a data origin (GOA, QuickGO); an evidence source is a component of a family that feeds a combiner."@en ;
-    skos:example "GOA",
-        "QuickGO" ;
+    skos:definition "A component of a family that feeds a combiner."@en ;
+    skos:hiddenLabel "evidence source" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "source"@en,
         "fuente"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:source_release a skos:Concept ;
@@ -658,7 +721,7 @@ protein_function_prediction:source_release a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "source release"@en,
         "versión de fuente"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:space_statistics a skos:Concept ;
@@ -671,14 +734,11 @@ protein_function_prediction:space_statistics a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:stratum a skos:Concept ;
-    skos:altLabel "band"@en,
-        "nearest experimental donor identity"@en ;
-    skos:definition "A stratum is a point on declared axes; a band is an interval of one axis under a single scheme; identity is taken from the homology table of the cut."@en ;
+    skos:definition "A point on declared axes, one band of each."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "stratum"@en,
-        "estrato y banda"@es ;
-    protein_function_prediction_schema:external_match "MMseqs2: fident" ;
-    protein_function_prediction_schema:status "candidate" ;
+        "estrato"@es ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:supervised_head a skos:Concept ;
@@ -708,7 +768,7 @@ protein_function_prediction:target_population a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "target population"@en,
         "población objetivo"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:term_frequency a skos:Concept ;
@@ -722,6 +782,14 @@ protein_function_prediction:term_frequency a skos:Concept ;
     protein_function_prediction_schema:method_family "explainable-units" ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
+
+protein_function_prediction:theme a skos:Concept ;
+    skos:definition "One unit of a segmental lexicon: a profile learned without labels, whose hits are the spans the lexicon cuts a sequence into."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "theme"@en,
+        "tema"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:top_hit_identity a skos:Concept ;
     skos:definition "Rung 2a: the GO terms of a target's best hit in the cut's homology table, each scored by the hit's sequence identity: the CAFA BLAST baseline. Its literal variant reads the CAFA5 donors."@en ;
@@ -744,32 +812,31 @@ protein_function_prediction:transport_diagnostic a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
-protein_function_prediction:truth_evidence_codes a skos:Concept ;
-    skos:definition "The GO evidence codes that count as experimental: evidence_codes.EXPERIMENTAL (13), cited and never retyped."@en ;
-    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "truth evidence codes"@en,
-        "códigos de evidencia de verdad"@es ;
-    protein_function_prediction_schema:external_match "Evidence and Conclusion Ontology: experimental evidence" ;
-    protein_function_prediction_schema:status "candidate" ;
-    protein_function_prediction_schema:top_category "data" .
-
 protein_function_prediction:universe_of_a_cut a skos:Concept ;
     skos:definition "The photo, annotation state, windows, information accretion tables, homology table and banks of a cut, all referenced by id."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "universe of a cut"@en,
         "universo de un corte"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
-protein_function_prediction:weighted_f_measures a skos:Concept ;
-    skos:altLabel "f_micro_w"@en,
-        "fmax_w"@en ;
-    skos:definition "f_micro_w is the weighted micro F, PROTEA's headline; fmax_w is cafaeval's protein-centred Fmax; always named by field."@en ;
+protein_function_prediction:weighted_maximum_f_measure a skos:Concept ;
+    skos:definition "The protein-centred maximum F-measure over thresholds that cafaeval computes, with each GO term weighted by its information accretion; always named by its field, fmax_w."@en ;
+    skos:hiddenLabel "f_w" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "weighted F measures"@en,
-        "medidas F ponderadas por acreción"@es ;
+    skos:prefLabel "weighted maximum F-measure"@en,
+        "medida F máxima ponderada"@es ;
     protein_function_prediction_schema:external_match "CAFA-evaluator: weighted F" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:weighted_micro_f_measure a skos:Concept ;
+    skos:definition "The micro-averaged F-measure with each GO term weighted by its information accretion: the platform's headline, always named by its field, f_micro_w."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "weighted micro F-measure"@en,
+        "medida F micro ponderada"@es ;
+    protein_function_prediction_schema:external_match "CAFA-evaluator: weighted F" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:window_role a skos:Concept ;
@@ -779,7 +846,7 @@ protein_function_prediction:window_role a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "window role"@en,
         "papel de ventana"@es ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:window_sample a skos:Concept ;
@@ -796,21 +863,33 @@ protein_function_prediction:window_truth a skos:Concept ;
     skos:prefLabel "window truth"@en,
         "verdad de una ventana"@es ;
     protein_function_prediction_schema:external_match "CAFA: benchmark annotations" ;
-    protein_function_prediction_schema:status "candidate" ;
+    protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:world_model a skos:Concept ;
+    skos:definition "The world-model family: a JEPA predictor of the future state of knowledge; SF-JEPA only as the name of the laboratory code."@en ;
+    skos:hiddenLabel "knowledge world model" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "world model"@en,
+        "modelo del mundo"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method_family" .
+
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.6" ;
+    dcterms:hasVersion "0.2.7" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
+        protein_function_prediction:annotation_source,
         protein_function_prediction:arm,
         protein_function_prediction:aspect,
-        protein_function_prediction:bank,
+        protein_function_prediction:band,
         protein_function_prediction:benchmark_pairs,
         protein_function_prediction:calibrated_maximum,
         protein_function_prediction:calibration_stratum,
         protein_function_prediction:cell,
+        protein_function_prediction:closest_identity,
+        protein_function_prediction:code_revision,
         protein_function_prediction:confirmation_comparison,
         protein_function_prediction:count_map,
         protein_function_prediction:coverage_guarantee,
@@ -821,12 +900,15 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:donor_admission_route,
         protein_function_prediction:donor_pool_breadth,
         protein_function_prediction:donor_set,
+        protein_function_prediction:embedding_bank,
         protein_function_prediction:evaluation_window,
         protein_function_prediction:evidence_channel,
+        protein_function_prediction:experimental_evidence_codes,
         protein_function_prediction:exploration,
         protein_function_prediction:file_stage,
         protein_function_prediction:fitting_window_image_of_the_adoption_rule,
         protein_function_prediction:frame,
+        protein_function_prediction:frame_digest,
         protein_function_prediction:go_term,
         protein_function_prediction:held_out_test_window,
         protein_function_prediction:hierarchy_restoration,
@@ -835,9 +917,10 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:knowledge_category,
         protein_function_prediction:knowledge_cut,
         protein_function_prediction:knowledge_transition,
-        protein_function_prediction:knowledge_world_model,
+        protein_function_prediction:lexicon_bank,
         protein_function_prediction:literal_variant,
         protein_function_prediction:literature_ladder,
+        protein_function_prediction:mark_release,
         protein_function_prediction:method,
         protein_function_prediction:method_family,
         protein_function_prediction:mirror_arm,
@@ -850,6 +933,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:out_of_fold_artifact,
         protein_function_prediction:own_annotation_ranker,
         protein_function_prediction:own_annotations,
+        protein_function_prediction:pivot_snapshot,
         protein_function_prediction:prediction_explanation,
         protein_function_prediction:protein_group,
         protein_function_prediction:reading_of_an_arm,
@@ -873,12 +957,14 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:t0_category,
         protein_function_prediction:target_population,
         protein_function_prediction:term_frequency,
+        protein_function_prediction:theme,
         protein_function_prediction:top_hit_identity,
         protein_function_prediction:transport_diagnostic,
-        protein_function_prediction:truth_evidence_codes,
         protein_function_prediction:universe_of_a_cut,
-        protein_function_prediction:weighted_f_measures,
+        protein_function_prediction:weighted_maximum_f_measure,
+        protein_function_prediction:weighted_micro_f_measure,
         protein_function_prediction:window_role,
         protein_function_prediction:window_sample,
-        protein_function_prediction:window_truth .
+        protein_function_prediction:window_truth,
+        protein_function_prediction:world_model .
 

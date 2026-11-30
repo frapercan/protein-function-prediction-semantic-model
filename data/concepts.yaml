@@ -9,10 +9,11 @@
 # the author accepted on 2026-11-29; version 0.2.4 records the names of the calibration and the identity gate,
 # accepted in bulk the same day; version 0.2.5 records names addendum 5, accepted in bulk on 2026-11-30,
 # and names the held-out test's window role held_out_test; version 0.2.6 records names addendum 6, accepted
-# in bulk the same day. See README.md, "Status".
+# in bulk the same day; version 0.2.7 accepts the names of the 32 version-0 cards in the naming round of
+# 2026-11-30, which gives 42 accepted cards, and records names addendum 7. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.6
+version: 0.2.7
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -51,14 +52,22 @@ description: >-
   and its replan, the evaluator's single parse of a window's pivot ontology and single read of a
   prediction file, and an operating point reading's single read of each grid file. It retires the
   spellings the plan of steps replaces, PLAN_MINUTES, plan_minutes and --plan-minutes, and the pilot's
-  placement by shard number, spread, which those pull requests leave unused.
+  placement by shard number, spread, which those pull requests leave unused. Version 0.2.7 accepts the
+  names of the 32 version-0 cards as the naming round of 2026-11-30 proposed them, which the author
+  accepted the same day: 22 keep their name, 2 are renamed (experimental evidence codes, world model)
+  and 8 are split, one card per concept, which gives 42 accepted cards; the two weighted F-measures take
+  descriptive names, the weighted micro F-measure and the weighted maximum F-measure. Identifiers follow
+  the canonical names, each split moves its current names with its concept, and the spellings the round
+  replaces are retired on their cards. It also records names addendum 7, accepted the same day: the
+  neighbourhood every nearest neighbour search returned, stored for the similarity-weighted vote.
 concepts:
 - id: go_term
-  status: candidate
+  status: accepted
   label_en: GO term
   label_es: término GO
   candidate_names:
   - GO term
+  canonical_name: GO term
   top_category: data
   definition_en: >-
     A class of the Gene Ontology, with an identifier GO:nnnnnnn, in an ontology snapshot; the only thing
@@ -82,11 +91,12 @@ concepts:
     No conflict in the code; the closure reserves the word for this use and avoids it in criteria and
     texts.
 - id: knowledge_cut
-  status: candidate
+  status: accepted
   label_en: knowledge cut
   label_es: corte de conocimiento
   candidate_names:
   - knowledge cut
+  canonical_name: knowledge cut
   top_category: data
   definition_en: >-
     An ordinal GOA release whose knowledge is frozen, with its GOA date and its paired GO and UniProt
@@ -104,15 +114,20 @@ concepts:
   - where: user interface
     names:
     - frozen training cuts
+  - where: PROTEA, the code's short forms, recorded in the naming round of 2026-11-30
+    names:
+    - 'cut'
+    - 'cut_date'
   naming_conflict: >-
     The word names a date, an export, a segmentation and a threshold; cut 211 appears as GO 2022-07 and
     as GOA 2022-09-16.
 - id: cut_photo
-  status: candidate
+  status: accepted
   label_en: cut photo
   label_es: foto del corte
   candidate_names:
   - cut photo
+  canonical_name: cut photo
   top_category: data
   definition_en: >-
     The declared member sets of a cut (ADR-D59), with a sha256 manifest, the job and the code revision
@@ -133,11 +148,12 @@ concepts:
     Invisible in the API, the user interface and the glossary; the laboratory calls it a bank; the metaphor
     is never explained.
 - id: universe_of_a_cut
-  status: candidate
+  status: accepted
   label_en: universe of a cut
   label_es: universo de un corte
   candidate_names:
   - universe of a cut
+  canonical_name: universe of a cut
   top_category: data
   definition_en: >-
     The photo, annotation state, windows, information accretion tables, homology table and banks of a
@@ -152,39 +168,53 @@ concepts:
   - where: panel
     names:
     - corpus de la foto
+  - where: PROTEA, the operation catalog's domain value, recorded in the naming round of 2026-11-30
+    names:
+    - 'universe'
   naming_conflict: Universe, corpus, photo and bank overlap; no record lists the ids of a universe.
 - id: ontology_snapshot
-  status: candidate
+  status: accepted
   label_en: ontology snapshot
   label_es: instantánea de ontología
   candidate_names:
   - ontology snapshot
-  - pivot ontology
+  canonical_name: ontology snapshot
   top_category: data
   definition_en: >-
-    A loaded GO release; the pivot ontology is the snapshot in whose universe of GO terms a window is
-    scored.
+    A loaded GO release: its GO terms and the relations between them, as the release published them.
   external_match: 'Gene Ontology: release (data-version)'
   current_names:
   - where: ORM
     names:
     - OntologySnapshot
-  - where: user interface
-    names:
-    - Pivot snapshot
   - where: docstring
     names:
     - snapshot = annotation set
+  naming_conflict: Snapshot also names annotation sets and exports; the laboratory calls the pivot a frame.
+# Version 0.2.7: split from the ontology snapshot in the naming round of 2026-11-30.
+- id: pivot_snapshot
+  status: accepted
+  label_en: pivot snapshot
+  label_es: instantánea pivote
+  candidate_names:
+  - pivot snapshot
+  canonical_name: pivot snapshot
+  top_category: data
+  definition_en: The ontology snapshot in whose universe of GO terms a window is scored.
+  current_names:
+  - where: user interface
+    names:
+    - Pivot snapshot
   - where: laboratory
     names:
     - marco de 211
   - where: "PROTEA #1339, evaluation inputs stored once, accepted code name of protea.core.evaluation, the rule that gives a window's pivot"
     names:
     - 'pivot_snapshot_id_of'
-  - where: "PROTEA #1348, one parse and one read per evaluation, accepted code name of the window's pivot ontology as the evaluator parses it, once per inputs"
+  - where: "PROTEA #1348, one parse and one read per evaluation, accepted code name of the window's pivot snapshot as the evaluator parses it, once per inputs"
     names:
     - 'EvaluatorInputs.ontology'
-  - where: "cafaeval-protea #29, one parse and one read for several calls, accepted public names of the evaluator's parse of the pivot ontology"
+  - where: "cafaeval-protea #29, one parse and one read for several calls, accepted public names of the evaluator's parse of the pivot snapshot"
     names:
     - 'parse_ontology'
     - 'ParsedOntology'
@@ -195,13 +225,15 @@ concepts:
     - 'ParsedOntology.parsed_from'
     - 'ParsedOntology.graphs_for_call'
     - 'cafa_eval(ontology=)'
-  naming_conflict: Snapshot also names annotation sets and exports; the laboratory calls the pivot a frame.
+  deprecated_names:
+  - 'pivot ontology'
 - id: annotation_set
-  status: candidate
+  status: accepted
   label_en: annotation set
   label_es: conjunto de anotaciones
   candidate_names:
   - annotation set
+  canonical_name: annotation set
   top_category: data
   definition_en: One loaded release of an annotation source, for example GOA 211.
   examples:
@@ -221,11 +253,12 @@ concepts:
   naming_conflict: >-
     It is called snapshot, reference set and release; the annotations at t0 are called truth.
 - id: source_release
-  status: candidate
+  status: accepted
   label_en: source release
   label_es: versión de fuente
   candidate_names:
   - source release
+  canonical_name: source release
   top_category: data
   definition_en: >-
     The qualified identifier of a release of a source or of a piece of software; never a bare number.
@@ -249,14 +282,15 @@ concepts:
   naming_conflict: >-
     Bare numbers and an unqualified 'release' are ambiguous between GOA, GO, UniProt and software.
 - id: evaluation_window
-  status: candidate
+  status: accepted
   label_en: evaluation window
   label_es: ventana de evaluación
   candidate_names:
   - evaluation window
+  canonical_name: evaluation window
   top_category: data
   definition_en: >-
-    Cut t0, cut t1, truth rules, target population and pivot ontology, with a descriptor of its population
+    Cut t0, cut t1, truth rules, target population and pivot snapshot, with a descriptor of its population
     rule.
   external_match: 'CAFA: time-delayed evaluation'
   current_names:
@@ -365,11 +399,12 @@ concepts:
     - 'pred_parser(prediction_columns=)'
   naming_conflict: Stored as evaluation_set and read as window; 211->227 names four records.
 - id: window_role
-  status: candidate
+  status: accepted
   label_en: window role
   label_es: papel de ventana
   candidate_names:
   - window role
+  canonical_name: window role
   top_category: data
   definition_en: >-
     The use a study allows for a window: fitting, selection, or the held-out test, on which only the
@@ -415,37 +450,61 @@ concepts:
   naming_conflict: >-
     Two vocabularies in one column; test is 227->230 in the laboratory and v226-v230 in the reranker's.
 - id: frame
-  status: candidate
+  status: accepted
   label_en: frame
   label_es: marco
   candidate_names:
   - frame
-  - frame digest
+  canonical_name: frame
   top_category: data
-  definition_en: >-
-    The windows of a study with their roles; the comparability key of a number is the digest of window,
-    pivot, accretion and population.
+  definition_en: The windows of a study with their roles and the truth rules they share.
   current_names:
-  - where: user interface
-    names:
-    - frame = ventana + grafo + acreción + población
   - where: PROTEA
     names:
     - ventanas con papeles
   - where: laboratory
     names:
     - protocolo
+  - where: PROTEA, a result's old harness label (lafa or internal), recorded in the naming round of 2026-11-30
+    names:
+    - 'evaluation_result.frame'
+  naming_conflict: >-
+    One word for the study and for the comparability key; the laboratory also uses it for a lexicon cut.
+# Version 0.2.7: split from the frame in the naming round of 2026-11-30; it takes the held-out test
+# window's frame digest stamp.
+- id: frame_digest
+  status: accepted
+  label_en: frame digest
+  label_es: resumen del marco
+  candidate_names:
+  - frame digest
+  canonical_name: frame digest
+  top_category: data
+  definition_en: >-
+    The comparability key of a number: the digest of its window, pivot snapshot, information accretion
+    table and population.
+  current_names:
+  - where: user interface
+    names:
+    - frame = ventana + grafo + acreción + población
   - where: results
     names:
     - frame_digest
-  naming_conflict: >-
-    One word for the study and for the comparability key; the laboratory also uses it for a lexicon cut.
+  - where: operation catalog
+    names:
+    - seal_evaluation_frames
+  - where: PROTEA, the seal's docstring for the measured context, recorded in the naming round of 2026-11-30
+    names:
+    - 'the frame it was produced under'
+  deprecated_names:
+  - 'frame digest stamp'
 - id: window_truth
-  status: candidate
+  status: accepted
   label_en: window truth
   label_es: verdad de una ventana
   candidate_names:
   - window truth
+  canonical_name: window truth
   top_category: data
   definition_en: >-
     The experimental GO terms gained from t0 to t1 under the rules of the window; what is known at t0
@@ -549,11 +608,12 @@ concepts:
     - 'BPO'
   naming_conflict: Aspect, namespace, branch and sub-ontology; two sets of codes.
 - id: cell
-  status: candidate
+  status: accepted
   label_en: cell
   label_es: celda
   candidate_names:
   - cell
+  canonical_name: cell
   top_category: data
   definition_en: 'The reporting unit: one knowledge category by one aspect; nine per window.'
   current_names:
@@ -579,11 +639,12 @@ concepts:
     - 'cov ..., n_w ...'
   naming_conflict: Cell, panel and setting name the same thing; panel is also the validation page.
 - id: information_accretion_table
-  status: candidate
+  status: accepted
   label_en: information accretion table
   label_es: tabla de acreción de información
   candidate_names:
   - information accretion table
+  canonical_name: information accretion table
   top_category: data
   definition_en: >-
     A weight per GO term, computed per corpus and evidence regime and identified by its sha256 (ADR-D46).
@@ -621,12 +682,13 @@ concepts:
   - 'accretion_sets'
   naming_conflict: >-
     The glossary describes a fixed CAFA6 table; the user interface and the panel use different names.
-- id: truth_evidence_codes
-  status: candidate
-  label_en: truth evidence codes
-  label_es: códigos de evidencia de verdad
+- id: experimental_evidence_codes
+  status: accepted
+  label_en: experimental evidence codes
+  label_es: códigos de evidencia experimental
   candidate_names:
-  - truth evidence codes
+  - experimental evidence codes
+  canonical_name: experimental evidence codes
   top_category: data
   definition_en: >-
     The GO evidence codes that count as experimental: evidence_codes.EXPERIMENTAL (13), cited and never
@@ -645,14 +707,17 @@ concepts:
   - where: panel
     names:
     - CODES (13 retecleados)
+  deprecated_names:
+  - 'truth evidence codes'
   naming_conflict: >-
     5, 6 and 13 codes in three places; six strict codes in the strata against thirteen in the truth.
 - id: evidence_channel
-  status: candidate
+  status: accepted
   label_en: evidence channel
   label_es: canal de evidencia
   candidate_names:
   - evidence channel
+  canonical_name: evidence channel
   top_category: data
   definition_en: >-
     The declared class of the evidence of a GOA row in a cut (ADR-D59). Read on a donated annotation,
@@ -702,11 +767,12 @@ concepts:
   naming_conflict: >-
     In the notes a channel is an embedding dimension; absent from the user interface and the glossary.
 - id: target_population
-  status: candidate
+  status: accepted
   label_en: target population
   label_es: población objetivo
   candidate_names:
   - target population
+  canonical_name: target population
   top_category: data
   definition_en: >-
     The declared rule and the list of proteins a window scores; a query set is only the stored list. A
@@ -739,11 +805,12 @@ concepts:
     - 'N targets'
   naming_conflict: Seven names; the exam populations of the laboratory are another concept.
 - id: donor_set
-  status: candidate
+  status: accepted
   label_en: donor set
   label_es: conjunto donante
   candidate_names:
   - donor set
+  canonical_name: donor set
   top_category: data
   definition_en: >-
     The members of the photo whose t0 annotations may be transferred, with their evidence rule; counts
@@ -772,26 +839,48 @@ concepts:
     names:
     - 'donor_set'
   naming_conflict: Donors, reference and bank are mixed up; the counts are typed in two ways.
-- id: bank
-  status: candidate
-  label_en: bank
-  label_es: banco
+- id: embedding_bank
+  status: accepted
+  label_en: embedding bank
+  label_es: banco de embeddings
   candidate_names:
   - embedding bank
-  - lexicon bank
+  canonical_name: embedding bank
   top_category: data
-  definition_en: Representations stored per member of a photo and verified by a manifest (ADR-D62, D63).
+  definition_en: >-
+    The vectors of one embedding configuration, stored per member of a photo and verified by a manifest
+    (ADR-D62).
   current_names:
   - where: ORM
     names:
     - embedding_bank
-    - lexicon_bank
   - where: ADR-D60
     names:
     - reference bank
   - where: laboratory
     names:
     - banco corto = tanda de prueba
+  - where: PROTEA third batch, accepted code names
+    names:
+    - 'protea.core.embedding_bank.build.write_population'
+    - 'protea.core.embedding_bank.build.write_bank_manifest'
+  naming_conflict: Bank names representations, donor sets and trial batches.
+# Version 0.2.7: split from the bank in the naming round of 2026-11-30, with the bank's lexicon names.
+- id: lexicon_bank
+  status: accepted
+  label_en: lexicon bank
+  label_es: banco del léxico
+  candidate_names:
+  - lexicon bank
+  canonical_name: lexicon bank
+  top_category: data
+  definition_en: >-
+    The segmental lexicon's segmentation of the members of a photo into spans of themes, stored per
+    member and verified by a manifest (ADR-D63).
+  current_names:
+  - where: ORM
+    names:
+    - lexicon_bank
   - where: PROTEA third batch, accepted stage vocabulary
     names:
     - 'pilot'
@@ -839,8 +928,6 @@ concepts:
     - 'protea.core.lexicon_bank.build.pilot_pass'
     - 'project'
     - 'PILOT_SLICE_RESIDUES'
-    - 'protea.core.embedding_bank.build.write_population'
-    - 'protea.core.embedding_bank.build.write_bank_manifest'
   - where: "PROTEA #1346, the cut pilot by length, accepted mode of lexicon_bank.sh and of protea.core.lexicon_bank.build, with its positional argument and its options"
     names:
     - 'replan'
@@ -923,20 +1010,31 @@ concepts:
     - 'replan_pass'
   deprecated_names:
   - 'spread'
-  naming_conflict: Bank names representations, donor sets and trial batches.
 - id: stratum
-  status: candidate
+  status: accepted
   label_en: stratum
-  label_es: estrato y banda
+  label_es: estrato
   candidate_names:
   - stratum
-  - band
-  - nearest experimental donor identity
+  canonical_name: stratum
   top_category: data
-  definition_en: >-
-    A stratum is a point on declared axes; a band is an interval of one axis under a single scheme; identity
-    is taken from the homology table of the cut.
-  external_match: 'MMseqs2: fident'
+  definition_en: A point on declared axes, one band of each.
+  current_names:
+  - where: user interface
+    names:
+    - identidad del brazo
+  naming_conflict: >-
+    Two schemes for the same axes; band is also a window and an interval; identity per method or per target.
+# Version 0.2.7: split from the stratum in the naming round of 2026-11-30.
+- id: band
+  status: accepted
+  label_en: band
+  label_es: banda
+  candidate_names:
+  - band
+  canonical_name: band
+  top_category: data
+  definition_en: An interval of one axis under a single scheme, such as a length band or an identity band.
   current_names:
   - where: strata.py
     names:
@@ -949,17 +1047,28 @@ concepts:
   - where: band_registry
     names:
     - banda = ventana
-  - where: user interface
-    names:
-    - identidad del brazo
-  naming_conflict: >-
-    Two schemes for the same axes; band is also a window and an interval; identity per method or per target.
+# Version 0.2.7: split from the stratum in the naming round of 2026-11-30.
+- id: closest_identity
+  status: accepted
+  label_en: closest identity
+  label_es: identidad más cercana
+  candidate_names:
+  - closest identity
+  canonical_name: closest identity
+  top_category: data
+  definition_en: >-
+    The identity of a target to the closest protein whose function was measured when the window opened,
+    taken from the homology table of the cut; not rung 2a's top-hit identity, which is a method.
+  external_match: 'MMseqs2: fident'
+  deprecated_names:
+  - 'nearest experimental donor identity'
 - id: method
-  status: candidate
+  status: accepted
   label_en: method
   label_es: método
   candidate_names:
   - method
+  canonical_name: method
   top_category: component
   definition_en: >-
     A PROTEA method row: family, semantic code, instance cut and recipe, with an id derived from its specification.
@@ -993,11 +1102,12 @@ concepts:
     - 'lib/receipt.ts'
   naming_conflict: The panel uses its own ids; recipe names parameters and the October method.
 - id: method_family
-  status: candidate
+  status: accepted
   label_en: method family
   label_es: familia de métodos
   candidate_names:
   - method family
+  canonical_name: method family
   top_category: component
   definition_en: >-
     One of three: explainable-units, embedding-reranker or world-model (ADR-D60); baselines carry their
@@ -1028,11 +1138,12 @@ concepts:
   naming_conflict: >-
     The panel shows four families; the user interface calls PLM lines and feature groups families.
 - id: arm
-  status: candidate
+  status: accepted
   label_en: arm
   label_es: configuración evaluada
   candidate_names:
   - arm
+  canonical_name: arm
   top_category: data
   definition_en: One evaluated configuration within an exploration; never a family nor a method.
   current_names:
@@ -1067,17 +1178,16 @@ concepts:
     - 'ARM_SEPARATOR'
     - 'donorFactors'
   naming_conflict: Arm names a configuration, a method and a family.
-- id: source
-  status: candidate
-  label_en: source
-  label_es: fuente
+# Version 0.2.7: split from the source in the naming round of 2026-11-30, with the card's examples.
+- id: annotation_source
+  status: accepted
+  label_en: annotation source
+  label_es: fuente de anotaciones
   candidate_names:
   - annotation source
-  - evidence source
+  canonical_name: annotation source
   top_category: data
-  definition_en: >-
-    An annotation source is a data origin (GOA, QuickGO); an evidence source is a component of a family
-    that feeds a combiner.
+  definition_en: A data origin of GO annotations, such as GOA or QuickGO.
   examples:
   - GOA
   - QuickGO
@@ -1089,20 +1199,32 @@ concepts:
   - where: satellite
     names:
     - protea-sources
+- id: source
+  status: accepted
+  label_en: source
+  label_es: fuente
+  candidate_names:
+  - source
+  canonical_name: source
+  top_category: data
+  definition_en: A component of a family that feeds a combiner.
+  current_names:
   - where: count map
     names:
     - first source
   - where: ADR-D65, merged (PROTEA c3107993, status Proposed)
     names:
     - explainable sources
+  deprecated_names:
+  - 'evidence source'
   naming_conflict: A data origin and a component of a family share the word.
 - id: segmental_lexicon
-  status: candidate
+  status: accepted
   label_en: segmental lexicon
-  label_es: léxico segmental y tema
+  label_es: léxico segmental
   candidate_names:
   - segmental lexicon
-  - theme
+  canonical_name: segmental lexicon
   top_category: component
   definition_en: >-
     A model learned without labels that cuts each sequence into spans of themes; the themes are its units.
@@ -1118,7 +1240,6 @@ concepts:
   - where: laboratory
     names:
     - léxico
-    - temas
   - where: Sphinx
     names:
     - una mención
@@ -1126,12 +1247,29 @@ concepts:
     names:
     - 'Segmental lexicon'
   naming_conflict: Spanish words inside shared identifiers; absent from the docs and the glossary.
+# Version 0.2.7: split from the segmental lexicon in the naming round of 2026-11-30.
+- id: theme
+  status: accepted
+  label_en: theme
+  label_es: tema
+  candidate_names:
+  - theme
+  canonical_name: theme
+  top_category: data
+  definition_en: >-
+    One unit of a segmental lexicon: a profile learned without labels, whose hits are the spans the
+    lexicon cuts a sequence into.
+  current_names:
+  - where: laboratory
+    names:
+    - temas
 - id: segment_family
-  status: candidate
+  status: accepted
   label_en: segment family
   label_es: familia de tramos
   candidate_names:
   - segment family
+  canonical_name: segment family
   top_category: data
   definition_en: A group of own spans joined by residue homology with MMseqs2; never shortened to family.
   values:
@@ -1214,12 +1352,13 @@ concepts:
   ladder_order: 160
   ladder_position: 12a
   method_family: explainable-units
-- id: knowledge_world_model
-  status: candidate
-  label_en: knowledge world model
-  label_es: modelo del mundo del conocimiento
+- id: world_model
+  status: accepted
+  label_en: world model
+  label_es: modelo del mundo
   candidate_names:
-  - knowledge world model
+  - world model
+  canonical_name: world model
   top_category: method_family
   definition_en: >-
     The world-model family: a JEPA predictor of the future state of knowledge; SF-JEPA only as the name
@@ -1235,13 +1374,16 @@ concepts:
     names:
     - SF-JEPA
     - un único modelo del mundo
+  deprecated_names:
+  - 'knowledge world model'
   naming_conflict: SF-JEPA, JEPA and world model are used as synonyms.
 - id: knowledge_transition
-  status: candidate
+  status: accepted
   label_en: knowledge transition
   label_es: transición de conocimiento
   candidate_names:
   - knowledge transition
+  canonical_name: knowledge transition
   top_category: data
   definition_en: The change of the annotations of a protein between two releases (ADR-D56).
   current_names:
@@ -1256,11 +1398,12 @@ concepts:
     - transición de estado de un Job
   naming_conflict: The same word names state changes of jobs.
 - id: prediction_explanation
-  status: candidate
+  status: accepted
   label_en: prediction explanation
   label_es: explicación de predicción
   candidate_names:
   - prediction explanation
+  canonical_name: prediction explanation
   top_category: data
   definition_en: >-
     Why a GO term was predicted for a protein, with a type declared per family and checkable against stored
@@ -1283,42 +1426,62 @@ concepts:
   review_note: >-
     The re-scoring of 2026-11-20 found that the per-protein route GET /v1/embeddings/prediction-sets/{set_id}/proteins/{accession}
     serves the kNN donor; whether it also serves prediction_explanation rows is not checked yet.
-- id: weighted_f_measures
-  status: candidate
-  label_en: weighted F measures
-  label_es: medidas F ponderadas por acreción
+- id: weighted_micro_f_measure
+  status: accepted
+  label_en: weighted micro F-measure
+  label_es: medida F micro ponderada
   candidate_names:
-  - f_micro_w
-  - fmax_w
+  - weighted micro F-measure
+  canonical_name: weighted micro F-measure
   top_category: data
   definition_en: >-
-    f_micro_w is the weighted micro F, PROTEA's headline; fmax_w is cafaeval's protein-centred Fmax; always
-    named by field.
+    The micro-averaged F-measure with each GO term weighted by its information accretion: the platform's
+    headline, always named by its field, f_micro_w.
   external_match: 'CAFA-evaluator: weighted F'
   current_names:
   - where: API
     names:
     - f_micro_w
+  - where: laboratory
+    names:
+    - f_micro_w
+  naming_conflict: Weighted Fmax names two measures; the headline of the panel differs from the platform's.
+# Version 0.2.7: split from the weighted F measures in the naming round of 2026-11-30.
+- id: weighted_maximum_f_measure
+  status: accepted
+  label_en: weighted maximum F-measure
+  label_es: medida F máxima ponderada
+  candidate_names:
+  - weighted maximum F-measure
+  canonical_name: weighted maximum F-measure
+  top_category: data
+  definition_en: >-
+    The protein-centred maximum F-measure over thresholds that cafaeval computes, with each GO term
+    weighted by its information accretion; always named by its field, fmax_w.
+  external_match: 'CAFA-evaluator: weighted F'
+  current_names:
+  - where: PROTEA and cafaeval, the field, recorded in the naming round of 2026-11-30
+    names:
+    - 'fmax_w'
   - where: writer
     names:
     - fmax_w = f_w
   - where: panel
     names:
     - Fmax ponderada (= fmax_w)
-  - where: laboratory
-    names:
-    - f_micro_w
   - where: "PROTEA #1339, evaluation inputs stored once, accepted options of scripts/bootstrap_fmax_ci.py, which reads a result's files through the API"
     names:
     - '--api'
     - '--evaluation-set-id'
-  naming_conflict: Weighted Fmax names two measures; the headline of the panel differs from the platform's.
+  deprecated_names:
+  - 'f_w'
 - id: exploration
-  status: candidate
+  status: accepted
   label_en: exploration
   label_es: exploración
   candidate_names:
   - exploration
+  canonical_name: exploration
   top_category: activity
   definition_en: >-
     The record of an evaluated hypothesis: frozen rules, configurations, report, review and decision (ADR-D55).
@@ -1338,11 +1501,12 @@ concepts:
     - study
   naming_conflict: Four names; the cards do not link explorations.
 - id: decision_record
-  status: candidate
+  status: accepted
   label_en: decision record
   label_es: registro de decisión
   candidate_names:
   - decision record
+  canonical_name: decision record
   top_category: document
   definition_en: >-
     A dated decision with context and consequences, cited with the prefix of its ledger (PLATFORM-D60,
@@ -1367,32 +1531,51 @@ concepts:
     - D31-D34
   naming_conflict: Five series reuse D numbers.
 - id: held_out_test_window
-  status: candidate
+  status: accepted
   label_en: held-out test window
-  label_es: prueba reservada, sellos y frontera de guarda
+  label_es: ventana de prueba reservada
   candidate_names:
   - held-out test window
-  - revision stamp
-  - frame digest stamp
-  - guard boundary
+  canonical_name: held-out test window
   top_category: data
-  definition_en: >-
-    The held-out test 227->230, kept for the final frozen method alone; revision and digest stamps; the
-    guard boundary is the last readable release, 227.
+  definition_en: The held-out test 227->230, kept for the final frozen method alone.
   current_names:
   - where: user interface
     names:
     - sealed board
+  naming_conflict: Seal names three things; the mark is 227 (last allowed) or 228 (first refused).
+# Version 0.2.7: split from the held-out test window in the naming round of 2026-11-30.
+- id: code_revision
+  status: accepted
+  label_en: code revision
+  label_es: revisión del código
+  candidate_names:
+  - code revision
+  canonical_name: code revision
+  top_category: data
+  definition_en: The revision of the code a record was produced under, which every record stamps.
+  current_names:
   - where: ADR-D60
     names:
     - revisión seal
-  - where: operation catalog
-    names:
-    - seal_evaluation_frames
+  deprecated_names:
+  - 'revision stamp'
+# Version 0.2.7: split from the held-out test window in the naming round of 2026-11-30.
+- id: mark_release
+  status: accepted
+  label_en: mark release
+  label_es: versión de la marca
+  candidate_names:
+  - mark release
+  canonical_name: mark release
+  top_category: data
+  definition_en: The last GOA release the universe may read, 227.
+  current_names:
   - where: laboratory
     names:
     - marca 228
-  naming_conflict: Seal names three things; the mark is 227 (last allowed) or 228 (first refused).
+  deprecated_names:
+  - 'guard boundary'
 # Version 0.1: the concepts of the literature ladder. The author accepted their names on 2026-11-28,
 # in bulk (items B53 to B70 of the ladder's names table). A row of that table that named several
 # concepts is one card per concept here, each with its one canonical name.
@@ -2180,7 +2363,7 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted values
     names:
     - '*'
-  - where: PROTEA calibration and identity gate, accepted values of identity_band (beside <=30 and 30-60 on the stratum card)
+  - where: PROTEA calibration and identity gate, accepted values of identity_band (beside <=30 and 30-60 on the band card)
     names:
     - 'none'
     - '60-90'
@@ -2996,6 +3179,34 @@ concepts:
     - vote_fraction
     - similarity_vote
     - kernel_fraction
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted table and its columns"
+    names:
+    - 'prediction_neighbourhood'
+    - 'aspect'
+    - 'neighbour_accessions'
+    - 'neighbour_distances'
+    - 'neighbour_sequence_ranks'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted value of aspect for a unified list"
+    names:
+    - '*'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted constraints and foreign key"
+    names:
+    - 'ck_prediction_neighbourhood_aligned'
+    - 'ck_prediction_neighbourhood_not_empty'
+    - 'ck_prediction_neighbourhood_aspect'
+    - 'fk_prediction_neighbourhood_prediction_set_id'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted key of the receipt (execution in the seal) and of the batch's result"
+    names:
+    - 'neighbourhoods_recorded'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted job event and its field"
+    names:
+    - 'predict_go_terms_batch.neighbourhoods'
+    - 'recorded'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted code names"
+    names:
+    - 'RecordedNeighbourhood'
+    - 'RecordedNeighbourhoodMismatch'
+    - 'NEIGHBOURHOODS_RECORDED'
   ladder_order: 60
   ladder_position: '4'
   method_family: embedding-reranker

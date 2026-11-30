@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.6, under review.
+Version 0.2.7, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -148,6 +148,31 @@ Version 0.2.6, under review.
   recorded. The spellings the plan of steps replaces, `PLAN_MINUTES`, `plan_minutes` and
   `--plan-minutes`, are retired on the segment encoder card, and the pilot's placement by shard
   number, `spread`, on the bank card: no code uses them once #1340 and #1346 merge.
+- Version 0.2.7 accepts the names of the 32 version-0 cards as the naming round of 2026-11-30
+  proposed them, which the author accepted the same day, so every card of the model is now
+  accepted. 22 cards keep their candidate name, 2 are renamed and 8 are split, one card per
+  concept, which gives 42 accepted cards in place of 32. The two weighted F-measures take
+  descriptive names, the weighted micro F-measure and the weighted maximum F-measure, with their
+  fields `f_micro_w` and `fmax_w` as current names. The identifiers, provisional in version 0,
+  now follow the canonical names: `bank` becomes `embedding_bank`, `truth_evidence_codes`
+  becomes `experimental_evidence_codes`, `knowledge_world_model` becomes `world_model` and
+  `weighted_f_measures` becomes `weighted_micro_f_measure`. The splits add `pivot_snapshot` (from
+  the ontology snapshot), `frame_digest` (from the frame), `lexicon_bank` (from the bank, with its
+  lexicon names), `band` and `closest_identity` (from the stratum), `annotation_source` (from the
+  source), `theme` (from the segmental lexicon), `weighted_maximum_f_measure` (from the weighted F
+  measures), and `code_revision` and `mark_release` (from the held-out test window). Each split
+  moves its current names with its concept, and the spellings the round replaces are retired on
+  their cards: "pivot ontology", "truth evidence codes", "nearest experimental donor identity",
+  "evidence source", "knowledge world model", `f_w`, "revision stamp", "frame digest stamp" and
+  "guard boundary". The reserved-word check no longer allows "pivot ontology". As the round
+  proposed, the knowledge cut records the code's short forms `cut` and `cut_date`, the universe of
+  a cut the catalog's domain value `universe`, the frame a result's old harness label
+  `evaluation_result.frame`, and the frame digest the seal's "the frame it was produced under". The
+  same version records names addendum 7, accepted the same day, on the neighbourhood vote card:
+  every neighbour a nearest neighbour search returned, stored for the similarity-weighted vote
+  (PROTEA #1352: the table `prediction_neighbourhood`, its columns, constraints and foreign key,
+  the key `neighbourhoods_recorded`, the event `predict_go_terms_batch.neighbourhoods` and the code
+  names).
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
