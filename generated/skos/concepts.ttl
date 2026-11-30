@@ -876,7 +876,7 @@ protein_function_prediction:world_model a skos:Concept ;
     protein_function_prediction_schema:top_category "method_family" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.7" ;
+    dcterms:hasVersion "0.2.8" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
