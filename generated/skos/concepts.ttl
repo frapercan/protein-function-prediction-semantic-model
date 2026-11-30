@@ -667,6 +667,7 @@ protein_function_prediction:prediction_explanation a skos:Concept ;
 protein_function_prediction:prediction_set a skos:Concept ;
     skos:definition "The predictions one run of a method wrote for one population, a score per protein and GO term, with the method, the configuration and the job that wrote them: what the evaluator reads."@en ;
     skos:hiddenLabel "/v1/embeddings/prediction-sets/{set_id}/predictions-cafa.tsv",
+        "_CAMPAIGN",
         "download_predictions_cafa",
         "iter_predictions_cafa_tsv",
         "predictions_cafa_<id>.tsv",

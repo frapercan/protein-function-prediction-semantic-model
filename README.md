@@ -315,6 +315,16 @@ Version 0.2.14, under review.
   variant's examples name their variants and donors by content and cite LAFA and CAFA5 as sources;
   the cell's spelling names its aspect by its three-letter code; the t0 category records
   `own_graph_frame.ByAspect`; and the where labels that named an earlier spelling name the current one.
+  Last, it records the names of PROTEA #1377 (a receipt says only what the run record supports, and a
+  result's strip only what it records), which the author accepted in bulk the same night. On the
+  prediction set, the fields of a receipt's `run` block (`run.job_id`, `run.prediction_set_id`,
+  `run.child_jobs`, `run.child_jobs_succeeded`), the code that reads the runs behind a set (`_JOB`,
+  which retires `_CAMPAIGN`, `_RunReader`, `_completion` and the rest) and the run receipt's banner; on
+  the neighbourhood vote, the depth a scored set read, `search.scoring_depth`, with its code; on the
+  frame digest, each result record's `frame_material`, the seal's `frame_materials` and the web's
+  namespace `resultProvenance` with the provenance strip's code names; and on the evaluation window,
+  the window a result was measured on. The names it removed, `generationBadge` and `EvalGeneration`,
+  were never recorded, so none is retired.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
