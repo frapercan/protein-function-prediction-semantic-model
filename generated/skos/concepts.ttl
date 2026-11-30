@@ -43,6 +43,13 @@ protein_function_prediction:arm a skos:Concept ;
 
 protein_function_prediction:aspect a skos:Concept ;
     skos:definition "A branch of GO: biological process, molecular function or cellular component, the Gene Ontology's own namespace names."@en ;
+    skos:hiddenLabel "ASPECT_CAFA_CODES",
+        "Aspect.cafa",
+        "Aspect.from_cafa",
+        "CAFA_OF",
+        "CAFA_TO_NAMESPACE",
+        "NAMESPACE_TO_CAFA",
+        "aspectCafa" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "aspect"@en,
         "aspecto"@es ;
@@ -143,6 +150,7 @@ protein_function_prediction:confirmation_comparison a skos:Concept ;
 
 protein_function_prediction:count_map a skos:Concept ;
     skos:definition "Per aspect, counts of GO terms per unit at t0, p = (K + m pi) / (N + m), read for the targets with a witness."@en ;
+    skos:hiddenLabel "count-map-<units>-<lexicon>-lafa[-accession][-grid]" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "Zählkarte"@de,
         "count map"@en,
@@ -251,6 +259,13 @@ protein_function_prediction:embedding_configuration a skos:Concept ;
 
 protein_function_prediction:evaluation_window a skos:Concept ;
     skos:definition "Cut t0, cut t1, truth rules, target population and pivot snapshot, with a descriptor of its population rule."@en ;
+    skos:hiddenLabel "<cafa>",
+        "LINKS.cafaCompetition",
+        "LINKS.cafaProject",
+        "LINKS.lafa",
+        "evaluationSetCard.runCafaEvaluator",
+        "lafa",
+        "lafa_<count>" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "evaluation window"@en,
         "ventana de evaluación"@es ;
@@ -268,7 +283,10 @@ protein_function_prediction:evidence_channel a skos:Concept ;
 
 protein_function_prediction:experimental_evidence_codes a skos:Concept ;
     skos:definition "The GO evidence codes that count as experimental: evidence_codes.EXPERIMENTAL (13), cited and never retyped."@en ;
-    skos:hiddenLabel "truth evidence codes" ;
+    skos:hiddenLabel "EXPERIMENTAL_EVIDENCE",
+        "LAFA_EVIDENCE",
+        "lafa",
+        "truth evidence codes" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "experimental evidence codes"@en,
         "códigos de evidencia experimental"@es ;
@@ -309,7 +327,24 @@ protein_function_prediction:fitting_window_image_of_the_adoption_rule a skos:Con
 
 protein_function_prediction:frame a skos:Concept ;
     skos:definition "The windows of a study with their roles and the truth rules they share."@en ;
-    skos:hiddenLabel "october-headline-frame" ;
+    skos:hiddenLabel "LAFA_FRAME",
+        "LAFA_STATE",
+        "LafaInputs",
+        "LafaWindow",
+        "PROTEA_LAFA_ACCEPTANCE_DIR",
+        "architecture/lafa-frame",
+        "compute_evaluation_data_lafa",
+        "lafa",
+        "lafa-frame",
+        "lafa-frame-check-211-227.json",
+        "lafa_cut_state",
+        "lafa_truth",
+        "october-headline-frame",
+        "protea.core._lafa_end_ontology",
+        "protea.core._lafa_frame_data",
+        "protea.core.lafa_frame",
+        "refuse_unless_lafa",
+        "resolve_lafa_window" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "frame"@en,
         "marco"@es ;
@@ -432,9 +467,9 @@ protein_function_prediction:lexicon_bank a skos:Concept ;
 
 protein_function_prediction:literal_variant a skos:Concept ;
     skos:definition "A variant of a rung that reproduces a published method as its own code does, kept for fidelity and for parity with that code, and never adopted. Beside it, the recipe variant is the one that may enter the recipe."@en ;
-    skos:example "LAFA's unpropagated Naive, at rung 0",
+    skos:example "direct, LAFA's unpropagated Naive, at rung 0",
         "remove_dominant_directions_fixed_count, at rung 6",
-        "the LAFA and CAFA5 neighbour arms, at rung 3" ;
+        "reviewed_experimental_truth and experimental_truth, the ProtT5 baseline's neighbour arms, at rung 3" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "literal variant"@en,
         "variante literal"@es ;
@@ -463,6 +498,7 @@ protein_function_prediction:mark_release a skos:Concept ;
 
 protein_function_prediction:method a skos:Concept ;
     skos:definition "A PROTEA method row: family, semantic code, instance cut and recipe, with an id derived from its specification."@en ;
+    skos:hiddenLabel "_SLUG_MAX" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "method"@en,
         "método"@es ;
@@ -506,8 +542,10 @@ protein_function_prediction:model_weights a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:nearest_neighbour a skos:Concept ;
-    skos:definition "Rung 3: the GO terms of a target's nearest neighbours in a protein language model's space, among the donors the declared pool admits at the cut, the target itself excluded by accession. Its literal variants reproduce FANTASIA, LAFA's ProtT5 search and the CAFA5 search; the mirror arm adds the signature channel."@en ;
-    skos:hiddenLabel "NEIGHBOUR_KIND" ;
+    skos:definition "Rung 3: the GO terms of a target's nearest neighbours in a protein language model's space, among the donors the declared pool admits at the cut, the target itself excluded by accession. Its literal variants reproduce FANTASIA and the ProtT5 baseline of LAFA and CAFA5, over the donors both reviewed and with experimental truth, as LAFA reads it, or over the donors with experimental truth, as CAFA5 did; the mirror arm adds the signature channel."@en ;
+    skos:hiddenLabel "NEIGHBOUR_KIND",
+        "cafa5",
+        "lafa" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "nächster Nachbar"@de,
         "nearest neighbour"@en,
@@ -588,7 +626,12 @@ protein_function_prediction:own_annotation_ranker a skos:Concept ;
 
 protein_function_prediction:own_annotations a skos:Concept ;
     skos:definition "Rung 1: a protein's own annotations at t0 that are not experimental (curated, phylogenetic and electronic evidence), given to it as predictions: the floor every transfer has to clear. The literal variant reproduces democafa's non-experimental baseline; the recipe variant reads the recipe channels."@en ;
-    skos:hiddenLabel "own-annotations-nonexp-lafa-container",
+    skos:hiddenLabel "-lafa",
+        "LAFA_CODE",
+        "own-annotations-<channel words>-lafa",
+        "own-annotations-nonexp-lafa",
+        "own-annotations-nonexp-lafa-container",
+        "own-annotations-recipe-channels-lafa",
         "own-annotations-recipe-channels-lafa-container" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "eigene Annotationen"@de,
@@ -623,6 +666,12 @@ protein_function_prediction:prediction_explanation a skos:Concept ;
 
 protein_function_prediction:prediction_set a skos:Concept ;
     skos:definition "The predictions one run of a method wrote for one population, a score per protein and GO term, with the method, the configuration and the job that wrote them: what the evaluator reads."@en ;
+    skos:hiddenLabel "/v1/embeddings/prediction-sets/{set_id}/predictions-cafa.tsv",
+        "download_predictions_cafa",
+        "iter_predictions_cafa_tsv",
+        "predictions_cafa_<id>.tsv",
+        "prepare_cafa_export",
+        "protea.services._embeddings_cafa_helpers" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "prediction set"@en,
         "conjunto de predicciones"@es ;
@@ -661,6 +710,7 @@ protein_function_prediction:recipe a skos:Concept ;
 
 protein_function_prediction:recipe_across_language_models a skos:Concept ;
     skos:definition "Rung 6b: the recipe selected for Ankh base, read with each of the eight protein language models in turn, with the participation ratio of each model's space beside it. It reports; the ladder's model stays Ankh base."@en ;
+    skos:hiddenLabel "lafa_literal_against_cafa5_literal" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "Rezept über die Sprachmodelle hinweg"@de,
         "recipe across language models"@en,
@@ -702,6 +752,14 @@ protein_function_prediction:regime_calibration a skos:Concept ;
 
 protein_function_prediction:reranker_over_sources a skos:Concept ;
     skos:definition "Rung 11, the platform's reranker read last: gradient-boosted trees that rank each candidate (protein, GO term) from features over the stored sources' readings, fitted nested on the fitting windows. It belongs to the embedding-reranker family."@en ;
+    skos:hiddenLabel "_LAFA_TYPED_FEATURE_COLS",
+        "_LAFA_TYPED_FEATURE_KEYS",
+        "_apply_lafa_score_features",
+        "_lafa_default_fields",
+        "build_lafa_family_provenance",
+        "lafa_association",
+        "lafa_classifier",
+        "lafa_self_prior" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "Reranker über die Quellen"@de,
         "reranker over sources"@en,
@@ -858,7 +916,8 @@ protein_function_prediction:supervised_head a skos:Concept ;
 
 protein_function_prediction:t0_category a skos:Concept ;
     skos:definition "The knowledge category a method may use, decided from the protein's closed t0 experimental state alone, under the t0 rules for NOT rows and remapping: PK in an aspect where that state has a GO term, LK where it has one only in another aspect, NK otherwise. It never reads t1 or the window's truth; its disagreements with the evaluator's category are counted per window."@en ;
-    skos:hiddenLabel "KnownTerms" ;
+    skos:hiddenLabel "KnownTerms",
+        "lafa_frame.ByAspect" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "t0 category"@en,
         "categoría en t0"@es ;
@@ -875,8 +934,11 @@ protein_function_prediction:target_population a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:term_frequency a skos:Concept ;
-    skos:definition "Rung 0: each GO term scored by how often it annotates the window's population at t0, per aspect, the same for every target. The literal variant is LAFA's Naive (the direct experimental rows of the reviewed proteins, not propagated, every score at or below its aspect's 500th largest set to zero, so at most 499 GO terms per aspect, as LAFA's n_terms of 1500 gives); the recipe variant counts the propagated annotations."@en ;
-    skos:hiddenLabel "term-frequency-lafa-direct-container" ;
+    skos:definition "Rung 0: each GO term scored by how often it annotates the window's population at t0, per aspect, the same for every target. The literal variant, direct, reproduces LAFA's Naive (the direct experimental rows of the reviewed proteins, not propagated, every score at or below its aspect's 500th largest set to zero, so at most 499 GO terms per aspect, as LAFA's n_terms of 1500 gives); the recipe variant counts the propagated annotations."@en ;
+    skos:hiddenLabel "LAFA_TERMS_PER_ASPECT",
+        "lafa_direct",
+        "term-frequency-lafa-direct",
+        "term-frequency-lafa-direct-container" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "Häufigkeit der GO-Terme"@de,
         "GO term frequency"@en,
@@ -899,8 +961,9 @@ protein_function_prediction:theme a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:top_hit_identity a skos:Concept ;
-    skos:definition "Rung 2a: the GO terms of a target's best hit in the cut's homology table, each scored by the hit's sequence identity: the CAFA BLAST baseline. Its literal variant reads the CAFA5 donors."@en ;
-    skos:hiddenLabel "homology-top-hit-container",
+    skos:definition "Rung 2a: the GO terms of a target's best hit in the cut's homology table, each scored by the hit's sequence identity: the CAFA BLAST baseline. Its literal variant reads the donors with experimental truth, as CAFA5 did."@en ;
+    skos:hiddenLabel "cafa5",
+        "homology-top-hit-container",
         "search-parity" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "Identität des besten Treffers"@de,
@@ -933,7 +996,32 @@ protein_function_prediction:universe_of_a_cut a skos:Concept ;
 
 protein_function_prediction:weighted_maximum_f_measure a skos:Concept ;
     skos:definition "The protein-centred maximum F-measure over thresholds that cafaeval computes, with each GO term weighted by its information accretion; always named by its field, fmax_w."@en ;
-    skos:hiddenLabel "f_w" ;
+    skos:hiddenLabel "CAFAEVAL_NORM",
+        "CAFAEVAL_NO_ORPHANS",
+        "CAFAEVAL_PROP",
+        "CafaEvalRunContext",
+        "RunCafaEvaluationOperation",
+        "RunCafaEvaluationPayload",
+        "_invoke_cafaeval_signal_safe",
+        "_run_cafaeval_for_setting",
+        "f_w",
+        "invoke_cafaeval",
+        "protea.core.operations._run_cafa_artifacts",
+        "protea.core.operations._run_cafa_data_helpers",
+        "protea.core.operations._run_cafa_eval_driver",
+        "protea.core.operations._run_cafa_grid_artifact",
+        "protea.core.operations._run_cafa_helpers",
+        "protea.core.operations._run_cafa_ia_frame",
+        "protea.core.operations._run_cafa_payload",
+        "protea.core.operations._run_cafa_per_protein",
+        "protea.core.operations._run_cafa_scale",
+        "protea.core.operations._run_cafa_setup",
+        "protea.core.operations._run_cafa_signal_arrays",
+        "protea.core.operations._run_cafa_strata",
+        "protea.core.operations._run_cafa_summary",
+        "protea.core.operations.run_cafa_evaluation",
+        "run_cafa_evaluation",
+        "run_cafa_evaluation.*" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "weighted maximum F-measure"@en,
         "medida F máxima ponderada"@es ;
@@ -943,6 +1031,7 @@ protein_function_prediction:weighted_maximum_f_measure a skos:Concept ;
 
 protein_function_prediction:weighted_micro_f_measure a skos:Concept ;
     skos:definition "The micro-averaged F-measure with each GO term weighted by its information accretion: the platform's headline, always named by its field, f_micro_w."@en ;
+    skos:hiddenLabel "run_cafa_evaluation" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "weighted micro F-measure"@en,
         "medida F micro ponderada"@es ;
@@ -970,6 +1059,9 @@ protein_function_prediction:window_sample a skos:Concept ;
 
 protein_function_prediction:window_truth a skos:Concept ;
     skos:definition "The experimental GO terms gained from t0 to t1 under the rules of the window; what is known at t0 are known annotations."@en ;
+    skos:hiddenLabel "CAFA_BINDING_TERMS",
+        "cafa",
+        "drop_cafa_binding_only_f" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "window truth"@en,
         "verdad de una ventana"@es ;
@@ -987,7 +1079,7 @@ protein_function_prediction:world_model a skos:Concept ;
     protein_function_prediction_schema:top_category "method_family" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.13" ;
+    dcterms:hasVersion "0.2.14" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,

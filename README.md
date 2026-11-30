@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.13, under review.
+Version 0.2.14, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -284,6 +284,37 @@ Version 0.2.13, under review.
   request flagged: the declarations (`implements`, `implements_concepts`, what stays outside the
   model and what waits for a concept), the copy pinned to a release tag with its reader and the
   script that writes it, the names gate, and the generated pages.
+- Version 0.2.14 records the names of PROTEA #1372, which renames by its content every name that
+  carried a competition's name, and of PROTEA #1373, which widens ADR-D58's limit on a short name to
+  the longest short name the platform derives, 77 characters. The author accepted them all on
+  2026-11-30, `parity` as the result frame among them, and five more of #1372 the same evening, when
+  he decided that a set stored under an earlier code resolves by alias. Each name sits on the card of
+  its concept: `evaluate_prediction_set` on the two weighted F-measures, with its events, quota key,
+  classes, modules and the evaluator's call on the weighted maximum F-measure; the three-column export
+  on the prediction set; `own-graph-frame`, its modules and code names, its page and the result frame
+  `parity` on the frame; the window mode `own_graph`, its stats keys, the cited keys `lafa_workflow`
+  and `lafa_package`, and the web's evaluator button and external links on the evaluation window; the
+  binding rule `binding_and_ancestors_t1` and migration `3c8f1a6d2b94` on the window truth; the
+  evidence regimes `experimental_evidence_codes` and `strict_experimental` on the experimental
+  evidence codes; `direct` and `term-frequency-direct-reviewed-experimental` on GO term frequency; the
+  codes with the marker `-own-graph` on own annotations and the count map; the ladder's labels
+  `experimental_truth`, `reviewed_experimental_truth` and
+  `reviewed_experimental_against_experimental_donors` on rungs 2a, 3 and 6b; the three-letter codes on
+  the aspect; the feature producers and candidate score features on the reranker over sources;
+  `protea.core.earlier_names` and the guard test on the component; and on the method, a renamed code's
+  successor, `spec_as_stored`, `current_recipe` and the parity report's `earlier_codes`. Each earlier
+  spelling is retired on the card of its new name unless another surface still uses it, as
+  `experimental` is not: PROTEA keeps the earlier spellings that stored records carry as aliases
+  (`protea.core.earlier_names`), and drops the earlier code names. The names of #1373 (the module
+  `protea.core.contracts.short_name` and its constants, the method contract's two limits, migration
+  `6b1e4d8a2f57` and its tests) sit on the method, whose codes set the limit, since no card holds the
+  short descriptor. The method also records the four fields of ADR-D53's laboratory payload that
+  `run_method` refuses, which the names gate of PROTEA #1367 flagged: `bundle_mount`, `bundle_path`,
+  `image_id` and `method_name`. The model's own text no longer uses a competition's name as a name:
+  the definitions of GO term frequency, top-hit identity and nearest neighbour and the literal
+  variant's examples name their variants and donors by content and cite LAFA and CAFA5 as sources;
+  the cell's spelling names its aspect by its three-letter code; the t0 category records
+  `own_graph_frame.ByAspect`; and the where labels that named an earlier spelling name the current one.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
