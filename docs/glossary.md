@@ -531,7 +531,7 @@ Names today: PROTEA: predict_go_terms; calibration vocabulary: nearest_neighbour
 
 Rung 4: the depth of the neighbourhood and the vote over it: how many neighbours are read and how their GO terms are aggregated, the nearest one alone, the fraction of votes, a similarity-weighted vote or a kernel fraction.
 
-Names today: PROTEA, accepted names: embedding_only, vote_fraction, similarity_vote, kernel_fraction.
+Names today: PROTEA, accepted names: embedding_only, vote_fraction, similarity_vote, kernel_fraction; PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted table and its columns: prediction_neighbourhood, aspect, neighbour_accessions, neighbour_distances, neighbour_sequence_ranks; PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted value of aspect for a unified list: *; PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted constraints and foreign key: ck_prediction_neighbourhood_aligned, ck_prediction_neighbourhood_not_empty, ck_prediction_neighbourhood_aspect, fk_prediction_neighbourhood_prediction_set_id; PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted key of the receipt (execution in the seal) and of the batch's result: neighbourhoods_recorded; PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted job event and its field: predict_go_terms_batch.neighbourhoods, recorded; PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted code names: RecordedNeighbourhood, RecordedNeighbourhoodMismatch, NEIGHBOURHOODS_RECORDED.
 
 ## nested selection
 

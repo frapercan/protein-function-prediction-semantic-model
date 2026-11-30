@@ -167,7 +167,12 @@ Version 0.2.7, under review.
   "guard boundary". The reserved-word check no longer allows "pivot ontology". As the round
   proposed, the knowledge cut records the code's short forms `cut` and `cut_date`, the universe of
   a cut the catalog's domain value `universe`, the frame a result's old harness label
-  `evaluation_result.frame`, and the frame digest the seal's "the frame it was produced under".
+  `evaluation_result.frame`, and the frame digest the seal's "the frame it was produced under". The
+  same version records names addendum 7, accepted the same day, on the neighbourhood vote card:
+  every neighbour a nearest neighbour search returned, stored for the similarity-weighted vote
+  (PROTEA #1352: the table `prediction_neighbourhood`, its columns, constraints and foreign key,
+  the key `neighbourhoods_recorded`, the event `predict_go_terms_batch.neighbourhoods` and the code
+  names).
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

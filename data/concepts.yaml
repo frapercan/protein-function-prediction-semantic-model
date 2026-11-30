@@ -10,7 +10,7 @@
 # accepted in bulk the same day; version 0.2.5 records names addendum 5, accepted in bulk on 2026-11-30,
 # and names the held-out test's window role held_out_test; version 0.2.6 records names addendum 6, accepted
 # in bulk the same day; version 0.2.7 accepts the names of the 32 version-0 cards in the naming round of
-# 2026-11-30, which gives 42 accepted cards. See README.md, "Status".
+# 2026-11-30, which gives 42 accepted cards, and records names addendum 7. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
 version: 0.2.7
@@ -58,7 +58,8 @@ description: >-
   and 8 are split, one card per concept, which gives 42 accepted cards; the two weighted F-measures take
   descriptive names, the weighted micro F-measure and the weighted maximum F-measure. Identifiers follow
   the canonical names, each split moves its current names with its concept, and the spellings the round
-  replaces are retired on their cards.
+  replaces are retired on their cards. It also records names addendum 7, accepted the same day: the
+  neighbourhood every nearest neighbour search returned, stored for the similarity-weighted vote.
 concepts:
 - id: go_term
   status: accepted
@@ -3178,6 +3179,34 @@ concepts:
     - vote_fraction
     - similarity_vote
     - kernel_fraction
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted table and its columns"
+    names:
+    - 'prediction_neighbourhood'
+    - 'aspect'
+    - 'neighbour_accessions'
+    - 'neighbour_distances'
+    - 'neighbour_sequence_ranks'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted value of aspect for a unified list"
+    names:
+    - '*'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted constraints and foreign key"
+    names:
+    - 'ck_prediction_neighbourhood_aligned'
+    - 'ck_prediction_neighbourhood_not_empty'
+    - 'ck_prediction_neighbourhood_aspect'
+    - 'fk_prediction_neighbourhood_prediction_set_id'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted key of the receipt (execution in the seal) and of the batch's result"
+    names:
+    - 'neighbourhoods_recorded'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted job event and its field"
+    names:
+    - 'predict_go_terms_batch.neighbourhoods'
+    - 'recorded'
+  - where: "PROTEA #1352, every neighbour a search returned, recorded for the vote, accepted code names"
+    names:
+    - 'RecordedNeighbourhood'
+    - 'RecordedNeighbourhoodMismatch'
+    - 'NEIGHBOURHOODS_RECORDED'
   ladder_order: 60
   ladder_position: '4'
   method_family: embedding-reranker
