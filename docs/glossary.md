@@ -292,6 +292,17 @@ Rung 0: each GO term scored by how often it annotates the window's population at
 
 Names today: PROTEA, accepted names: run_term_frequency, lafa_direct, propagated; calibration vocabulary: prior; PROTEA third batch, accepted method codes: term-frequency-lafa-direct, term-frequency-propagated-reviewed-experimental, term-frequency-propagated-experimental; PROTEA third batch, accepted recipe keys: literal, rows, cap, floor; PROTEA third batch, accepted record vocabulary: denominators, branch, root_counts, proteins_per_aspect, root_direct_proteins, proteins_with_a_row, proteins_with_a_term, capped, threshold_proteins, terms_below_the_floor, root_proteins, proteins, denominator, population_sha256.
 
+## held-out test window
+
+- **Identifier:** `held_out_test_window` (candidate)
+- **Spanish label:** prueba reservada, sellos y frontera de guarda
+- **Candidate names:** held-out test window; revision stamp; frame digest stamp; guard boundary
+- **Top category:** data
+
+The held-out test 227->230, kept for the final frozen method alone; revision and digest stamps; the guard boundary is the last readable release, 227.
+
+Names today: user interface: sealed board; ADR-D60: revisión seal; operation catalog: seal_evaluation_frames; laboratory: marca 228.
+
 ## hierarchy restoration
 
 - **Identifier:** `hierarchy_restoration` (accepted)
@@ -718,17 +729,6 @@ Label-free statistics of a configuration's space at a cut, over the distinct mem
 
 Names today: PROTEA, accepted names: embedding_space_statistics, compute_embedding_space_statistics.
 
-## spent test window
-
-- **Identifier:** `spent_test_window` (candidate)
-- **Spanish label:** prueba gastada, sellos y frontera de guarda
-- **Candidate names:** spent test window; revision stamp; frame digest stamp; guard boundary
-- **Top category:** data
-
-The single read of 227->230; revision and digest stamps; the guard boundary is the last readable release, 227.
-
-Names today: user interface: sealed board; ADR-D60: revisión seal; operation catalog: seal_evaluation_frames; laboratory: marca 228.
-
 ## stratum
 
 - **Identifier:** `stratum` (candidate)
@@ -836,11 +836,11 @@ Names today: API: f_micro_w; writer: fmax_w = f_w; panel: Fmax ponderada (= fmax
 - **Identifier:** `window_role` (candidate)
 - **Spanish label:** papel de ventana
 - **Top category:** data
-- **Values:** `training`, `validation`, `test_spent`
+- **Values:** `training`, `validation`, `held_out_test`
 
-The use a study allows for a window: fitting, selection, or the single read already spent.
+The use a study allows for a window: fitting, selection, or the held-out test, on which only the final frozen method is evaluated, once, by the author's word.
 
-Names today: PROTEA, legacy: valid, test; ADR-D60: training, validation, test_spent; split_registry: train, adjustment, validation; laboratory: validación, test; PROTEA calibration and identity gate, accepted code names: SELECTION_WINDOW_ROLE.
+Names today: PROTEA, legacy: valid, test; ADR-D60: training, validation, held_out_test; split_registry: train, adjustment, validation; laboratory: validación, test; PROTEA calibration and identity gate, accepted code names: SELECTION_WINDOW_ROLE.
 
 ## window sample
 

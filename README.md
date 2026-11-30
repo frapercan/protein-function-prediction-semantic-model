@@ -109,7 +109,11 @@ Version 0.2.5, under review.
   retired, `defaults` is not, because other surfaces still use it. The file stage counts the
   diagnostics among its jobs. The reader of recall beyond rank that PROTEA #1317 added is
   recorded as existing names (count map), and `lexico-final` stands beside `lexico-93k`
-  (segmental lexicon).
+  (segmental lexicon). The same version renames the window role `test_spent` to
+  `held_out_test`, as the author decided the same night for the code, the model and the
+  documentation: the role's values and definition say held-out test, and `test_spent` is
+  retired on the window role card. The candidate card that grouped the 227->230 test with its
+  stamps and guard boundary is the held-out test window (`held_out_test_window`).
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

@@ -7,8 +7,8 @@
 # accepted in bulk the same evening; version 0.2.2 records the names of the own segment encoder's pretraining,
 # accepted in bulk on 2026-11-28 and 2026-11-29; version 0.2.3 adds the file stage and settles the spellings
 # the author accepted on 2026-11-29; version 0.2.4 records the names of the calibration and the identity gate,
-# accepted in bulk the same day; version 0.2.5 records names addendum 5, accepted in bulk on 2026-11-30.
-# See README.md, "Status".
+# accepted in bulk the same day; version 0.2.5 records names addendum 5, accepted in bulk on 2026-11-30,
+# and names the held-out test's window role held_out_test. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
 version: 0.2.5
@@ -41,7 +41,9 @@ description: >-
   literature ladder's toy driver writes (weights names, job descriptions, record keys and its recall
   record), the source label of a single-source reading, the cluster status helper's file, the homology
   diagnostics of the toy windows with their two settings at the spellings the author chose, the reader
-  of recall beyond rank of PROTEA #1317 as existing names, and lexico-final beside lexico-93k.
+  of recall beyond rank of PROTEA #1317 as existing names, and lexico-final beside lexico-93k. It also
+  renames the window role test_spent to held_out_test, as the author decided the same night, and the
+  card of the 227->230 test becomes the held-out test window.
 concepts:
 - id: go_term
   status: candidate
@@ -252,11 +254,12 @@ concepts:
   - window role
   top_category: data
   definition_en: >-
-    The use a study allows for a window: fitting, selection, or the single read already spent.
+    The use a study allows for a window: fitting, selection, or the held-out test, on which only the
+    final frozen method is evaluated, once, by the author's word.
   values:
   - training
   - validation
-  - test_spent
+  - held_out_test
   current_names:
   - where: PROTEA, legacy
     names:
@@ -266,7 +269,7 @@ concepts:
     names:
     - training
     - validation
-    - test_spent
+    - held_out_test
   - where: split_registry
     names:
     - train
@@ -281,6 +284,7 @@ concepts:
     - 'SELECTION_WINDOW_ROLE'
   deprecated_names:
   - 'SELECTION_ROLE'
+  - 'test_spent'
   naming_conflict: >-
     Two vocabularies in one column; test is 227->230 in the laboratory and v226-v230 in the reranker's.
 - id: frame
@@ -1093,19 +1097,19 @@ concepts:
     names:
     - D31-D34
   naming_conflict: Five series reuse D numbers.
-- id: spent_test_window
+- id: held_out_test_window
   status: candidate
-  label_en: spent test window
-  label_es: prueba gastada, sellos y frontera de guarda
+  label_en: held-out test window
+  label_es: prueba reservada, sellos y frontera de guarda
   candidate_names:
-  - spent test window
+  - held-out test window
   - revision stamp
   - frame digest stamp
   - guard boundary
   top_category: data
   definition_en: >-
-    The single read of 227->230; revision and digest stamps; the guard boundary is the last readable release,
-    227.
+    The held-out test 227->230, kept for the final frozen method alone; revision and digest stamps; the
+    guard boundary is the last readable release, 227.
   current_names:
   - where: user interface
     names:
