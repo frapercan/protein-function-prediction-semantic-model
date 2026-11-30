@@ -157,6 +157,14 @@ protein_function_prediction:cross_fitting a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
 
+protein_function_prediction:current_uniprot_entry a skos:Concept ;
+    skos:definition "A protein's entry as UniProt serves it now (names, organism, function, keywords), stamped with the release that served it: shown on protein pages and never read by a prediction or an evaluation on a cut."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "current UniProt entry"@en,
+        "entrada actual de UniProt"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:cut_photo a skos:Concept ;
     skos:definition "The declared member sets of a cut (ADR-D59), with a sha256 manifest, the job and the code revision that built them."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -215,6 +223,14 @@ protein_function_prediction:embedding_bank a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "embedding bank"@en,
         "banco de embeddings"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:embedding_configuration a skos:Concept ;
+    skos:definition "A protein language model with the layers, pooling, normalisation and precision its vectors are computed with, identified by an id derived from that recipe: the vectors of one configuration make one space."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "embedding configuration"@en,
+        "configuración de embedding"@es ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
@@ -321,6 +337,14 @@ protein_function_prediction:hierarchy_restoration a skos:Concept ;
     protein_function_prediction_schema:external_match "Gene Ontology: the true path rule" ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
+
+protein_function_prediction:homology_table a skos:Concept ;
+    skos:definition "The hits of every superset member of a cut's photo against the photo's members, computed once per cut by MMseqs2 away from the server and verified by its manifest, which every rung and axis that reads homology reads (ADR-D61)."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "homology table"@en,
+        "tabla de homología"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:homology_vote a skos:Concept ;
     skos:definition "Rung 2b: a vote over all of a target's hits in the cut's homology table, each GO term scored by the bit score times the identity of the hits that carry it, over those of all the hits; its variants change the rule, the denominator, a cap on the hits and how twins are counted."@en ;
@@ -454,6 +478,14 @@ protein_function_prediction:mirror_channel a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:model_weights a skos:Concept ;
+    skos:definition "A registered file of fitted parameters (a lexicon, a calibration, a declared threshold, a method's bundle), identified by its kind and sha256 and pinned by the methods that read it (ADR-D54)."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "model weights"@en,
+        "pesos del modelo"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:nearest_neighbour a skos:Concept ;
     skos:definition "Rung 3: the GO terms of a target's nearest neighbours in a protein language model's space, among the donors the declared pool admits at the cut, the target itself excluded by accession. Its literal variants reproduce FANTASIA, LAFA's ProtT5 search and the CAFA5 search; the mirror arm adds the signature channel."@en ;
     skos:hiddenLabel "NEIGHBOUR_KIND" ;
@@ -556,6 +588,14 @@ protein_function_prediction:prediction_explanation a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:prediction_set a skos:Concept ;
+    skos:definition "The predictions one run of a method wrote for one population, a score per protein and GO term, with the method, the configuration and the job that wrote them: what the evaluator reads."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "prediction set"@en,
+        "conjunto de predicciones"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:protein_group a skos:Concept ;
     skos:definition "The accessions linked by a shared sequence at any cut of an instance: the connected components of the accession and sequence pairs of the photos' truth and superset members. An accession whose sequence changed between cuts joins both groups; the shared fold assignment assigns whole groups."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -629,6 +669,14 @@ protein_function_prediction:reranker_over_sources a skos:Concept ;
     protein_function_prediction_schema:method_family "embedding-reranker" ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
+
+protein_function_prediction:residue_vocabulary a skos:Concept ;
+    skos:definition "A frozen sparse dictionary over a protein language model's residue states that gives every residue of a sequence a code (ADR-D51), with the populations its exams read (ADR-D57); both records are deferred."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "residue vocabulary"@en,
+        "vocabulario de residuos"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "component" .
 
 protein_function_prediction:rung a skos:Concept ;
     skos:definition "One step of the literature ladder: a method, with its literal variants and its recipe variant, produced on every window and compared with the rung below it. The rungs run from 0, GO term frequency, to 12, the platform's own representations."@en ;
@@ -877,7 +925,7 @@ protein_function_prediction:world_model a skos:Concept ;
     protein_function_prediction_schema:top_category "method_family" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.9" ;
+    dcterms:hasVersion "0.2.10" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
@@ -895,6 +943,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:count_map,
         protein_function_prediction:coverage_guarantee,
         protein_function_prediction:cross_fitting,
+        protein_function_prediction:current_uniprot_entry,
         protein_function_prediction:cut_photo,
         protein_function_prediction:decision_record,
         protein_function_prediction:declared_threshold,
@@ -902,6 +951,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:donor_pool_breadth,
         protein_function_prediction:donor_set,
         protein_function_prediction:embedding_bank,
+        protein_function_prediction:embedding_configuration,
         protein_function_prediction:evaluation_window,
         protein_function_prediction:evidence_channel,
         protein_function_prediction:experimental_evidence_codes,
@@ -913,6 +963,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:go_term,
         protein_function_prediction:held_out_test_window,
         protein_function_prediction:hierarchy_restoration,
+        protein_function_prediction:homology_table,
         protein_function_prediction:homology_vote,
         protein_function_prediction:information_accretion_table,
         protein_function_prediction:knowledge_category,
@@ -926,6 +977,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:method_family,
         protein_function_prediction:mirror_arm,
         protein_function_prediction:mirror_channel,
+        protein_function_prediction:model_weights,
         protein_function_prediction:nearest_neighbour,
         protein_function_prediction:neighbourhood_vote,
         protein_function_prediction:nested_selection,
@@ -936,6 +988,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:own_annotations,
         protein_function_prediction:pivot_snapshot,
         protein_function_prediction:prediction_explanation,
+        protein_function_prediction:prediction_set,
         protein_function_prediction:protein_group,
         protein_function_prediction:reading_of_an_arm,
         protein_function_prediction:recipe,
@@ -943,6 +996,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:recipe_channels,
         protein_function_prediction:regime_calibration,
         protein_function_prediction:reranker_over_sources,
+        protein_function_prediction:residue_vocabulary,
         protein_function_prediction:rung,
         protein_function_prediction:search_space_transform,
         protein_function_prediction:segment_encoder,
