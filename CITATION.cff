@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "Semantic model of protein function prediction"
+abstract: >-
+  The single versioned description of the concepts of protein function prediction, of
+  the components that implement or document them, and of the relations between them,
+  in LinkML and the Simple Knowledge Organization System (SKOS), from which the
+  glossary, the labels of user interfaces and the schemas of data contracts are
+  generated. PROTEA (PROtein functional Embedding-based Annotation) is one of its
+  components.
+authors:
+  - family-names: "Pérez Canales"
+    given-names: "Francisco Miguel"
+    orcid: "https://orcid.org/0009-0008-6422-2303"
+repository-code: "https://github.com/frapercan/protein-function-prediction-semantic-model"
+license: Unlicense
+keywords:
+  - "protein function prediction"
+  - "semantic model"
+  - "LinkML"
+  - "SKOS"
+  - "controlled vocabulary"
