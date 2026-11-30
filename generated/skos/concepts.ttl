@@ -278,6 +278,7 @@ protein_function_prediction:fitting_window_image_of_the_adoption_rule a skos:Con
 
 protein_function_prediction:frame a skos:Concept ;
     skos:definition "The windows of a study with their roles and the truth rules they share."@en ;
+    skos:hiddenLabel "october-headline-frame" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "frame"@en,
         "marco"@es ;

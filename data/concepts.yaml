@@ -71,7 +71,9 @@ description: >-
   declared and no card held (the names report against PROTEA 75d1752c: 67 of its 85 operations and 32
   of its 56 tables in scope), as the author decided on 2026-11-30: each on the card of the concept it
   implements, under a where label naming the file that defines it, 49 operations and 25 tables on 30
-  cards. The pieces no card fits are not recorded; their concepts are proposed to the author.
+  cards. The pieces no card fits are not recorded; their concepts are proposed to the author. On the
+  frame, the truth rule set t0-graph-frame of PROTEA #1358, accepted the same day, beside lafa-frame;
+  its earlier name october-headline-frame is retired, kept in PROTEA only as an alias for stored records.
 concepts:
 - id: go_term
   status: accepted
@@ -543,6 +545,16 @@ concepts:
   - where: "PROTEA, the operation defined in protea/core/operations/audit_evaluation_frames.py"
     names:
     - 'audit_evaluation_frames'
+  - where: "PROTEA #1358, merged as 13338171, the truth rule set a frame's windows share whose two ends and pivot are closed under the graph of t0, which sets it apart from lafa-frame; its name and constant, accepted by the author on 2026-11-30 for the set formerly called october-headline-frame, which protea/core/window_declarations.py keeps as an alias for stored records (RULE_SET_ALIASES)"
+    names:
+    - 't0-graph-frame'
+    - 'T0_GRAPH_FRAME'
+  - where: "PROTEA, the truth rule set of LAFA's frame in protea/core/window_declarations.py (NAMED_TRUTH_RULES), each end closed under its own graph, already in develop beside t0-graph-frame"
+    names:
+    - 'lafa-frame'
+    - 'LAFA_FRAME'
+  deprecated_names:
+  - 'october-headline-frame'
   naming_conflict: >-
     One word for the study and for the comparability key; the laboratory also uses it for a lexicon cut.
 # Version 0.2.7: split from the frame in the naming round of 2026-11-30; it takes the held-out test

@@ -203,7 +203,11 @@ Version 0.2.9, under review.
   configuration, the prediction set, the current UniProt entry and the residue vocabulary), and
   so is keeping the job system's probe `ping` outside the model with the job tables. PROTEA
   declares in its code the concept each of its operations implements and reads this model from a
-  copy pinned to a release tag.
+  copy pinned to a release tag. The same version records on the frame the truth rule set
+  `t0-graph-frame` (PROTEA #1358, constant `T0_GRAPH_FRAME`), whose two ends and pivot are closed
+  under the graph of t0, which the author accepted on 2026-11-30 for the set formerly called
+  `october-headline-frame`, beside LAFA's `lafa-frame`; `october-headline-frame` is retired on the
+  frame card, and PROTEA keeps it only as an alias for stored records.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
