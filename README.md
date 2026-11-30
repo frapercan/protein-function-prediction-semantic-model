@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.12, under review.
+Version 0.2.13, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -265,6 +265,25 @@ Version 0.2.12, under review.
   `data_scale_comparison` (between two corpus sizes), recorded beside `against_reference` on its
   card, and their visitor's words beside the eleven roles' on the adoption rule, as the author
   decided the same day. Neither role adopts its arm.
+- Version 0.2.13 records the final names of PROTEA #1367 (run_method, the parity gate and the
+  predict paths, ADR-D70), which the author chose on 2026-11-30. On the cards of rungs 2a and 2b,
+  the twelve image-run codes of the arms that share a native code, each named by its donors as
+  `<rule>-<cut>-<who donates>-<evidence>-container` at cut 211, such as
+  `top-hit-211-reviewed-experimental-truth-container`; on the method, that rule and its code names
+  (`DeclaredDonors`, `image_declaration`, `native_code`, `donors`, `reproduces`, `donors_of`,
+  `donor_set_rule`); on the knowledge cut, `cut_release`, which `DeclaredDonors` reuses with the
+  card's meaning. On the cards of rungs 0 and 1, the three image-run codes named by their content:
+  `term-frequency-direct-reviewed-experimental-container`,
+  `own-annotations-nonexp-own-graph-container` and
+  `own-annotations-recipe-channels-own-graph-container`. The codes they replace are retired on
+  their cards: the one PROTEA #1356 gave the direct-rows arm and the two own-annotation codes
+  version 0.2.12 recorded. So are the two donorless codes the pull request dropped before merging,
+  `homology-top-hit-container` and `homology-bits-identity-container`, as the model retires a
+  spelling replaced in review. The native codes keep their spellings. On the component, it records
+  the names of PROTEA #1363, the semantic model in the platform, which version 0.2.12's pull
+  request flagged: the declarations (`implements`, `implements_concepts`, what stays outside the
+  model and what waits for a concept), the copy pinned to a release tag with its reader and the
+  script that writes it, the names gate, and the generated pages.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
