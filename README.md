@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.9, under review.
+Version 0.2.10, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -213,6 +213,22 @@ Version 0.2.9, under review.
   `store_evidence_channels` with its payload keys `annotation_set_id`, `ids_per_batch` and
   `batches_per_job`, its eight job events and its result keys, and the cut photo's columns
   `evidence_channels_stored_through` and `evidence_channels_stored_at`.
+- Version 0.2.10 adds six accepted cards, the concepts the author accepted on 2026-11-30 for the
+  pieces of PROTEA that no card fitted (the allowance of PROTEA #1363), each with the operations
+  and tables that implement or store it as current names, under where labels naming their files:
+  the homology table (`load_homology_table` and its table), the embedding configuration
+  (`compute_embeddings`, its batch and write, `measure_embedding_magnitude`,
+  `count_backend_parameters`, `apply_learned_encoder` and the tables `embedding_config` and
+  `sequence_embedding`), the prediction set (`summarize_prediction_sets` and the tables
+  `prediction_set`, `go_prediction`, `prediction_score` and `prediction_set_protein`), the current
+  UniProt entry (`fetch_uniprot_metadata`, `resolve_protein_metadata` and
+  `protein_uniprot_metadata`), the residue vocabulary (the encoding operations of ADR-D51,
+  `declare_exam_population` of ADR-D57 and `residue_code`) and the model weights (`model_weights`).
+  Four table spellings that sat on cards of another meaning move to their own card, each entry
+  saying where it was: `protein`, with the prediction column of the same spelling, to the universe
+  of a cut; `prediction_set` to the prediction set; `model_weights` to the model weights; and
+  `embedding_config` to the embedding configuration. The job system's probe `ping` stays outside
+  the model, with the job tables, as the author decided.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
