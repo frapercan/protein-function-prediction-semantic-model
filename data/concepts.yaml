@@ -13,11 +13,11 @@
 # 2026-11-30, which gives 42 accepted cards, and records names addendum 7; version 0.2.8 records names
 # addendum 8, the method interface, accepted in bulk the same day; version 0.2.9 records the operations and
 # the tables of PROTEA that no card held, each on the card of the concept it implements, with the file that
-# defines it; version 0.2.10 adds the six concepts the author accepted for the pieces no card fitted. See
-# README.md, "Status".
+# defines it; version 0.2.10 adds the six concepts the author accepted for the pieces no card fitted; version
+# 0.2.11 gives the rung cards German, Portuguese and Chinese labels. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.10
+version: 0.2.11
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -84,7 +84,10 @@ description: >-
   tables that implement or store them as current names. The four table spellings that sat on cards of
   another meaning move to their own: protein to the universe of a cut, prediction_set to the prediction
   set, model_weights to the model weights and embedding_config to the embedding configuration. The job
-  system's probe ping stays outside the model, with the job tables.
+  system's probe ping stays outside the model, with the job tables. Version 0.2.11 gives the concepts
+  public pages show, the sixteen rung cards of the literature ladder, labels in the other three locales
+  of the user interface, German, Portuguese and Chinese, beside the English and the Spanish, so that the
+  web reads every rung's label in five locales from the model; the translations await the author's read.
 concepts:
 - id: go_term
   status: accepted
@@ -1847,6 +1850,9 @@ concepts:
   status: accepted
   label_en: count map
   label_es: mapa de conteos
+  label_de: Zählkarte
+  label_pt: mapa de contagens
+  label_zh: 计数映射
   candidate_names:
   - count map
   canonical_name: count map
@@ -2456,6 +2462,9 @@ concepts:
   status: accepted
   label_en: search-space transform
   label_es: transformación del espacio de búsqueda
+  label_de: Transformation des Suchraums
+  label_pt: transformação do espaço de pesquisa
+  label_zh: 搜索空间变换
   candidate_names:
   - search-space transform
   canonical_name: search-space transform
@@ -2575,6 +2584,9 @@ concepts:
   status: accepted
   label_en: reading of an arm
   label_es: lectura de una configuración evaluada
+  label_de: Ablesung einer bewerteten Konfiguration
+  label_pt: leitura de uma configuração avaliada
+  label_zh: 评估配置的读数
   candidate_names:
   - reading of an arm
   canonical_name: reading of an arm
@@ -2796,6 +2808,9 @@ concepts:
   status: accepted
   label_en: regime calibration
   label_es: calibración por régimen
+  label_de: Kalibrierung nach Regime
+  label_pt: calibração por regime
+  label_zh: 分层校准
   candidate_names:
   - regime calibration
   canonical_name: regime calibration
@@ -3025,6 +3040,9 @@ concepts:
   status: accepted
   label_en: calibrated maximum
   label_es: máximo calibrado
+  label_de: kalibriertes Maximum
+  label_pt: máximo calibrado
+  label_zh: 校准最大值
   candidate_names:
   - calibrated maximum
   canonical_name: calibrated maximum
@@ -3197,6 +3215,9 @@ concepts:
   status: accepted
   label_en: supervised head
   label_es: cabeza supervisada
+  label_de: überwachter Kopf
+  label_pt: cabeça supervisionada
+  label_zh: 监督头
   candidate_names:
   - supervised head
   canonical_name: supervised head
@@ -3226,6 +3247,9 @@ concepts:
   status: accepted
   label_en: reranker over sources
   label_es: reordenador sobre las fuentes
+  label_de: Reranker über die Quellen
+  label_pt: reordenador sobre as fontes
+  label_zh: 基于多来源的重排序器
   candidate_names:
   - reranker over sources
   canonical_name: reranker over sources
@@ -3468,6 +3492,9 @@ concepts:
   status: accepted
   label_en: GO term frequency
   label_es: frecuencia de términos GO
+  label_de: Häufigkeit der GO-Terme
+  label_pt: frequência de termos GO
+  label_zh: GO 术语频率
   candidate_names:
   - GO term frequency
   canonical_name: GO term frequency
@@ -3530,6 +3557,9 @@ concepts:
   status: accepted
   label_en: own annotations
   label_es: anotaciones propias
+  label_de: eigene Annotationen
+  label_pt: anotações próprias
+  label_zh: 自身注释
   candidate_names:
   - own annotations
   canonical_name: own annotations
@@ -3563,6 +3593,9 @@ concepts:
   status: accepted
   label_en: top-hit identity
   label_es: identidad del mejor acierto
+  label_de: Identität des besten Treffers
+  label_pt: identidade do melhor acerto
+  label_zh: 最佳命中一致性
   candidate_names:
   - top-hit identity
   canonical_name: top-hit identity
@@ -3694,6 +3727,9 @@ concepts:
   status: accepted
   label_en: homology vote
   label_es: voto por homología
+  label_de: Homologie-Abstimmung
+  label_pt: voto por homologia
+  label_zh: 同源投票
   candidate_names:
   - homology vote
   canonical_name: homology vote
@@ -3792,6 +3828,9 @@ concepts:
   status: accepted
   label_en: nearest neighbour
   label_es: vecino más cercano
+  label_de: nächster Nachbar
+  label_pt: vizinho mais próximo
+  label_zh: 最近邻
   candidate_names:
   - nearest neighbour
   canonical_name: nearest neighbour
@@ -3854,6 +3893,9 @@ concepts:
   status: accepted
   label_en: neighbourhood vote
   label_es: voto del vecindario
+  label_de: Nachbarschaftsabstimmung
+  label_pt: voto da vizinhança
+  label_zh: 邻域投票
   candidate_names:
   - neighbourhood vote
   canonical_name: neighbourhood vote
@@ -3911,6 +3953,9 @@ concepts:
   status: accepted
   label_en: recipe across language models
   label_es: receta en los modelos de lenguaje
+  label_de: Rezept über die Sprachmodelle hinweg
+  label_pt: receita através dos modelos de linguagem
+  label_zh: 跨语言模型的配方
   candidate_names:
   - recipe across language models
   canonical_name: recipe across language models
@@ -3930,6 +3975,9 @@ concepts:
   status: accepted
   label_en: own-annotation ranker
   label_es: ordenador de anotaciones propias
+  label_de: Ranker der eigenen Annotationen
+  label_pt: ordenador de anotações próprias
+  label_zh: 自身注释排序器
   candidate_names:
   - own-annotation ranker
   canonical_name: own-annotation ranker
@@ -3957,6 +4005,9 @@ concepts:
   status: accepted
   label_en: segment encoder
   label_es: codificador de segmentos
+  label_de: Segment-Encoder
+  label_pt: codificador de segmentos
+  label_zh: 片段编码器
   candidate_names:
   - segment encoder
   canonical_name: segment encoder

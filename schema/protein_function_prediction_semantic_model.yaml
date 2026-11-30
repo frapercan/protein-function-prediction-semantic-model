@@ -8,7 +8,7 @@ description: >-
   components. Its first ring is concept, component and relation; the model itself is a SKOS
   concept scheme. Two words are reserved: ontology names only the Gene Ontology, and term names
   only a GO term.
-version: 0.2.10
+version: 0.2.11
 prefixes:
   linkml: https://w3id.org/linkml/
   skos: http://www.w3.org/2004/02/skos/core#
@@ -43,12 +43,16 @@ classes:
       A unit of meaning of protein function prediction. Every concept carries the same card:
       canonical name, English label and definition, a Spanish label for the Spanish user
       interface, its top category, the names it has today and where, and its external
-      equivalent.
+      equivalent. A concept that public pages show also carries a German, a Portuguese and a
+      Chinese label, for the other three locales of the user interface.
     slots:
       - id
       - status
       - label_en
       - label_es
+      - label_de
+      - label_pt
+      - label_zh
       - candidate_names
       - canonical_name
       - top_category
@@ -150,11 +154,29 @@ slots:
     required: true
   label_es:
     description: >-
-      Label in Spanish, for the Spanish user interface; the only field of a concept that is
-      not in English.
+      Label in Spanish, for the Spanish user interface. It and the German, Portuguese and
+      Chinese labels are the only fields of a concept that are not in English.
     exact_mappings:
       - skos:prefLabel
     required: true
+  label_de:
+    description: >-
+      Label in German, for the German user interface; given for the concepts public pages
+      show.
+    exact_mappings:
+      - skos:prefLabel
+  label_pt:
+    description: >-
+      Label in Portuguese, for the Portuguese user interface; given for the concepts public
+      pages show.
+    exact_mappings:
+      - skos:prefLabel
+  label_zh:
+    description: >-
+      Label in Chinese (simplified characters), for the Chinese user interface; given for the
+      concepts public pages show.
+    exact_mappings:
+      - skos:prefLabel
   candidate_names:
     description: >-
       The English names proposed for the concept. More than one means the row of the closure

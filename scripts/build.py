@@ -79,6 +79,9 @@ def skos_turtle(model: dict) -> str:
         g.add((scheme, SKOS.hasTopConcept, node))
         g.add((node, SKOS.prefLabel, Literal(c["label_en"], lang="en")))
         g.add((node, SKOS.prefLabel, Literal(c["label_es"], lang="es")))
+        for lang in OTHER_LOCALES:
+            if c.get(f"label_{lang}"):
+                g.add((node, SKOS.prefLabel, Literal(c[f"label_{lang}"], lang=lang)))
         g.add((node, SKOS.definition, Literal(c["definition_en"], lang="en")))
         for name in c.get("candidate_names", []):
             if name != c["label_en"]:
@@ -95,6 +98,11 @@ def skos_turtle(model: dict) -> str:
             if slot in c:
                 g.add((node, SCHEMA_TERMS[slot], Literal(c[slot])))
     return g.serialize(format="turtle")
+
+
+#: The user interface's locales beyond English and Spanish, whose labels a concept that
+#: public pages show carries, with the name the glossary gives each.
+OTHER_LOCALES = {"de": "German", "pt": "Portuguese", "zh": "Chinese"}
 
 
 #: The slots that place a rung card in the literature ladder.
@@ -149,6 +157,9 @@ def glossary(model: dict) -> str:
         lines += [f"## {c['label_en']}", ""]
         lines.append(f"- **Identifier:** `{c['id']}` ({c['status']})")
         lines.append(f"- **Spanish label:** {c['label_es']}")
+        for lang, language in OTHER_LOCALES.items():
+            if c.get(f"label_{lang}"):
+                lines.append(f"- **{language} label:** {c[f'label_{lang}']}")
         if len(c["candidate_names"]) > 1 or c["candidate_names"][0] != c["label_en"]:
             lines.append("- **Candidate names:** " + "; ".join(c["candidate_names"]))
         lines.append(f"- **Top category:** {c['top_category'].replace('_', ' ')}")

@@ -10,20 +10,20 @@
 @prefix linkml: <https://w3id.org/linkml/> .
 @prefix pav: <http://purl.org/pav/> .
 <https://w3id.org/protein-function-prediction-semantic-model.owl.ttl> dcterms:title "Semantic model of protein function prediction" ;
-	pav:version "0.2.10" ;
+	pav:version "0.2.11" ;
 	a owl:Ontology ;
 	rdfs:label "protein_function_prediction_semantic_model" ;
 	skos:definition "The single versioned description of the concepts of protein function prediction, of the components that implement or document them, and of the relations between them. It is named after the problem, not after any tool: PROTEA, the open science platform, is one of its components. Its first ring is concept, component and relation; the model itself is a SKOS concept scheme. Two words are reserved: ontology names only the Gene Ontology, and term names only a GO term." .
 protein_function_prediction_schema:Component a owl:Class ;
 	rdfs:label "Component" ;
-	rdfs:subClassOf _:c14n101 , _:c14n102 , _:c14n105 , _:c14n111 , _:c14n121 , _:c14n27 , _:c14n29 , _:c14n36 , _:c14n46 , _:c14n51 , _:c14n56 , _:c14n59 , _:c14n6 , _:c14n70 , _:c14n76 , _:c14n91 , _:c14n92 , _:c14n94 ;
+	rdfs:subClassOf _:c14n100 , _:c14n107 , _:c14n109 , _:c14n113 , _:c14n120 , _:c14n130 , _:c14n29 , _:c14n31 , _:c14n39 , _:c14n49 , _:c14n54 , _:c14n59 , _:c14n6 , _:c14n62 , _:c14n73 , _:c14n80 , _:c14n97 , _:c14n98 ;
 	skos:definition "A piece of the project (code, data store, document, panel) that implements or documents concepts. Not filled in version 0." ;
 	skos:exactMatch prov:Entity ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:Concept a owl:Class ;
 	rdfs:label "Concept" ;
-	rdfs:subClassOf _:c14n107 , _:c14n108 , _:c14n110 , _:c14n112 , _:c14n114 , _:c14n115 , _:c14n116 , _:c14n117 , _:c14n119 , _:c14n122 , _:c14n123 , _:c14n125 , _:c14n128 , _:c14n14 , _:c14n19 , _:c14n20 , _:c14n21 , _:c14n24 , _:c14n25 , _:c14n26 , _:c14n3 , _:c14n34 , _:c14n35 , _:c14n41 , _:c14n42 , _:c14n43 , _:c14n44 , _:c14n45 , _:c14n47 , _:c14n48 , _:c14n5 , _:c14n52 , _:c14n58 , _:c14n60 , _:c14n61 , _:c14n62 , _:c14n63 , _:c14n66 , _:c14n7 , _:c14n73 , _:c14n74 , _:c14n86 , _:c14n87 , _:c14n88 , _:c14n89 , _:c14n95 , _:c14n96 , _:c14n98 , _:c14n99 ;
-	skos:definition "A unit of meaning of protein function prediction. Every concept carries the same card: canonical name, English label and definition, a Spanish label for the Spanish user interface, its top category, the names it has today and where, and its external equivalent." ;
+	rdfs:subClassOf _:c14n101 , _:c14n102 , _:c14n104 , _:c14n105 , _:c14n108 , _:c14n112 , _:c14n114 , _:c14n116 , _:c14n117 , _:c14n119 , _:c14n121 , _:c14n123 , _:c14n124 , _:c14n125 , _:c14n126 , _:c14n128 , _:c14n131 , _:c14n132 , _:c14n134 , _:c14n137 , _:c14n15 , _:c14n20 , _:c14n21 , _:c14n22 , _:c14n25 , _:c14n26 , _:c14n27 , _:c14n28 , _:c14n3 , _:c14n32 , _:c14n37 , _:c14n38 , _:c14n44 , _:c14n45 , _:c14n46 , _:c14n47 , _:c14n48 , _:c14n5 , _:c14n50 , _:c14n51 , _:c14n55 , _:c14n61 , _:c14n63 , _:c14n64 , _:c14n65 , _:c14n66 , _:c14n69 , _:c14n7 , _:c14n75 , _:c14n77 , _:c14n78 , _:c14n84 , _:c14n9 , _:c14n91 , _:c14n92 , _:c14n93 , _:c14n94 , _:c14n95 ;
+	skos:definition "A unit of meaning of protein function prediction. Every concept carries the same card: canonical name, English label and definition, a Spanish label for the Spanish user interface, its top category, the names it has today and where, and its external equivalent. A concept that public pages show also carries a German, a Portuguese and a Chinese label, for the other three locales of the user interface." ;
 	skos:exactMatch skos:Concept ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:NameStatus\#accepted a owl:Class ;
@@ -36,18 +36,18 @@ protein_function_prediction_schema:NameStatus\#candidate a owl:Class ;
 	skos:definition "Imported or proposed; the canonical name is not chosen yet." .
 protein_function_prediction_schema:NameStatus a owl:Class ;
 	rdfs:label "NameStatus" ;
-	owl:unionOf _:c14n9 ;
+	owl:unionOf _:c14n10 ;
 	skos:definition "Where a concept stands in the choice of its canonical name." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> ;
 	linkml:permissible_values protein_function_prediction_schema:NameStatus\#accepted , protein_function_prediction_schema:NameStatus\#candidate .
 protein_function_prediction_schema:NameUse a owl:Class ;
 	rdfs:label "NameUse" ;
-	rdfs:subClassOf _:c14n106 , _:c14n11 , _:c14n126 , _:c14n31 , _:c14n72 ;
+	rdfs:subClassOf _:c14n115 , _:c14n12 , _:c14n135 , _:c14n34 , _:c14n76 ;
 	skos:definition "The names one place of the project gives to a concept today." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:Relation a owl:Class ;
 	rdfs:label "Relation" ;
-	rdfs:subClassOf _:c14n113 , _:c14n120 , _:c14n2 , _:c14n39 , _:c14n40 , _:c14n53 , _:c14n65 , _:c14n79 , _:c14n81 ;
+	rdfs:subClassOf _:c14n122 , _:c14n129 , _:c14n2 , _:c14n42 , _:c14n43 , _:c14n56 , _:c14n68 , _:c14n83 , _:c14n86 ;
 	skos:definition "A named, directed link from one component to another. Not filled in version 0." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:RelationKind\#calls a owl:Class ;
@@ -85,13 +85,13 @@ protein_function_prediction_schema:RelationKind\#replaces a owl:Class ;
 	rdfs:subClassOf protein_function_prediction_schema:RelationKind .
 protein_function_prediction_schema:RelationKind a owl:Class ;
 	rdfs:label "RelationKind" ;
-	owl:unionOf _:c14n67 ;
+	owl:unionOf _:c14n70 ;
 	skos:definition "The relation kinds of the closure map." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> ;
 	linkml:permissible_values protein_function_prediction_schema:RelationKind\#calls , protein_function_prediction_schema:RelationKind\#configures , protein_function_prediction_schema:RelationKind\#deploys , protein_function_prediction_schema:RelationKind\#documents , protein_function_prediction_schema:RelationKind\#duplicates , protein_function_prediction_schema:RelationKind\#evaluates , protein_function_prediction_schema:RelationKind\#explains , protein_function_prediction_schema:RelationKind\#imports , protein_function_prediction_schema:RelationKind\#launches , protein_function_prediction_schema:RelationKind\#produces_data_for , protein_function_prediction_schema:RelationKind\#replaces .
 protein_function_prediction_schema:SemanticModel a owl:Class ;
 	rdfs:label "SemanticModel" ;
-	rdfs:subClassOf _:c14n10 , _:c14n109 , _:c14n118 , _:c14n12 , _:c14n124 , _:c14n129 , _:c14n13 , _:c14n22 , _:c14n28 , _:c14n37 , _:c14n49 , _:c14n55 , _:c14n64 , _:c14n78 , _:c14n8 , _:c14n82 , _:c14n85 , _:c14n97 ;
+	rdfs:subClassOf _:c14n103 , _:c14n11 , _:c14n118 , _:c14n127 , _:c14n13 , _:c14n133 , _:c14n138 , _:c14n14 , _:c14n23 , _:c14n30 , _:c14n40 , _:c14n52 , _:c14n58 , _:c14n67 , _:c14n8 , _:c14n82 , _:c14n87 , _:c14n90 ;
 	skos:definition "The model itself: one versioned description from which the glossary, the component map, interface texts and contract schemas are generated." ;
 	skos:exactMatch skos:ConceptScheme ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
@@ -115,7 +115,7 @@ protein_function_prediction_schema:TopCategory\#method_family a owl:Class ;
 	rdfs:subClassOf protein_function_prediction_schema:TopCategory .
 protein_function_prediction_schema:TopCategory a owl:Class ;
 	rdfs:label "TopCategory" ;
-	owl:unionOf _:c14n77 ;
+	owl:unionOf _:c14n81 ;
 	skos:definition "The top categories of version 0, as the closure map gave them." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> ;
 	linkml:permissible_values protein_function_prediction_schema:TopCategory\#activity , protein_function_prediction_schema:TopCategory\#component , protein_function_prediction_schema:TopCategory\#data , protein_function_prediction_schema:TopCategory\#document , protein_function_prediction_schema:TopCategory\#method , protein_function_prediction_schema:TopCategory\#method_family .
@@ -180,6 +180,11 @@ protein_function_prediction_schema:implements a owl:ObjectProperty ;
 	rdfs:range protein_function_prediction_schema:Concept ;
 	skos:definition "The concepts the component implements." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
+protein_function_prediction_schema:label_de a owl:DatatypeProperty ;
+	rdfs:label "label_de" ;
+	skos:definition "Label in German, for the German user interface; given for the concepts public pages show." ;
+	skos:exactMatch skos:prefLabel ;
+	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:label_en a owl:DatatypeProperty ;
 	rdfs:label "label_en" ;
 	skos:definition "Label in English." ;
@@ -187,17 +192,27 @@ protein_function_prediction_schema:label_en a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:label_es a owl:DatatypeProperty ;
 	rdfs:label "label_es" ;
-	skos:definition "Label in Spanish, for the Spanish user interface; the only field of a concept that is not in English." ;
+	skos:definition "Label in Spanish, for the Spanish user interface. It and the German, Portuguese and Chinese labels are the only fields of a concept that are not in English." ;
+	skos:exactMatch skos:prefLabel ;
+	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
+protein_function_prediction_schema:label_pt a owl:DatatypeProperty ;
+	rdfs:label "label_pt" ;
+	skos:definition "Label in Portuguese, for the Portuguese user interface; given for the concepts public pages show." ;
+	skos:exactMatch skos:prefLabel ;
+	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
+protein_function_prediction_schema:label_zh a owl:DatatypeProperty ;
+	rdfs:label "label_zh" ;
+	skos:definition "Label in Chinese (simplified characters), for the Chinese user interface; given for the concepts public pages show." ;
 	skos:exactMatch skos:prefLabel ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:ladder_order a owl:DatatypeProperty ;
 	rdfs:label "ladder_order" ;
-	rdfs:range _:c14n80 ;
+	rdfs:range _:c14n85 ;
 	skos:definition "Where a rung of the literature ladder sits in it: an integer, spaced by ten so that a later rung is inserted without renumbering the others. Only a rung card carries it, and the ladder is the cards that do, sorted by it." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:ladder_position a owl:DatatypeProperty ;
 	rdfs:label "ladder_position" ;
-	rdfs:range _:c14n18 ;
+	rdfs:range _:c14n19 ;
 	skos:definition "The label a rung is shown with in the ladder, such as 2b; carried only with a ladder order." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:method_family a owl:DatatypeProperty ;
@@ -260,7 +275,7 @@ protein_function_prediction_schema:values a owl:DatatypeProperty ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:version a owl:DatatypeProperty ;
 	rdfs:label "version" ;
-	rdfs:range _:c14n84 ;
+	rdfs:range _:c14n89 ;
 	skos:definition "The semantic version of the model; 0.x while names are candidates." ;
 	skos:inScheme <https://w3id.org/protein-function-prediction-semantic-model> .
 protein_function_prediction_schema:where a owl:DatatypeProperty ;
@@ -271,423 +286,450 @@ _:c14n0 rdf:first protein_function_prediction_schema:NameStatus\#accepted ;
 	rdf:rest rdf:nil .
 _:c14n1 a owl:Restriction ;
 	owl:onProperty protein_function_prediction_schema:status ;
-	owl:someValuesFrom _:c14n104 .
-_:c14n10 a owl:Restriction ;
+	owl:someValuesFrom _:c14n111 .
+_:c14n10 rdf:first protein_function_prediction_schema:NameStatus\#candidate ;
+	rdf:rest _:c14n0 .
+_:c14n100 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:components .
-_:c14n100 rdf:first protein_function_prediction_schema:RelationKind\#configures ;
-	rdf:rest _:c14n68 .
+	owl:onProperty protein_function_prediction_schema:paths .
 _:c14n101 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:naming_conflict .
+_:c14n102 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:top_category .
+_:c14n103 a owl:Restriction ;
+	owl:allValuesFrom protein_function_prediction_schema:Relation ;
+	owl:onProperty protein_function_prediction_schema:relations .
+_:c14n104 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:external_match .
+_:c14n105 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:candidate_names .
+_:c14n106 rdf:first protein_function_prediction_schema:RelationKind\#configures ;
+	rdf:rest _:c14n71 .
+_:c14n107 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:label_en .
-_:c14n102 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:implements .
-_:c14n103 rdf:first protein_function_prediction_schema:TopCategory\#activity ;
-	rdf:rest _:c14n127 .
-_:c14n104 a rdfs:Datatype ;
-	owl:oneOf _:c14n57 .
-_:c14n105 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:label_es .
-_:c14n106 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:where .
-_:c14n107 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:deprecated_names .
 _:c14n108 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:method_family .
+	owl:onProperty protein_function_prediction_schema:label_pt .
 _:c14n109 a owl:Restriction ;
-	owl:allValuesFrom protein_function_prediction_schema:Concept ;
-	owl:onProperty protein_function_prediction_schema:concepts .
-_:c14n11 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:names .
-_:c14n110 a owl:Restriction ;
-	owl:allValuesFrom protein_function_prediction_schema:NameUse ;
-	owl:onProperty protein_function_prediction_schema:current_names .
-_:c14n111 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:documents_concepts .
+	owl:onProperty protein_function_prediction_schema:implements .
+_:c14n11 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:components .
+_:c14n110 rdf:first protein_function_prediction_schema:TopCategory\#activity ;
+	rdf:rest _:c14n136 .
+_:c14n111 a rdfs:Datatype ;
+	owl:oneOf _:c14n60 .
 _:c14n112 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:method_family .
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:label_zh .
 _:c14n113 a owl:Restriction ;
 	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:predicate .
+	owl:onProperty protein_function_prediction_schema:label_es .
 _:c14n114 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:top_category .
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:label_zh .
 _:c14n115 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:label_en .
+	owl:onProperty protein_function_prediction_schema:where .
 _:c14n116 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:naming_conflict .
+	owl:onProperty protein_function_prediction_schema:deprecated_names .
 _:c14n117 a owl:Restriction ;
-	owl:allValuesFrom _:c14n143 ;
-	owl:onProperty protein_function_prediction_schema:id .
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:method_family .
 _:c14n118 a owl:Restriction ;
-	owl:minCardinality 0 ;
+	owl:allValuesFrom protein_function_prediction_schema:Concept ;
 	owl:onProperty protein_function_prediction_schema:concepts .
 _:c14n119 a owl:Restriction ;
-	owl:allValuesFrom _:c14n69 ;
-	owl:onProperty protein_function_prediction_schema:ladder_order .
+	owl:allValuesFrom protein_function_prediction_schema:NameUse ;
+	owl:onProperty protein_function_prediction_schema:current_names .
 _:c14n12 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:version .
+	owl:minCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:names .
 _:c14n120 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:subject .
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:documents_concepts .
 _:c14n121 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:method_family .
+_:c14n122 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:predicate .
+_:c14n123 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:top_category .
+_:c14n124 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:label_en .
-_:c14n122 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:definition_en .
-_:c14n123 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:ladder_order .
-_:c14n124 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:description .
 _:c14n125 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:status .
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:naming_conflict .
 _:c14n126 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:where .
-_:c14n127 rdf:first protein_function_prediction_schema:TopCategory\#document ;
-	rdf:rest rdf:nil .
+	owl:allValuesFrom _:c14n161 ;
+	owl:onProperty protein_function_prediction_schema:id .
+_:c14n127 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:concepts .
 _:c14n128 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:label_es .
+	owl:allValuesFrom _:c14n72 ;
+	owl:onProperty protein_function_prediction_schema:ladder_order .
 _:c14n129 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:title .
+	owl:onProperty protein_function_prediction_schema:subject .
 _:c14n13 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:title .
-_:c14n130 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n133 .
-_:c14n131 rdf:first _:c14n130 ;
-	rdf:rest rdf:nil .
-_:c14n132 rdf:first xsd:integer ;
-	rdf:rest _:c14n131 .
-_:c14n133 rdf:first _:c14n134 ;
-	rdf:rest rdf:nil .
-_:c14n134 xsd:minInclusive 0 .
-_:c14n135 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n138 .
-_:c14n136 rdf:first _:c14n135 ;
-	rdf:rest rdf:nil .
-_:c14n137 rdf:first xsd:integer ;
-	rdf:rest _:c14n136 .
-_:c14n138 rdf:first _:c14n139 ;
-	rdf:rest rdf:nil .
-_:c14n139 xsd:minInclusive 0 .
-_:c14n14 a owl:Restriction ;
+	owl:onProperty protein_function_prediction_schema:version .
+_:c14n130 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:ladder_position .
-_:c14n140 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n141 .
-_:c14n141 rdf:first _:c14n142 ;
+	owl:onProperty protein_function_prediction_schema:label_en .
+_:c14n131 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:definition_en .
+_:c14n132 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:ladder_order .
+_:c14n133 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:description .
+_:c14n134 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:status .
+_:c14n135 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:where .
+_:c14n136 rdf:first protein_function_prediction_schema:TopCategory\#document ;
 	rdf:rest rdf:nil .
-_:c14n142 xsd:pattern "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" .
-_:c14n143 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n144 .
-_:c14n144 rdf:first _:c14n145 ;
+_:c14n137 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:label_es .
+_:c14n138 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:title .
+_:c14n139 a rdfs:Datatype ;
+	owl:onDatatype xsd:integer ;
+	owl:withRestrictions _:c14n142 .
+_:c14n14 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:title .
+_:c14n140 rdf:first _:c14n139 ;
 	rdf:rest rdf:nil .
-_:c14n145 xsd:pattern "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" .
-_:c14n146 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
+_:c14n141 rdf:first xsd:integer ;
+	rdf:rest _:c14n140 .
+_:c14n142 rdf:first _:c14n143 ;
+	rdf:rest rdf:nil .
+_:c14n143 xsd:minInclusive 0 .
+_:c14n144 a rdfs:Datatype ;
+	owl:onDatatype xsd:integer ;
 	owl:withRestrictions _:c14n147 .
+_:c14n145 rdf:first _:c14n144 ;
+	rdf:rest rdf:nil .
+_:c14n146 rdf:first xsd:integer ;
+	rdf:rest _:c14n145 .
 _:c14n147 rdf:first _:c14n148 ;
 	rdf:rest rdf:nil .
-_:c14n148 xsd:pattern "^[0-9]+[a-z]?$" .
+_:c14n148 xsd:minInclusive 0 .
 _:c14n149 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:c14n150 .
-_:c14n15 rdf:first protein_function_prediction_schema:RelationKind\#explains ;
-	rdf:rest _:c14n75 .
+_:c14n15 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:ladder_position .
 _:c14n150 rdf:first _:c14n151 ;
 	rdf:rest rdf:nil .
-_:c14n151 xsd:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
+_:c14n151 xsd:pattern "^[0-9]+[a-z]?$" .
 _:c14n152 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:c14n153 .
 _:c14n153 rdf:first _:c14n154 ;
 	rdf:rest rdf:nil .
 _:c14n154 xsd:pattern "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" .
-_:c14n155 xsd:pattern "^[0-9]+[a-z]?$" .
-_:c14n156 rdf:first _:c14n155 ;
-	rdf:rest rdf:nil .
-_:c14n157 xsd:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
-_:c14n158 rdf:first _:c14n157 ;
-	rdf:rest rdf:nil .
-_:c14n159 rdf:first _:c14n160 ;
-	rdf:rest rdf:nil .
-_:c14n16 rdf:first protein_function_prediction_schema:RelationKind\#calls ;
-	rdf:rest _:c14n50 .
-_:c14n160 xsd:pattern "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" .
-_:c14n17 rdf:first protein_function_prediction_schema:TopCategory\#component ;
-	rdf:rest _:c14n30 .
-_:c14n18 a rdfs:Datatype ;
+_:c14n155 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
 	owl:withRestrictions _:c14n156 .
-_:c14n19 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:review_note .
+_:c14n156 rdf:first _:c14n157 ;
+	rdf:rest rdf:nil .
+_:c14n157 xsd:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
+_:c14n158 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n159 .
+_:c14n159 rdf:first _:c14n160 ;
+	rdf:rest rdf:nil .
+_:c14n16 rdf:first protein_function_prediction_schema:RelationKind\#explains ;
+	rdf:rest _:c14n79 .
+_:c14n160 xsd:pattern "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" .
+_:c14n161 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n162 .
+_:c14n162 rdf:first _:c14n163 ;
+	rdf:rest rdf:nil .
+_:c14n163 xsd:pattern "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" .
+_:c14n164 xsd:pattern "^[0-9]+[a-z]?$" .
+_:c14n165 rdf:first _:c14n164 ;
+	rdf:rest rdf:nil .
+_:c14n166 xsd:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+$" .
+_:c14n167 rdf:first _:c14n166 ;
+	rdf:rest rdf:nil .
+_:c14n168 rdf:first _:c14n169 ;
+	rdf:rest rdf:nil .
+_:c14n169 xsd:pattern "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" .
+_:c14n17 rdf:first protein_function_prediction_schema:RelationKind\#calls ;
+	rdf:rest _:c14n53 .
+_:c14n18 rdf:first protein_function_prediction_schema:TopCategory\#component ;
+	rdf:rest _:c14n33 .
+_:c14n19 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n165 .
 _:c14n2 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:predicate .
 _:c14n20 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:naming_conflict .
+	owl:onProperty protein_function_prediction_schema:review_note .
 _:c14n21 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:naming_conflict .
+_:c14n22 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:ladder_position .
-_:c14n22 a owl:Restriction ;
-	owl:allValuesFrom _:c14n149 ;
+_:c14n23 a owl:Restriction ;
+	owl:allValuesFrom _:c14n155 ;
 	owl:onProperty protein_function_prediction_schema:version .
-_:c14n23 rdf:first protein_function_prediction_schema:RelationKind\#evaluates ;
-	rdf:rest _:c14n15 .
-_:c14n24 a owl:Restriction ;
+_:c14n24 rdf:first protein_function_prediction_schema:RelationKind\#evaluates ;
+	rdf:rest _:c14n16 .
+_:c14n25 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:method_family .
-_:c14n25 a owl:Restriction ;
+_:c14n26 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:canonical_name .
-_:c14n26 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:status .
 _:c14n27 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:id .
+	owl:onProperty protein_function_prediction_schema:status .
 _:c14n28 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:label_pt .
+_:c14n29 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:id .
-_:c14n29 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:description .
 _:c14n3 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:label_es .
-_:c14n30 rdf:first protein_function_prediction_schema:TopCategory\#method ;
-	rdf:rest _:c14n32 .
+_:c14n30 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:id .
 _:c14n31 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:description .
+_:c14n32 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:label_zh .
+_:c14n33 rdf:first protein_function_prediction_schema:TopCategory\#method ;
+	rdf:rest _:c14n35 .
+_:c14n34 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:where .
-_:c14n32 rdf:first protein_function_prediction_schema:TopCategory\#method_family ;
-	rdf:rest _:c14n103 .
-_:c14n33 rdf:first protein_function_prediction_schema:RelationKind\#documents ;
-	rdf:rest _:c14n83 .
-_:c14n34 a owl:Restriction ;
+_:c14n35 rdf:first protein_function_prediction_schema:TopCategory\#method_family ;
+	rdf:rest _:c14n110 .
+_:c14n36 rdf:first protein_function_prediction_schema:RelationKind\#documents ;
+	rdf:rest _:c14n88 .
+_:c14n37 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:canonical_name .
-_:c14n35 a owl:Restriction ;
+_:c14n38 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:external_match .
-_:c14n36 a owl:Restriction ;
+_:c14n39 a owl:Restriction ;
 	owl:allValuesFrom protein_function_prediction_schema:Concept ;
 	owl:onProperty protein_function_prediction_schema:implements .
-_:c14n37 a owl:Restriction ;
-	owl:allValuesFrom protein_function_prediction_schema:Component ;
-	owl:onProperty protein_function_prediction_schema:components .
-_:c14n38 a owl:Restriction ;
-	owl:onProperty protein_function_prediction_schema:canonical_name ;
-	owl:someValuesFrom xsd:string .
-_:c14n39 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:object .
 _:c14n4 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n159 .
+	owl:withRestrictions _:c14n168 .
 _:c14n40 a owl:Restriction ;
 	owl:allValuesFrom protein_function_prediction_schema:Component ;
-	owl:onProperty protein_function_prediction_schema:subject .
+	owl:onProperty protein_function_prediction_schema:components .
 _:c14n41 a owl:Restriction ;
+	owl:onProperty protein_function_prediction_schema:canonical_name ;
+	owl:someValuesFrom xsd:string .
+_:c14n42 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:object .
+_:c14n43 a owl:Restriction ;
+	owl:allValuesFrom protein_function_prediction_schema:Component ;
+	owl:onProperty protein_function_prediction_schema:subject .
+_:c14n44 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:canonical_name .
-_:c14n42 a owl:Restriction ;
+_:c14n45 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:examples .
-_:c14n43 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:deprecated_names .
-_:c14n44 a owl:Restriction ;
-	owl:allValuesFrom _:c14n146 ;
-	owl:onProperty protein_function_prediction_schema:ladder_position .
-_:c14n45 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:definition_en .
 _:c14n46 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:paths .
+	owl:onProperty protein_function_prediction_schema:deprecated_names .
 _:c14n47 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:id .
+	owl:allValuesFrom _:c14n149 ;
+	owl:onProperty protein_function_prediction_schema:ladder_position .
 _:c14n48 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:external_match .
+	owl:minCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:definition_en .
 _:c14n49 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:version .
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:paths .
 _:c14n5 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:label_en .
-_:c14n50 rdf:first protein_function_prediction_schema:RelationKind\#launches ;
-	rdf:rest _:c14n100 .
-_:c14n51 a owl:Restriction ;
-	owl:allValuesFrom _:c14n152 ;
+_:c14n50 a owl:Restriction ;
+	owl:minCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:id .
+_:c14n51 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:external_match .
 _:c14n52 a owl:Restriction ;
 	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:version .
+_:c14n53 rdf:first protein_function_prediction_schema:RelationKind\#launches ;
+	rdf:rest _:c14n106 .
+_:c14n54 a owl:Restriction ;
+	owl:allValuesFrom _:c14n152 ;
+	owl:onProperty protein_function_prediction_schema:id .
+_:c14n55 a owl:Restriction ;
+	owl:maxCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:label_es .
-_:c14n53 a owl:Restriction ;
+_:c14n56 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:subject .
-_:c14n54 rdf:first _:c14n1 ;
-	rdf:rest _:c14n90 .
-_:c14n55 a owl:Restriction ;
-	owl:allValuesFrom _:c14n140 ;
+_:c14n57 rdf:first _:c14n1 ;
+	rdf:rest _:c14n96 .
+_:c14n58 a owl:Restriction ;
+	owl:allValuesFrom _:c14n158 ;
 	owl:onProperty protein_function_prediction_schema:id .
-_:c14n56 a owl:Restriction ;
+_:c14n59 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:label_en .
-_:c14n57 rdf:first "accepted" ;
-	rdf:rest rdf:nil .
-_:c14n58 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:review_note .
-_:c14n59 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:description .
 _:c14n6 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:label_es .
-_:c14n60 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:definition_en .
+_:c14n60 rdf:first "accepted" ;
+	rdf:rest rdf:nil .
 _:c14n61 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:label_en .
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:review_note .
 _:c14n62 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:id .
+	owl:onProperty protein_function_prediction_schema:description .
 _:c14n63 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:definition_en .
+_:c14n64 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:label_en .
+_:c14n65 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:id .
+_:c14n66 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:current_names .
-_:c14n64 a owl:Restriction ;
+_:c14n67 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:description .
-_:c14n65 a owl:Restriction ;
+_:c14n68 a owl:Restriction ;
 	owl:allValuesFrom protein_function_prediction_schema:RelationKind ;
 	owl:onProperty protein_function_prediction_schema:predicate .
-_:c14n66 a owl:Restriction ;
+_:c14n69 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:candidate_names .
-_:c14n67 rdf:first protein_function_prediction_schema:RelationKind\#produces_data_for ;
-	rdf:rest _:c14n23 .
-_:c14n68 rdf:first protein_function_prediction_schema:RelationKind\#deploys ;
-	rdf:rest _:c14n33 .
-_:c14n69 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n132 .
 _:c14n7 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:review_note .
-_:c14n70 a owl:Restriction ;
+_:c14n70 rdf:first protein_function_prediction_schema:RelationKind\#produces_data_for ;
+	rdf:rest _:c14n24 .
+_:c14n71 rdf:first protein_function_prediction_schema:RelationKind\#deploys ;
+	rdf:rest _:c14n36 .
+_:c14n72 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n146 .
+_:c14n73 a owl:Restriction ;
 	owl:allValuesFrom protein_function_prediction_schema:Concept ;
 	owl:onProperty protein_function_prediction_schema:documents_concepts .
-_:c14n71 rdf:first protein_function_prediction_schema:RelationKind\#replaces ;
+_:c14n74 rdf:first protein_function_prediction_schema:RelationKind\#replaces ;
 	rdf:rest rdf:nil .
-_:c14n72 a owl:Restriction ;
+_:c14n75 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:label_de .
+_:c14n76 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:names .
-_:c14n73 a owl:Restriction ;
+_:c14n77 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:examples .
-_:c14n74 a owl:Restriction ;
+_:c14n78 a owl:Restriction ;
 	owl:allValuesFrom protein_function_prediction_schema:NameStatus ;
 	owl:onProperty protein_function_prediction_schema:status .
-_:c14n75 rdf:first protein_function_prediction_schema:RelationKind\#imports ;
-	rdf:rest _:c14n16 .
-_:c14n76 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:label_es .
-_:c14n77 rdf:first protein_function_prediction_schema:TopCategory\#data ;
+_:c14n79 rdf:first protein_function_prediction_schema:RelationKind\#imports ;
 	rdf:rest _:c14n17 .
-_:c14n78 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:title .
-_:c14n79 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:object .
 _:c14n8 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:relations .
-_:c14n80 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n137 .
-_:c14n81 a owl:Restriction ;
+_:c14n80 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:label_es .
+_:c14n81 rdf:first protein_function_prediction_schema:TopCategory\#data ;
+	rdf:rest _:c14n18 .
+_:c14n82 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:title .
+_:c14n83 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:object .
+_:c14n84 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty protein_function_prediction_schema:label_pt .
+_:c14n85 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n141 .
+_:c14n86 a owl:Restriction ;
 	owl:allValuesFrom protein_function_prediction_schema:Component ;
 	owl:onProperty protein_function_prediction_schema:object .
-_:c14n82 a owl:Restriction ;
+_:c14n87 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:id .
-_:c14n83 rdf:first protein_function_prediction_schema:RelationKind\#duplicates ;
-	rdf:rest _:c14n71 .
-_:c14n84 a rdfs:Datatype ;
+_:c14n88 rdf:first protein_function_prediction_schema:RelationKind\#duplicates ;
+	rdf:rest _:c14n74 .
+_:c14n89 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n158 .
-_:c14n85 a owl:Restriction ;
+	owl:withRestrictions _:c14n167 .
+_:c14n9 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty protein_function_prediction_schema:label_de .
+_:c14n90 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:description .
-_:c14n86 a owl:Restriction ;
+_:c14n91 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty protein_function_prediction_schema:label_de .
+_:c14n92 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty protein_function_prediction_schema:values .
-_:c14n87 a owl:Restriction ;
+_:c14n93 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:ladder_order .
-_:c14n88 a owl:Restriction ;
+_:c14n94 a owl:Restriction ;
 	owl:allValuesFrom protein_function_prediction_schema:TopCategory ;
 	owl:onProperty protein_function_prediction_schema:top_category .
-_:c14n89 a owl:Restriction ;
+_:c14n95 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:values .
-_:c14n9 rdf:first protein_function_prediction_schema:NameStatus\#candidate ;
-	rdf:rest _:c14n0 .
-_:c14n90 rdf:first protein_function_prediction_schema:Concept ;
+_:c14n96 rdf:first protein_function_prediction_schema:Concept ;
 	rdf:rest rdf:nil .
-_:c14n91 a owl:Restriction ;
+_:c14n97 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty protein_function_prediction_schema:id .
-_:c14n92 a owl:Restriction ;
+_:c14n98 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty protein_function_prediction_schema:description .
-_:c14n93 rdfs:subClassOf _:c14n38 ;
-	owl:intersectionOf _:c14n54 .
-_:c14n94 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:paths .
-_:c14n95 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:naming_conflict .
-_:c14n96 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty protein_function_prediction_schema:top_category .
-_:c14n97 a owl:Restriction ;
-	owl:allValuesFrom protein_function_prediction_schema:Relation ;
-	owl:onProperty protein_function_prediction_schema:relations .
-_:c14n98 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty protein_function_prediction_schema:external_match .
-_:c14n99 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty protein_function_prediction_schema:candidate_names .
+_:c14n99 rdfs:subClassOf _:c14n41 ;
+	owl:intersectionOf _:c14n57 .
 
