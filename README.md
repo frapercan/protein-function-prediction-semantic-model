@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.8, under review.
+Version 0.2.9, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -192,6 +192,27 @@ Version 0.2.8, under review.
   the revision seal of ADR-D60 decision 4. On the decision record: ADR-D70's file
   `adr/D70-one-method-interface`. No card is new: the interface's names fit the method card.
   The test helper `tests/helpers/import_closure.py` is left out, as test names are.
+- Version 0.2.9 records the operations and the tables of PROTEA that no card held, which the
+  author decided on 2026-11-30 to record on the concepts they implement. The names report against
+  PROTEA's develop at 75d1752c found 67 of its 85 operations and 32 of its 56 tables in scope
+  absent; 49 of those operations and 25 of those tables are recorded on 30 cards, each under a
+  where label naming the file that defines it, such as `load_cut_photo` on the cut photo,
+  `run_cafa_evaluation` on the two weighted F-measures and `place_window_targets` with its two
+  tables on the closest identity. The 18 operations and 7 tables that no card fits are not
+  recorded: their concepts are proposed to the author (the homology table, the embedding
+  configuration, the prediction set, the current UniProt entry and the residue vocabulary), and
+  so is keeping the job system's probe `ping` outside the model with the job tables. PROTEA
+  declares in its code the concept each of its operations implements and reads this model from a
+  copy pinned to a release tag. The same version records on the frame the truth rule set
+  `t0-graph-frame` (PROTEA #1358, constant `T0_GRAPH_FRAME`), whose two ends and pivot are closed
+  under the graph of t0, which the author accepted on 2026-11-30 for the set formerly called
+  `october-headline-frame`, beside LAFA's `lafa-frame`; `october-headline-frame` is retired on the
+  frame card, and PROTEA keeps it only as an alias for stored records. Last, it records on the
+  evidence channel the names of PROTEA #1360, which the author accepted in bulk the same day: the
+  channel column becomes schema only and a job fills it while the store runs, the operation
+  `store_evidence_channels` with its payload keys `annotation_set_id`, `ids_per_batch` and
+  `batches_per_job`, its eight job events and its result keys, and the cut photo's columns
+  `evidence_channels_stored_through` and `evidence_channels_stored_at`.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
