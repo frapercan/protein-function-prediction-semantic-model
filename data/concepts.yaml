@@ -74,6 +74,9 @@ description: >-
   cards. The pieces no card fits are not recorded; their concepts are proposed to the author. On the
   frame, the truth rule set t0-graph-frame of PROTEA #1358, accepted the same day, beside lafa-frame;
   its earlier name october-headline-frame is retired, kept in PROTEA only as an alias for stored records.
+  On the evidence channel, the names of PROTEA #1360, accepted in bulk the same day: the operation
+  store_evidence_channels that fills the channel column while the store runs, its payload keys, events
+  and result keys, and the two columns of the cut photo that record how far it went.
 concepts:
 - id: go_term
   status: accepted
@@ -869,6 +872,38 @@ concepts:
   - where: "PROTEA, the table of EvidenceChannelEmptyGoRef in protea/infrastructure/orm/models/annotation/evidence_channel.py"
     names:
     - 'evidence_channel_empty_go_ref'
+  - where: "PROTEA #1360, the channel column is schema only and a job fills it while the store runs, accepted operation"
+    names:
+    - 'store_evidence_channels'
+  - where: "PROTEA #1360, the channel column is schema only and a job fills it while the store runs, accepted payload keys of store_evidence_channels"
+    names:
+    - 'annotation_set_id'
+    - 'ids_per_batch'
+    - 'batches_per_job'
+  - where: "PROTEA #1360, the channel column is schema only and a job fills it while the store runs, accepted columns of cut_photo, how far a photo's set is filled and when it was completed"
+    names:
+    - 'cut_photo.evidence_channels_stored_through'
+    - 'cut_photo.evidence_channels_stored_at'
+    - 'evidence_channels_stored_through'
+    - 'evidence_channels_stored_at'
+  - where: "PROTEA #1360, the channel column is schema only and a job fills it while the store runs, accepted job events of store_evidence_channels"
+    names:
+    - 'store_evidence_channels.set_started'
+    - 'store_evidence_channels.progress'
+    - 'store_evidence_channels.set_complete'
+    - 'store_evidence_channels.waiting'
+    - 'store_evidence_channels.check_validated'
+    - 'store_evidence_channels.index_dropped'
+    - 'store_evidence_channels.index_built'
+    - 'store_evidence_channels.done'
+  - where: "PROTEA #1360, the channel column is schema only and a job fills it while the store runs, accepted result keys of store_evidence_channels"
+    names:
+    - 'batches'
+    - 'rows_given_a_channel'
+    - 'sets_completed'
+    - 'sets_left'
+    - 'check'
+    - 'index'
   naming_conflict: >-
     In the notes a channel is an embedding dimension; absent from the user interface and the glossary.
 - id: target_population

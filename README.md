@@ -207,7 +207,12 @@ Version 0.2.9, under review.
   `t0-graph-frame` (PROTEA #1358, constant `T0_GRAPH_FRAME`), whose two ends and pivot are closed
   under the graph of t0, which the author accepted on 2026-11-30 for the set formerly called
   `october-headline-frame`, beside LAFA's `lafa-frame`; `october-headline-frame` is retired on the
-  frame card, and PROTEA keeps it only as an alias for stored records.
+  frame card, and PROTEA keeps it only as an alias for stored records. Last, it records on the
+  evidence channel the names of PROTEA #1360, which the author accepted in bulk the same day: the
+  channel column becomes schema only and a job fills it while the store runs, the operation
+  `store_evidence_channels` with its payload keys `annotation_set_id`, `ids_per_batch` and
+  `batches_per_job`, its eight job events and its result keys, and the cut photo's columns
+  `evidence_channels_stored_through` and `evidence_channels_stored_at`.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
