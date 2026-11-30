@@ -124,6 +124,15 @@ protein_function_prediction:code_revision a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:component a skos:Concept ;
+    skos:definition "A piece of a project, such as an operation or a table of PROTEA, that implements or stores concepts of this model and is found by the ids of the concepts it declares; the pieces kept outside the model are declared as such."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "component"@en,
+        "componente"@es ;
+    protein_function_prediction_schema:external_match "W3C PROV-O: prov:Entity" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "component" .
+
 protein_function_prediction:confirmation_comparison a skos:Concept ;
     skos:definition "The one comparison of a choice's pick against its reference on the selection window, under the adoption rule: if the verdict is not for the pick, the reference stays. The selection window is read once per choice."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -973,7 +982,7 @@ protein_function_prediction:world_model a skos:Concept ;
     protein_function_prediction_schema:top_category "method_family" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.11" ;
+    dcterms:hasVersion "0.2.12" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
@@ -987,6 +996,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:cell,
         protein_function_prediction:closest_identity,
         protein_function_prediction:code_revision,
+        protein_function_prediction:component,
         protein_function_prediction:confirmation_comparison,
         protein_function_prediction:count_map,
         protein_function_prediction:coverage_guarantee,
