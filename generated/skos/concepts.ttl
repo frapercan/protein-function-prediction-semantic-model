@@ -77,8 +77,11 @@ protein_function_prediction:calibrated_maximum a skos:Concept ;
         "recipe.sources",
         "with_gate" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "calibrated maximum"@en,
-        "máximo calibrado"@es ;
+    skos:prefLabel "kalibriertes Maximum"@de,
+        "calibrated maximum"@en,
+        "máximo calibrado"@es,
+        "máximo calibrado"@pt,
+        "校准最大值"@zh ;
     protein_function_prediction_schema:ladder_order 110 ;
     protein_function_prediction_schema:ladder_position "8" ;
     protein_function_prediction_schema:method_family "embedding-reranker" ;
@@ -132,8 +135,11 @@ protein_function_prediction:confirmation_comparison a skos:Concept ;
 protein_function_prediction:count_map a skos:Concept ;
     skos:definition "Per aspect, counts of GO terms per unit at t0, p = (K + m pi) / (N + m), read for the targets with a witness."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "count map"@en,
-        "mapa de conteos"@es ;
+    skos:prefLabel "Zählkarte"@de,
+        "count map"@en,
+        "mapa de conteos"@es,
+        "mapa de contagens"@pt,
+        "计数映射"@zh ;
     protein_function_prediction_schema:ladder_order 160 ;
     protein_function_prediction_schema:ladder_position "12a" ;
     protein_function_prediction_schema:method_family "explainable-units" ;
@@ -356,8 +362,11 @@ protein_function_prediction:homology_vote a skos:Concept ;
         "unscored",
         "unscored_examples" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "homology vote"@en,
-        "voto por homología"@es ;
+    skos:prefLabel "Homologie-Abstimmung"@de,
+        "homology vote"@en,
+        "voto por homología"@es,
+        "voto por homologia"@pt,
+        "同源投票"@zh ;
     protein_function_prediction_schema:external_match "DeepGOPlus DiamondScore: a bit-score weighted vote over homologs" ;
     protein_function_prediction_schema:ladder_order 40 ;
     protein_function_prediction_schema:ladder_position "2b" ;
@@ -490,8 +499,11 @@ protein_function_prediction:nearest_neighbour a skos:Concept ;
     skos:definition "Rung 3: the GO terms of a target's nearest neighbours in a protein language model's space, among the donors the declared pool admits at the cut, the target itself excluded by accession. Its literal variants reproduce FANTASIA, LAFA's ProtT5 search and the CAFA5 search; the mirror arm adds the signature channel."@en ;
     skos:hiddenLabel "NEIGHBOUR_KIND" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "nearest neighbour"@en,
-        "vecino más cercano"@es ;
+    skos:prefLabel "nächster Nachbar"@de,
+        "nearest neighbour"@en,
+        "vecino más cercano"@es,
+        "vizinho mais próximo"@pt,
+        "最近邻"@zh ;
     protein_function_prediction_schema:external_match "goPredSim and FANTASIA: GO annotation transfer by embedding similarity" ;
     protein_function_prediction_schema:ladder_order 50 ;
     protein_function_prediction_schema:ladder_position "3" ;
@@ -502,8 +514,11 @@ protein_function_prediction:nearest_neighbour a skos:Concept ;
 protein_function_prediction:neighbourhood_vote a skos:Concept ;
     skos:definition "Rung 4: the depth of the neighbourhood and the vote over it: how many neighbours are read and how their GO terms are aggregated, the nearest one alone, the fraction of votes, a similarity-weighted vote or a kernel fraction."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "neighbourhood vote"@en,
-        "voto del vecindario"@es ;
+    skos:prefLabel "Nachbarschaftsabstimmung"@de,
+        "neighbourhood vote"@en,
+        "voto del vecindario"@es,
+        "voto da vizinhança"@pt,
+        "邻域投票"@zh ;
     protein_function_prediction_schema:external_match "goPredSim: k nearest neighbours; NetGO and InterLabelGO+: similarity-weighted votes" ;
     protein_function_prediction_schema:ladder_order 60 ;
     protein_function_prediction_schema:ladder_position "4" ;
@@ -550,8 +565,11 @@ protein_function_prediction:out_of_fold_artifact a skos:Concept ;
 protein_function_prediction:own_annotation_ranker a skos:Concept ;
     skos:definition "Rung 9, the champion: gradient-boosted trees that rank a protein's own annotation candidates from their features, refit on the fitting windows with their rounds and leaves chosen by nested selection in the shared folds."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "own-annotation ranker"@en,
-        "ordenador de anotaciones propias"@es ;
+    skos:prefLabel "Ranker der eigenen Annotationen"@de,
+        "own-annotation ranker"@en,
+        "ordenador de anotaciones propias"@es,
+        "ordenador de anotações próprias"@pt,
+        "自身注释排序器"@zh ;
     protein_function_prediction_schema:ladder_order 120 ;
     protein_function_prediction_schema:ladder_position "9" ;
     protein_function_prediction_schema:method_family "explainable-units" ;
@@ -561,8 +579,11 @@ protein_function_prediction:own_annotation_ranker a skos:Concept ;
 protein_function_prediction:own_annotations a skos:Concept ;
     skos:definition "Rung 1: a protein's own annotations at t0 that are not experimental (curated, phylogenetic and electronic evidence), given to it as predictions: the floor every transfer has to clear. The literal variant reproduces democafa's non-experimental baseline; the recipe variant reads the recipe channels."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "own annotations"@en,
-        "anotaciones propias"@es ;
+    skos:prefLabel "eigene Annotationen"@de,
+        "own annotations"@en,
+        "anotaciones propias"@es,
+        "anotações próprias"@pt,
+        "自身注释"@zh ;
     protein_function_prediction_schema:external_match "democafa goa_nonexp baseline" ;
     protein_function_prediction_schema:ladder_order 20 ;
     protein_function_prediction_schema:ladder_position "1" ;
@@ -608,8 +629,11 @@ protein_function_prediction:protein_group a skos:Concept ;
 protein_function_prediction:reading_of_an_arm a skos:Concept ;
     skos:definition "The per-cell calibration of an arm, rung 5: fitted out of fold on the benchmark pairs of the fitting windows and applied to the arm's set on the selection window. Every arm is compared through its reading, and its declared threshold lives on that scale. Every single-source reading compared against another arm labels its one source single-source, so both sides of a comparison carry one label; distinct sub-source labels appear only inside the multi-source fits of rung 7 (the author, 2026-11-30)."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "reading of an arm"@en,
-        "lectura de una configuración evaluada"@es ;
+    skos:prefLabel "Ablesung einer bewerteten Konfiguration"@de,
+        "reading of an arm"@en,
+        "lectura de una configuración evaluada"@es,
+        "leitura de uma configuração avaliada"@pt,
+        "评估配置的读数"@zh ;
     protein_function_prediction_schema:ladder_order 70 ;
     protein_function_prediction_schema:ladder_position "5" ;
     protein_function_prediction_schema:status "accepted" ;
@@ -626,8 +650,11 @@ protein_function_prediction:recipe a skos:Concept ;
 protein_function_prediction:recipe_across_language_models a skos:Concept ;
     skos:definition "Rung 6b: the recipe selected for Ankh base, read with each of the eight protein language models in turn, with the participation ratio of each model's space beside it. It reports; the ladder's model stays Ankh base."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "recipe across language models"@en,
-        "receta en los modelos de lenguaje"@es ;
+    skos:prefLabel "Rezept über die Sprachmodelle hinweg"@de,
+        "recipe across language models"@en,
+        "receta en los modelos de lenguaje"@es,
+        "receita através dos modelos de linguagem"@pt,
+        "跨语言模型的配方"@zh ;
     protein_function_prediction_schema:ladder_order 90 ;
     protein_function_prediction_schema:ladder_position "6b" ;
     protein_function_prediction_schema:method_family "embedding-reranker" ;
@@ -649,8 +676,11 @@ protein_function_prediction:regime_calibration a skos:Concept ;
         "out_of_fold",
         "parity_check" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "regime calibration"@en,
-        "calibración por régimen"@es ;
+    skos:prefLabel "Kalibrierung nach Regime"@de,
+        "regime calibration"@en,
+        "calibración por régimen"@es,
+        "calibração por regime"@pt,
+        "分层校准"@zh ;
     protein_function_prediction_schema:external_match "GOtcha 2004 and COFACTOR 2019: calibration of a score by its regime" ;
     protein_function_prediction_schema:ladder_order 100 ;
     protein_function_prediction_schema:ladder_position "7" ;
@@ -661,8 +691,11 @@ protein_function_prediction:regime_calibration a skos:Concept ;
 protein_function_prediction:reranker_over_sources a skos:Concept ;
     skos:definition "Rung 11, the platform's reranker read last: gradient-boosted trees that rank each candidate (protein, GO term) from features over the stored sources' readings, fitted nested on the fitting windows. It belongs to the embedding-reranker family."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "reranker over sources"@en,
-        "reordenador sobre las fuentes"@es ;
+    skos:prefLabel "Reranker über die Quellen"@de,
+        "reranker over sources"@en,
+        "reordenador sobre las fuentes"@es,
+        "reordenador sobre as fontes"@pt,
+        "基于多来源的重排序器"@zh ;
     protein_function_prediction_schema:external_match "GOLabeler and NetGO: learning to rank over the scores of components" ;
     protein_function_prediction_schema:ladder_order 140 ;
     protein_function_prediction_schema:ladder_position "11a" ;
@@ -689,8 +722,11 @@ protein_function_prediction:rung a skos:Concept ;
 protein_function_prediction:search_space_transform a skos:Concept ;
     skos:definition "A label-free map applied to a bank's vectors and to the queries before the cosine search, built from the space statistics of the bank at the cut. The literal variant removes a fixed count of directions, floor(d / 100), and is never adopted."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "search-space transform"@en,
-        "transformación del espacio de búsqueda"@es ;
+    skos:prefLabel "Transformation des Suchraums"@de,
+        "search-space transform"@en,
+        "transformación del espacio de búsqueda"@es,
+        "transformação do espaço de pesquisa"@pt,
+        "搜索空间变换"@zh ;
     protein_function_prediction_schema:external_match "Mu and Viswanath 2018 (all-but-the-top); Su et al. (whitening); Bouras and Edwards 2026 (preprint)" ;
     protein_function_prediction_schema:ladder_order 80 ;
     protein_function_prediction_schema:ladder_position "6" ;
@@ -712,8 +748,11 @@ protein_function_prediction:segment_encoder a skos:Concept ;
         "segments_read",
         "uniref50.extract" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "segment encoder"@en,
-        "codificador de segmentos"@es ;
+    skos:prefLabel "Segment-Encoder"@de,
+        "segment encoder"@en,
+        "codificador de segmentos"@es,
+        "codificador de segmentos"@pt,
+        "片段编码器"@zh ;
     protein_function_prediction_schema:ladder_order 170 ;
     protein_function_prediction_schema:ladder_position "12b" ;
     protein_function_prediction_schema:method_family "world-model" ;
@@ -793,8 +832,11 @@ protein_function_prediction:stratum a skos:Concept ;
 protein_function_prediction:supervised_head a skos:Concept ;
     skos:definition "Rung 10: a model fitted on a cut's own t0 labels that scores GO terms from a protein's embedding vector, either a logistic regression per GO term or a multilayer perceptron, cross-fitted inside the cut with its choices nested in the shared folds."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "supervised head"@en,
-        "cabeza supervisada"@es ;
+    skos:prefLabel "überwachter Kopf"@de,
+        "supervised head"@en,
+        "cabeza supervisada"@es,
+        "cabeça supervisionada"@pt,
+        "监督头"@zh ;
     protein_function_prediction_schema:external_match "NetGO 3.0 LR-ESM and GOLabeler: a logistic regression per GO term" ;
     protein_function_prediction_schema:ladder_order 130 ;
     protein_function_prediction_schema:ladder_position "10" ;
@@ -823,8 +865,11 @@ protein_function_prediction:target_population a skos:Concept ;
 protein_function_prediction:term_frequency a skos:Concept ;
     skos:definition "Rung 0: each GO term scored by how often it annotates the window's population at t0, per aspect, the same for every target. The literal variant is LAFA's Naive (the direct experimental rows of the reviewed proteins, not propagated, every score at or below its aspect's 500th largest set to zero, so at most 499 GO terms per aspect, as LAFA's n_terms of 1500 gives); the recipe variant counts the propagated annotations."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "GO term frequency"@en,
-        "frecuencia de términos GO"@es ;
+    skos:prefLabel "Häufigkeit der GO-Terme"@de,
+        "GO term frequency"@en,
+        "frecuencia de términos GO"@es,
+        "frequência de termos GO"@pt,
+        "GO 术语频率"@zh ;
     protein_function_prediction_schema:external_match "CAFA Naive baseline; DeepGOPlus N_f / N_total; LAFA naive.py" ;
     protein_function_prediction_schema:ladder_order 10 ;
     protein_function_prediction_schema:ladder_position "0" ;
@@ -844,8 +889,11 @@ protein_function_prediction:top_hit_identity a skos:Concept ;
     skos:definition "Rung 2a: the GO terms of a target's best hit in the cut's homology table, each scored by the hit's sequence identity: the CAFA BLAST baseline. Its literal variant reads the CAFA5 donors."@en ;
     skos:hiddenLabel "search-parity" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
-    skos:prefLabel "top-hit identity"@en,
-        "identidad del mejor acierto"@es ;
+    skos:prefLabel "Identität des besten Treffers"@de,
+        "top-hit identity"@en,
+        "identidad del mejor acierto"@es,
+        "identidade do melhor acerto"@pt,
+        "最佳命中一致性"@zh ;
     protein_function_prediction_schema:external_match "CAFA BLAST baseline" ;
     protein_function_prediction_schema:ladder_order 30 ;
     protein_function_prediction_schema:ladder_position "2a" ;
@@ -925,7 +973,7 @@ protein_function_prediction:world_model a skos:Concept ;
     protein_function_prediction_schema:top_category "method_family" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.10" ;
+    dcterms:hasVersion "0.2.11" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,

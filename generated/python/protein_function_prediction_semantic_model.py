@@ -30,7 +30,7 @@ from pydantic import (
 
 
 metamodel_version = "1.12.0"
-version = "0.2.10"
+version = "0.2.11"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -183,7 +183,7 @@ class SemanticModel(ConfiguredBaseModel):
 
 class Concept(ConfiguredBaseModel):
     """
-    A unit of meaning of protein function prediction. Every concept carries the same card: canonical name, English label and definition, a Spanish label for the Spanish user interface, its top category, the names it has today and where, and its external equivalent.
+    A unit of meaning of protein function prediction. Every concept carries the same card: canonical name, English label and definition, a Spanish label for the Spanish user interface, its top category, the names it has today and where, and its external equivalent. A concept that public pages show also carries a German, a Portuguese and a Chinese label, for the other three locales of the user interface.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'skos:Concept',
          'from_schema': 'https://w3id.org/protein-function-prediction-semantic-model',
@@ -196,7 +196,10 @@ class Concept(ConfiguredBaseModel):
     id: str = Field(default=..., description="""Stable identifier in snake_case English. In version 0 it is provisional and follows the first candidate name.""", json_schema_extra = { "linkml_meta": {'domain_of': ['SemanticModel', 'Concept', 'Component']} })
     status: NameStatus = Field(default=..., description="""Whether the canonical name of the concept is chosen.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept']} })
     label_en: str = Field(default=..., description="""Label in English.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept', 'Component'], 'exact_mappings': ['skos:prefLabel']} })
-    label_es: str = Field(default=..., description="""Label in Spanish, for the Spanish user interface; the only field of a concept that is not in English.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept', 'Component'], 'exact_mappings': ['skos:prefLabel']} })
+    label_es: str = Field(default=..., description="""Label in Spanish, for the Spanish user interface. It and the German, Portuguese and Chinese labels are the only fields of a concept that are not in English.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept', 'Component'], 'exact_mappings': ['skos:prefLabel']} })
+    label_de: Optional[str] = Field(default=None, description="""Label in German, for the German user interface; given for the concepts public pages show.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept'], 'exact_mappings': ['skos:prefLabel']} })
+    label_pt: Optional[str] = Field(default=None, description="""Label in Portuguese, for the Portuguese user interface; given for the concepts public pages show.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept'], 'exact_mappings': ['skos:prefLabel']} })
+    label_zh: Optional[str] = Field(default=None, description="""Label in Chinese (simplified characters), for the Chinese user interface; given for the concepts public pages show.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept'], 'exact_mappings': ['skos:prefLabel']} })
     candidate_names: list[str] = Field(default=..., description="""The English names proposed for the concept. More than one means the row of the closure map groups several concepts that still have to be split.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept']} })
     canonical_name: Optional[str] = Field(default=None, description="""The one name chosen by the author. Required once the concept is accepted.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept']} })
     top_category: TopCategory = Field(default=..., description="""The broadest kind the concept belongs to.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept']} })
@@ -258,7 +261,7 @@ class Component(ConfiguredBaseModel):
 
     id: str = Field(default=..., description="""Stable identifier in snake_case English. In version 0 it is provisional and follows the first candidate name.""", json_schema_extra = { "linkml_meta": {'domain_of': ['SemanticModel', 'Concept', 'Component']} })
     label_en: str = Field(default=..., description="""Label in English.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept', 'Component'], 'exact_mappings': ['skos:prefLabel']} })
-    label_es: str = Field(default=..., description="""Label in Spanish, for the Spanish user interface; the only field of a concept that is not in English.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept', 'Component'], 'exact_mappings': ['skos:prefLabel']} })
+    label_es: str = Field(default=..., description="""Label in Spanish, for the Spanish user interface. It and the German, Portuguese and Chinese labels are the only fields of a concept that are not in English.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Concept', 'Component'], 'exact_mappings': ['skos:prefLabel']} })
     description: Optional[str] = Field(default=None, description="""What the element is, in English prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['SemanticModel', 'Component'], 'slot_uri': 'dcterms:description'} })
     paths: Optional[list[str]] = Field(default=None, description="""Where the component lives, as repository paths.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Component']} })
     implements: Optional[list[str]] = Field(default=None, description="""The concepts the component implements.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Component']} })

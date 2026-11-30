@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.10, under review.
+Version 0.2.11, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -229,6 +229,14 @@ Version 0.2.10, under review.
   of a cut; `prediction_set` to the prediction set; `model_weights` to the model weights; and
   `embedding_config` to the embedding configuration. The job system's probe `ping` stays outside
   the model, with the job tables, as the author decided.
+- Version 0.2.11 gives the concepts public pages show labels in the other three locales of the
+  user interface: the sixteen rung cards of the literature ladder carry a German, a Portuguese
+  and a Chinese label (`label_de`, `label_pt`, `label_zh`, new optional slots of the schema)
+  beside their English and Spanish ones, so that PROTEA's web reads every rung's label in its
+  five locales from the model. Each translation states the English label's meaning plainly and
+  awaits the author's read. The SKOS export carries them as language-tagged labels, and the
+  glossary prints them. A check requires the five labels on every rung card, and the three new
+  ones together or none on any other card.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
@@ -256,9 +264,10 @@ concepts and rebuild.
   accepted, the canonical name; top category; definition; values and examples when it has
   them; the names it has today and where; its equivalent outside the project; and the names
   it retires.
-- **English only.** Everything is in English except one field, the Spanish label, kept for the
-  Spanish user interface. The names a concept has today are quoted verbatim, whatever their
-  language, because they are the record of what has to be renamed.
+- **English only.** Everything is in English except the labels of the user interface's other
+  locales: the Spanish label of every concept and, for the concepts public pages show, a German,
+  a Portuguese and a Chinese label. The names a concept has today are quoted verbatim, whatever
+  their language, because they are the record of what has to be renamed.
 
 ## Build and check
 

@@ -66,9 +66,26 @@ def test_generated_python_classes_load_the_concepts(model: dict) -> None:
 
 def test_identifiers_and_labels_are_unique(model: dict) -> None:
     concepts = model["concepts"]
-    for field in ("id", "label_en", "label_es"):
-        values = [c[field] for c in concepts]
+    for field in ("id", "label_en", "label_es", "label_de", "label_pt", "label_zh"):
+        values = [c[field] for c in concepts if field in c]
         assert len(values) == len(set(values)), f"repeated {field}"
+
+
+#: The labels of the user interface's five locales.
+FIVE_LOCALES = ("label_en", "label_es", "label_de", "label_pt", "label_zh")
+
+
+def test_the_concepts_public_pages_show_carry_the_five_labels(model: dict) -> None:
+    """The front page and the ladder's chips show every rung by its label, in five locales."""
+    for c in rungs(model):
+        missing = [field for field in FIVE_LOCALES if not str(c.get(field, "")).strip()]
+        assert not missing, f"{c['id']} lacks {missing}"
+
+
+def test_a_label_in_another_locale_comes_with_the_other_two(model: dict) -> None:
+    for c in model["concepts"]:
+        present = [field for field in FIVE_LOCALES[2:] if field in c]
+        assert present in ([], list(FIVE_LOCALES[2:])), c["id"]
 
 
 def test_an_accepted_concept_has_one_canonical_name(model: dict) -> None:

@@ -41,7 +41,7 @@
                     "type": "string"
                 },
                 "label_es": {
-                    "description": "Label in Spanish, for the Spanish user interface; the only field of a concept that is not in English.",
+                    "description": "Label in Spanish, for the Spanish user interface. It and the German, Portuguese and Chinese labels are the only fields of a concept that are not in English.",
                     "type": "string"
                 },
                 "paths": {
@@ -65,7 +65,7 @@
         },
         "Concept": {
             "additionalProperties": false,
-            "description": "A unit of meaning of protein function prediction. Every concept carries the same card: canonical name, English label and definition, a Spanish label for the Spanish user interface, its top category, the names it has today and where, and its external equivalent.",
+            "description": "A unit of meaning of protein function prediction. Every concept carries the same card: canonical name, English label and definition, a Spanish label for the Spanish user interface, its top category, the names it has today and where, and its external equivalent. A concept that public pages show also carries a German, a Portuguese and a Chinese label, for the other three locales of the user interface.",
             "if": {
                 "properties": {
                     "status": {
@@ -137,13 +137,34 @@
                     "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
                     "type": "string"
                 },
+                "label_de": {
+                    "description": "Label in German, for the German user interface; given for the concepts public pages show.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "label_en": {
                     "description": "Label in English.",
                     "type": "string"
                 },
                 "label_es": {
-                    "description": "Label in Spanish, for the Spanish user interface; the only field of a concept that is not in English.",
+                    "description": "Label in Spanish, for the Spanish user interface. It and the German, Portuguese and Chinese labels are the only fields of a concept that are not in English.",
                     "type": "string"
+                },
+                "label_pt": {
+                    "description": "Label in Portuguese, for the Portuguese user interface; given for the concepts public pages show.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label_zh": {
+                    "description": "Label in Chinese (simplified characters), for the Chinese user interface; given for the concepts public pages show.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "ladder_order": {
                     "description": "Where a rung of the literature ladder sits in it: an integer, spaced by ten so that a later rung is inserted without renumbering the others. Only a rung card carries it, and the ladder is the cards that do, sorted by it.",
@@ -447,6 +468,6 @@
     ],
     "title": "protein_function_prediction_semantic_model",
     "type": "object",
-    "version": "0.2.10"
+    "version": "0.2.11"
 }
 
