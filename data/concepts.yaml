@@ -11,10 +11,12 @@
 # and names the held-out test's window role held_out_test; version 0.2.6 records names addendum 6, accepted
 # in bulk the same day; version 0.2.7 accepts the names of the 32 version-0 cards in the naming round of
 # 2026-11-30, which gives 42 accepted cards, and records names addendum 7; version 0.2.8 records names
-# addendum 8, the method interface, accepted in bulk the same day. See README.md, "Status".
+# addendum 8, the method interface, accepted in bulk the same day; version 0.2.9 records the operations and
+# the tables of PROTEA that no card held, each on the card of the concept it implements, with the file that
+# defines it. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.8
+version: 0.2.9
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -65,7 +67,11 @@ description: >-
   interface of PROTEA #1356 (ADR-D70), the runtime image and its three verbs, the bundle a method's
   apply reads and the operation that builds it, with the names of route question Q13 the author
   accepted the same day, on the cards of the method, GO term frequency, the code revision and the
-  decision record.
+  decision record. Version 0.2.9 records the operations and the tables in scope that PROTEA's develop
+  declared and no card held (the names report against PROTEA 75d1752c: 67 of its 85 operations and 32
+  of its 56 tables in scope), as the author decided on 2026-11-30: each on the card of the concept it
+  implements, under a where label naming the file that defines it, 49 operations and 25 tables on 30
+  cards. The pieces no card fits are not recorded; their concepts are proposed to the author.
 concepts:
 - id: go_term
   status: accepted
@@ -124,6 +130,9 @@ concepts:
     names:
     - 'cut'
     - 'cut_date'
+  - where: "PROTEA, the operation defined in protea/core/operations/refresh_goa_release_dates.py"
+    names:
+    - 'refresh_goa_release_dates'
   naming_conflict: >-
     The word names a date, an export, a segmentation and a threshold; cut 211 appears as GO 2022-07 and
     as GOA 2022-09-16.
@@ -150,6 +159,12 @@ concepts:
   - where: laboratory
     names:
     - banco del marco en 211
+  - where: "PROTEA, the operation defined in protea/core/operations/load_cut_photo.py"
+    names:
+    - 'load_cut_photo'
+  - where: "PROTEA, the operation defined in protea/core/operations/declare_member_taxa.py"
+    names:
+    - 'declare_member_taxa'
   naming_conflict: >-
     Invisible in the API, the user interface and the glossary; the laboratory calls it a bank; the metaphor
     is never explained.
@@ -177,6 +192,24 @@ concepts:
   - where: PROTEA, the operation catalog's domain value, recorded in the naming round of 2026-11-30
     names:
     - 'universe'
+  - where: "PROTEA, the operation defined in protea/core/operations/insert_proteins.py"
+    names:
+    - 'insert_proteins'
+  - where: "PROTEA, the operation defined in protea/core/operations/extract_goa_universe.py"
+    names:
+    - 'extract_goa_universe'
+  - where: "PROTEA, the operation defined in protea/core/operations/resolve_protein_sequences.py"
+    names:
+    - 'resolve_protein_sequences'
+  - where: "PROTEA, the operation defined in protea/core/operations/link_protein_sequences.py"
+    names:
+    - 'link_protein_sequences'
+  - where: "PROTEA, the operation defined in protea/core/operations/declare_corpus_population.py"
+    names:
+    - 'declare_corpus_population'
+  - where: "PROTEA, the table of Sequence in protea/infrastructure/orm/models/sequence/sequence.py"
+    names:
+    - 'sequence'
   naming_conflict: Universe, corpus, photo and bank overlap; no record lists the ids of a universe.
 - id: ontology_snapshot
   status: accepted
@@ -196,6 +229,21 @@ concepts:
   - where: docstring
     names:
     - snapshot = annotation set
+  - where: "PROTEA, the operation defined in protea/core/operations/load_ontology_snapshot.py"
+    names:
+    - 'load_ontology_snapshot'
+  - where: "PROTEA, the operation defined in protea/core/operations/archive_ontology_snapshot.py"
+    names:
+    - 'archive_ontology_snapshot'
+  - where: "PROTEA, the operation defined in protea/core/operations/load_ontology_aliases.py"
+    names:
+    - 'load_ontology_aliases'
+  - where: "PROTEA, the table of GOTermRelationship in protea/infrastructure/orm/models/annotation/go_term_relationship.py"
+    names:
+    - 'go_term_relationship'
+  - where: "PROTEA, the table of GOTermAlias in protea/infrastructure/orm/models/annotation/go_term_alias.py"
+    names:
+    - 'go_term_alias'
   naming_conflict: Snapshot also names annotation sets and exports; the laboratory calls the pivot a frame.
 # Version 0.2.7: split from the ontology snapshot in the naming round of 2026-11-30.
 - id: pivot_snapshot
@@ -256,6 +304,15 @@ concepts:
   - where: glossary
     names:
     - t0 como ground truth
+  - where: "PROTEA, the operation defined in protea/core/operations/load_goa_annotations.py"
+    names:
+    - 'load_goa_annotations'
+  - where: "PROTEA, the operation defined in protea/core/operations/load_quickgo_annotations.py"
+    names:
+    - 'load_quickgo_annotations'
+  - where: "PROTEA, the table of ProteinGOAnnotation in protea/infrastructure/orm/models/annotation/protein_go_annotation.py"
+    names:
+    - 'protein_go_annotation'
   naming_conflict: >-
     It is called snapshot, reference set and release; the annotations at t0 are called truth.
 - id: source_release
@@ -403,6 +460,9 @@ concepts:
     - 'PredictionColumns'
     - 'cafa_eval(prediction_columns=)'
     - 'pred_parser(prediction_columns=)'
+  - where: "PROTEA, the operation defined in protea/core/operations/generate_evaluation_set.py"
+    names:
+    - 'generate_evaluation_set'
   naming_conflict: Stored as evaluation_set and read as window; 211->227 names four records.
 - id: window_role
   status: accepted
@@ -474,6 +534,15 @@ concepts:
   - where: PROTEA, a result's old harness label (lafa or internal), recorded in the naming round of 2026-11-30
     names:
     - 'evaluation_result.frame'
+  - where: "PROTEA, the operation defined in protea/core/operations/supersede_evaluation_sets.py"
+    names:
+    - 'supersede_evaluation_sets'
+  - where: "PROTEA, the operation defined in protea/core/operations/retire_evaluation_sets.py"
+    names:
+    - 'retire_evaluation_sets'
+  - where: "PROTEA, the operation defined in protea/core/operations/audit_evaluation_frames.py"
+    names:
+    - 'audit_evaluation_frames'
   naming_conflict: >-
     One word for the study and for the comparability key; the laboratory also uses it for a lexicon cut.
 # Version 0.2.7: split from the frame in the naming round of 2026-11-30; it takes the held-out test
@@ -530,6 +599,18 @@ concepts:
   - where: panel
     names:
     - verdad completa
+  - where: "PROTEA, the operation defined in protea/core/operations/generate_evaluation_set.py"
+    names:
+    - 'generate_evaluation_set'
+  - where: "PROTEA, the operation defined in protea/core/operations/seal_evaluation_groundtruth.py"
+    names:
+    - 'seal_evaluation_groundtruth'
+  - where: "PROTEA, the operation defined in protea/core/operations/verify_window_against_reference.py"
+    names:
+    - 'verify_window_against_reference'
+  - where: "PROTEA, the table of ReferenceReproduction in protea/infrastructure/orm/models/annotation/reference_reproduction.py"
+    names:
+    - 'reference_reproduction'
   naming_conflict: >-
     The glossary calls t0 the truth; the user interface mixes two names; the panel says full truth with
     two policies.
@@ -682,6 +763,9 @@ concepts:
     - 'corpus_release'
     - 'evidence_regime'
     - 'cohort'
+  - where: "PROTEA, the operation defined in protea/core/operations/compute_information_accretion.py"
+    names:
+    - 'compute_information_accretion'
   deprecated_names:
   - 'FitContext.accretion'
   - 'MaximumContext.accretion'
@@ -770,6 +854,9 @@ concepts:
     - 'RAISE_WORK_MEM'
     - 'ANNOTATION_CHANNEL_CHECK'
     - 'CHANNEL_NAMES'
+  - where: "PROTEA, the table of EvidenceChannelEmptyGoRef in protea/infrastructure/orm/models/annotation/evidence_channel.py"
+    names:
+    - 'evidence_channel_empty_go_ref'
   naming_conflict: >-
     In the notes a channel is an embedding dimension; absent from the user interface and the glossary.
 - id: target_population
@@ -809,6 +896,23 @@ concepts:
     names:
     - 'toy sample of N targets'
     - 'N targets'
+  - where: "PROTEA, the operation defined in protea/core/operations/load_swissprot_release.py"
+    names:
+    - 'load_swissprot_release'
+  - where: "PROTEA, the operation defined in protea/core/operations/export_evaluation_targets.py"
+    names:
+    - 'export_evaluation_targets'
+  - where: "PROTEA, the operation defined in protea/core/operations/declare_query_set_provenance.py"
+    names:
+    - 'declare_query_set_provenance'
+  - where: "PROTEA, the tables of QuerySet and QuerySetEntry in protea/infrastructure/orm/models/query/query_set.py"
+    names:
+    - 'query_set'
+    - 'query_set_entry'
+  - where: "PROTEA, the tables of SwissProtRelease and SwissProtMembership in protea/infrastructure/orm/models/protein/swissprot_release.py"
+    names:
+    - 'swissprot_release'
+    - 'swissprot_membership'
   naming_conflict: Seven names; the exam populations of the laboratory are another concept.
 - id: donor_set
   status: accepted
@@ -870,6 +974,9 @@ concepts:
     names:
     - 'protea.core.embedding_bank.build.write_population'
     - 'protea.core.embedding_bank.build.write_bank_manifest'
+  - where: "PROTEA, the operation defined in protea/core/operations/load_embedding_bank.py"
+    names:
+    - 'load_embedding_bank'
   naming_conflict: Bank names representations, donor sets and trial batches.
 # Version 0.2.7: split from the bank in the naming round of 2026-11-30, with the bank's lexicon names.
 - id: lexicon_bank
@@ -1014,6 +1121,9 @@ concepts:
   - where: "PROTEA #1346, the cut pilot by length, accepted code name of protea.core.lexicon_bank.build"
     names:
     - 'replan_pass'
+  - where: "PROTEA, the operation defined in protea/core/operations/load_lexicon_bank.py"
+    names:
+    - 'load_lexicon_bank'
   deprecated_names:
   - 'spread'
 - id: stratum
@@ -1029,6 +1139,9 @@ concepts:
   - where: user interface
     names:
     - identidad del brazo
+  - where: "PROTEA, the operation defined in protea/core/operations/stratify_evaluation.py"
+    names:
+    - 'stratify_evaluation'
   naming_conflict: >-
     Two schemes for the same axes; band is also a window and an interval; identity per method or per target.
 # Version 0.2.7: split from the stratum in the naming round of 2026-11-30.
@@ -1066,6 +1179,14 @@ concepts:
     The identity of a target to the closest protein whose function was measured when the window opened,
     taken from the homology table of the cut; not rung 2a's top-hit identity, which is a method.
   external_match: 'MMseqs2: fident'
+  current_names:
+  - where: "PROTEA, the operation defined in protea/core/operations/place_window_targets.py"
+    names:
+    - 'place_window_targets'
+  - where: "PROTEA, the tables of WindowPlacement and WindowPlacementTarget in protea/infrastructure/orm/models/annotation/window_placement.py"
+    names:
+    - 'window_placement'
+    - 'window_placement_target'
   deprecated_names:
   - 'nearest experimental donor identity'
 - id: method
@@ -1330,6 +1451,13 @@ concepts:
     - 'operation.method_scratch_dir'
     - 'operation.method_bundle_root'
     - 'org.opencontainers.image.revision'
+  - where: "PROTEA, the operation defined in protea/core/operations/ingest_method_predictions.py"
+    names:
+    - 'ingest_method_predictions'
+  - where: "PROTEA, the tables of MethodPin and MethodTrainingWindow in protea/infrastructure/orm/models/method/method.py"
+    names:
+    - 'method_pin'
+    - 'method_training_window'
   naming_conflict: The panel uses its own ids; recipe names parameters and the October method.
 - id: method_family
   status: accepted
@@ -1407,6 +1535,9 @@ concepts:
     names:
     - 'ARM_SEPARATOR'
     - 'donorFactors'
+  - where: "PROTEA, the operation defined in protea/core/operations/register_ingested_method.py"
+    names:
+    - 'register_ingested_method'
   naming_conflict: Arm names a configuration, a method and a family.
 # Version 0.2.7: split from the source in the naming round of 2026-11-30, with the card's examples.
 - id: annotation_source
@@ -1516,6 +1647,9 @@ concepts:
     names:
     - fam-perm
     - fam-estr
+  - where: "PROTEA, the operation defined in protea/core/operations/load_segment_families.py"
+    names:
+    - 'load_segment_families'
   naming_conflict: Shortened to family, it clashes with method family; zero mentions in the docs.
 - id: count_map
   status: accepted
@@ -1604,6 +1738,9 @@ concepts:
     names:
     - SF-JEPA
     - un único modelo del mundo
+  - where: "PROTEA, the operation defined in protea/core/operations/export_gate_bundle.py"
+    names:
+    - 'export_gate_bundle'
   deprecated_names:
   - 'knowledge world model'
   naming_conflict: SF-JEPA, JEPA and world model are used as synonyms.
@@ -1626,6 +1763,12 @@ concepts:
   - where: glossary
     names:
     - transición de estado de un Job
+  - where: "PROTEA, the operation defined in protea/core/operations/analyze_annotation_evolution.py"
+    names:
+    - 'analyze_annotation_evolution'
+  - where: "PROTEA, the operation defined in protea/core/operations/export_transitions_dataset.py"
+    names:
+    - 'export_transitions_dataset'
   naming_conflict: The same word names state changes of jobs.
 - id: prediction_explanation
   status: accepted
@@ -1675,6 +1818,15 @@ concepts:
   - where: laboratory
     names:
     - f_micro_w
+  - where: "PROTEA, the operation defined in protea/core/operations/run_cafa_evaluation.py"
+    names:
+    - 'run_cafa_evaluation'
+  - where: "PROTEA, the operation defined in protea/core/operations/audit_per_protein_artifacts.py"
+    names:
+    - 'audit_per_protein_artifacts'
+  - where: "PROTEA, the table of EvaluationResult in protea/infrastructure/orm/models/annotation/evaluation_result.py"
+    names:
+    - 'evaluation_result'
   naming_conflict: Weighted Fmax names two measures; the headline of the panel differs from the platform's.
 # Version 0.2.7: split from the weighted F measures in the naming round of 2026-11-30.
 - id: weighted_maximum_f_measure
@@ -1703,6 +1855,12 @@ concepts:
     names:
     - '--api'
     - '--evaluation-set-id'
+  - where: "PROTEA, the operation defined in protea/core/operations/run_cafa_evaluation.py"
+    names:
+    - 'run_cafa_evaluation'
+  - where: "PROTEA, the table of EvaluationResult in protea/infrastructure/orm/models/annotation/evaluation_result.py"
+    names:
+    - 'evaluation_result'
   deprecated_names:
   - 'f_w'
 - id: exploration
@@ -1729,6 +1887,15 @@ concepts:
   - where: reranker
     names:
     - study
+  - where: "PROTEA, the table of ExplorationEvent in protea/infrastructure/orm/models/exploration/exploration_event.py"
+    names:
+    - 'exploration_event'
+  - where: "PROTEA, the table of ExplorationLink in protea/infrastructure/orm/models/exploration/exploration_link.py"
+    names:
+    - 'exploration_link'
+  - where: "PROTEA, the table of ExternalReference in protea/infrastructure/orm/models/exploration/external_reference.py"
+    names:
+    - 'external_reference'
   naming_conflict: Four names; the cards do not link explorations.
 - id: decision_record
   status: accepted
@@ -1949,6 +2116,21 @@ concepts:
   - where: PROTEA
     names:
     - signature_electronic
+  - where: "PROTEA, the operation defined in protea/core/operations/load_interpro_go_mapping.py"
+    names:
+    - 'load_interpro_go_mapping'
+  - where: "PROTEA, the operation defined in protea/core/operations/run_interproscan_batch.py"
+    names:
+    - 'run_interproscan_batch'
+  - where: "PROTEA, the operation defined in protea/core/operations/predict_go_terms_from_interpro.py"
+    names:
+    - 'predict_go_terms_from_interpro'
+  - where: "PROTEA, the table of InterProAnnotation in protea/infrastructure/orm/models/annotation/interpro_annotation.py"
+    names:
+    - 'interpro_annotation'
+  - where: "PROTEA, the table of InterProGoMapping in protea/infrastructure/orm/models/annotation/interpro_go_mapping.py"
+    names:
+    - 'interpro_go_mapping'
 - id: mirror_arm
   status: accepted
   label_en: mirror arm
@@ -2273,6 +2455,9 @@ concepts:
     names:
     - 'intervalFamily'
     - 'intervalFamilyText'
+  - where: "PROTEA, the operation defined in protea/core/operations/compare_paired_panels.py"
+    names:
+    - 'compare_paired_panels'
 - id: adoption_rule
   status: accepted
   label_en: adoption rule
@@ -2321,6 +2506,9 @@ concepts:
     names:
     - 'COMPARISON_ROLES'
     - 'ADOPTION_ROLES'
+  - where: "PROTEA, the operation defined in protea/core/operations/compare_paired_panels.py"
+    names:
+    - 'compare_paired_panels'
   deprecated_names:
   - 'SELECTION_READ_ROLES'
 - id: coverage_guarantee
@@ -2832,6 +3020,33 @@ concepts:
     - export_reranker_dataset_from_sources
     - fit_reranker_over_sources
     - apply_reranker_over_sources
+  - where: "PROTEA, the operation defined in protea/core/operations/build_go_cooccurrence.py"
+    names:
+    - 'build_go_cooccurrence'
+  - where: "PROTEA, the operation defined in protea/core/operations/export_research_dataset.py"
+    names:
+    - 'export_research_dataset'
+  - where: "PROTEA, the operation defined in protea/core/operations/export_minijobs/export_coordinator.py"
+    names:
+    - 'export_coordinator'
+  - where: "PROTEA, the operation defined in protea/core/operations/export_minijobs/_export_knn_batch.py"
+    names:
+    - 'export_knn_batch'
+  - where: "PROTEA, the operation defined in protea/core/operations/export_minijobs/_export_features_batch.py"
+    names:
+    - 'export_features_batch'
+  - where: "PROTEA, the operation defined in protea/core/operations/export_minijobs/_export_write.py"
+    names:
+    - 'export_write'
+  - where: "PROTEA, the table of TermCooccurrence in protea/infrastructure/orm/models/annotation/term_cooccurrence.py"
+    names:
+    - 'term_cooccurrence'
+  - where: "PROTEA, the table of Dataset in protea/infrastructure/orm/models/embedding/dataset.py"
+    names:
+    - 'dataset'
+  - where: "PROTEA, the table of RerankerModel in protea/infrastructure/orm/models/embedding/reranker_model.py"
+    names:
+    - 'reranker_model'
   ladder_order: 140
   ladder_position: '11a'
   method_family: embedding-reranker
@@ -3338,6 +3553,9 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted code names
     names:
     - 'calibration_stratum.HOMOLOGY_VOTE'
+  - where: "PROTEA, the operation defined in protea/core/operations/load_homology_self_scores.py"
+    names:
+    - 'load_homology_self_scores'
   deprecated_names:
   - 'self_scores_id'
   - 'left_out_without_a_self_score'
@@ -3398,6 +3616,15 @@ concepts:
   - where: "PROTEA #1344, the ladder in the web, accepted web code name of the block"
     names:
     - 'WhatTheToolRuns'
+  - where: "PROTEA, the operation defined in protea/core/operations/predict_go_terms/_batch_op.py"
+    names:
+    - 'predict_go_terms_batch'
+  - where: "PROTEA, the operation defined in protea/core/operations/predict_go_terms/_store.py"
+    names:
+    - 'store_predictions'
+  - where: "PROTEA, the table of SequenceAlignment in protea/infrastructure/orm/models/alignment/sequence_alignment.py"
+    names:
+    - 'sequence_alignment'
   deprecated_names:
   - 'NEIGHBOUR_KIND'
   ladder_order: 50
@@ -3451,6 +3678,12 @@ concepts:
     - 'RecordedNeighbourhood'
     - 'RecordedNeighbourhoodMismatch'
     - 'NEIGHBOURHOODS_RECORDED'
+  - where: "PROTEA, the operation defined in protea/core/operations/score_prediction_set.py"
+    names:
+    - 'score_prediction_set'
+  - where: "PROTEA, the table of ScoringConfig in protea/infrastructure/orm/models/embedding/scoring_config.py"
+    names:
+    - 'scoring_config'
   ladder_order: 60
   ladder_position: '4'
   method_family: embedding-reranker
