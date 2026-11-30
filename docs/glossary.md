@@ -134,6 +134,17 @@ The revision of the code a record was produced under, which every record stamps.
 
 Names today: ADR-D60: revisión seal; PROTEA #1356, the method interface (ADR-D70), accepted key of the runtime's documents and code name: the revision seal of ADR-D60 decision 4, the revision the process loaded with the commit of every sibling: revision_seal.
 
+## component
+
+- **Identifier:** `component` (accepted)
+- **Spanish label:** componente
+- **Top category:** component
+- **Outside the project:** W3C PROV-O: prov:Entity
+
+A piece of a project, such as an operation or a table of PROTEA, that implements or stores concepts of this model and is found by the ids of the concepts it declares; the pieces kept outside the model are declared as such.
+
+Names today: PROTEA #1365, the pin of v0.2.10 and every piece declaring its concept, accepted code names of the operations kept outside the model and of the declaration check's exemptions (protea.core.semantic_model.declarations): OPERATIONS_OUTSIDE_THE_MODEL, Exemptions; PROTEA #1366, the concept id as the one component key, accepted read routes of the components and their query parameters: GET /v1/components, GET /v1/components/{kind}/{name}, concept, kind; PROTEA #1366, the concept id as the one component key, accepted file of the components, its keys and the keys of a component: protea/core/semantic_model/components.json, about, model, components, by_concept, outside_the_model, kind, name, concepts, defined_in, spec; PROTEA #1366, the concept id as the one component key, accepted response schemas of the components: ComponentsOut, ComponentOut, OperationSpecOut, OutsideTheModelOut, ModelPin; PROTEA #1366, the concept id as the one component key, accepted script that writes the file, its CI step, the reader's names, and the test constant naming the routes allowed to read the copy: scripts/build_components.py, components.json is current, load_components, COMPONENTS_FILE, READ_ROUTES.
+
 ## confirmation comparison
 
 - **Identifier:** `confirmation_comparison` (accepted)

@@ -237,11 +237,20 @@ Version 0.2.12, under review.
   author read and accepted them. The SKOS export carries them as language-tagged labels, and the
   glossary prints them. A check requires the five labels on every rung card, and the three new
   ones together or none on any other card.
-- Version 0.2.12 records names the author accepted in bulk on 2026-11-30, each entry under a
-  where label naming the pull request or the stage it comes from. From PROTEA #1366, the concept
-  id as the one component key: the read route `GET /v1/ladder` with its schemas and a rung's keys
-  (on the literature ladder and the rung), and the key of `components.json` that maps the family
-  registry's slugs to the method family, with its schema and a slug's keys (on the method family).
+- Version 0.2.12 adds one accepted card, the component: a piece of a project, such as an
+  operation or a table of PROTEA, that implements or stores concepts of this model and is found by
+  the ids of the concepts it declares, the pieces kept outside the model being declared as such
+  (the schema's component, as a concept). It records names the author accepted in bulk on
+  2026-11-30, each entry under a where label naming the pull request or the stage it comes from.
+  On the component: from PROTEA #1365, `OPERATIONS_OUTSIDE_THE_MODEL` and `Exemptions`; from
+  PROTEA #1366, the concept id as the one component key, its component map, `components.json` with
+  its keys and a component's, the read routes `GET /v1/components` and
+  `GET /v1/components/{kind}/{name}` with their parameters, their response schemas, the script
+  that writes the file with its CI step, the reader's names and the test constant naming the routes
+  allowed to read the copy. From the same pull request, the read route `GET /v1/ladder` with its
+  schemas and a rung's keys (on the literature ladder and the rung), and the key of
+  `components.json` that maps the family registry's slugs to the method family, with its schema and
+  a slug's keys (on the method family).
   From PROTEA #1368, the rungs' labels from the model: the web's namespace `model`, its files
   `apps/web/messages/model/<locale>.json` with their key `_about`, and the script that writes them
   (on the rung). From PROTEA #1367, run_method, the parity gate and the predict paths of rungs 0, 1,

@@ -14,9 +14,10 @@
 # addendum 8, the method interface, accepted in bulk the same day; version 0.2.9 records the operations and
 # the tables of PROTEA that no card held, each on the card of the concept it implements, with the file that
 # defines it; version 0.2.10 adds the six concepts the author accepted for the pieces no card fitted; version
-# 0.2.11 gives the rung cards German, Portuguese and Chinese labels; version 0.2.12 records the names of
-# PROTEA #1366, #1367 and #1368 and of stage S9b of the ladder's toy driver, accepted in bulk on 2026-11-30,
-# and gives the segment encoder the two roles of a comparison its rung lacked. See README.md, "Status".
+# 0.2.11 gives the rung cards German, Portuguese and Chinese labels; version 0.2.12 adds the card of the
+# component and records the names of PROTEA #1365 to #1368 and of stage S9b of the ladder's toy driver,
+# accepted in bulk on 2026-11-30, and gives the segment encoder the two roles of a comparison its rung
+# lacked. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
 version: 0.2.12
@@ -90,21 +91,25 @@ description: >-
   public pages show, the sixteen rung cards of the literature ladder, labels in the other three locales
   of the user interface, German, Portuguese and Chinese, beside the English and the Spanish, so that the
   web reads every rung's label in five locales from the model; the author read and accepted the
-  translations the same day. Version 0.2.12 records names the author accepted in bulk on 2026-11-30,
-  each entry naming the pull request or the stage whose names it records. From PROTEA #1366, the
-  concept id as the one component key: the read route of the ladder, its schemas and a rung's keys, on
-  the literature ladder and the rung, and the map of the family registry's slugs, on the method family.
-  From PROTEA #1368, the rungs' labels from the model: the web's namespace of the model's labels, its
-  files and the script that writes them, on the rung. From PROTEA #1367, run_method, the parity gate and
-  the predict paths of rungs 0, 1, 2a and 2b: the operation export_bundle_inputs, the payload field
-  method_run, result keys, job events, the error code, store layouts, the parity gate's values, modules
-  and code names, on the method, and each rung's method codes, bundle files and code names on its own
-  card; the two method codes it retires before merging are not recorded. From stage S9b of the literature
-  ladder's toy driver, the weights names of the three segment encoders' readings and transport
-  thresholds, on the reading of an arm and the transport diagnostic. Last, it gives the segment encoder
-  the two roles of a comparison its rung lacked, between two lexicons and between two corpus sizes (data
-  scale), beside against_reference, with their visitor's words beside the eleven roles' on the adoption
-  rule, as the author decided the same day.
+  translations the same day. Version 0.2.12 adds the card of the component, which the author accepted on
+  2026-11-30: a piece of a project, such as an operation or a table of PROTEA, found by the ids of the
+  concepts it declares. It records names he accepted in bulk the same day, each entry naming the pull
+  request or the stage whose names it records. On the component, the names of PROTEA #1365 for the
+  operations kept outside the model and the declaration check's exemptions, and the component map of
+  PROTEA #1366, the concept id as the one component key: its file, its read routes, their response
+  schemas and the script that writes it. From the same pull request, the read route of the ladder, its
+  schemas and a rung's keys, on the literature ladder and the rung, and the map of the family registry's
+  slugs, on the method family. From PROTEA #1368, the rungs' labels from the model: the web's namespace
+  of the model's labels, its files and the script that writes them, on the rung. From PROTEA #1367,
+  run_method, the parity gate and the predict paths of rungs 0, 1, 2a and 2b: the operation
+  export_bundle_inputs, the payload field method_run, result keys, job events, the error code, store
+  layouts, the parity gate's values, modules and code names, on the method, and each rung's method
+  codes, bundle files and code names on its own card; the two method codes it retires before merging are
+  not recorded. From stage S9b of the literature ladder's toy driver, the weights names of the three
+  segment encoders' readings and transport thresholds, on the reading of an arm and the transport
+  diagnostic. Last, it gives the segment encoder the two roles of a comparison its rung lacked, between
+  two lexicons and between two corpus sizes (data scale), beside against_reference, with their visitor's
+  words beside the eleven roles' on the adoption rule, as the author decided the same day.
 concepts:
 - id: go_term
   status: accepted
@@ -1831,6 +1836,57 @@ concepts:
   naming_conflict: >-
     The panel shows four families; the user interface calls PLM lines and feature groups families.
 # Version 0.2.10: accepted by the author on 2026-11-30, proposed in PROTEA #1363 for pieces no card held.
+- id: component
+  status: accepted
+  label_en: component
+  label_es: componente
+  candidate_names:
+  - component
+  canonical_name: component
+  top_category: component
+  definition_en: >-
+    A piece of a project, such as an operation or a table of PROTEA, that implements or stores concepts
+    of this model and is found by the ids of the concepts it declares; the pieces kept outside the model
+    are declared as such.
+  external_match: 'W3C PROV-O: prov:Entity'
+  current_names:
+  - where: "PROTEA #1365, the pin of v0.2.10 and every piece declaring its concept, accepted code names of the operations kept outside the model and of the declaration check's exemptions (protea.core.semantic_model.declarations)"
+    names:
+    - 'OPERATIONS_OUTSIDE_THE_MODEL'
+    - 'Exemptions'
+  - where: "PROTEA #1366, the concept id as the one component key, accepted read routes of the components and their query parameters"
+    names:
+    - 'GET /v1/components'
+    - 'GET /v1/components/{kind}/{name}'
+    - 'concept'
+    - 'kind'
+  - where: "PROTEA #1366, the concept id as the one component key, accepted file of the components, its keys and the keys of a component"
+    names:
+    - 'protea/core/semantic_model/components.json'
+    - 'about'
+    - 'model'
+    - 'components'
+    - 'by_concept'
+    - 'outside_the_model'
+    - 'kind'
+    - 'name'
+    - 'concepts'
+    - 'defined_in'
+    - 'spec'
+  - where: "PROTEA #1366, the concept id as the one component key, accepted response schemas of the components"
+    names:
+    - 'ComponentsOut'
+    - 'ComponentOut'
+    - 'OperationSpecOut'
+    - 'OutsideTheModelOut'
+    - 'ModelPin'
+  - where: "PROTEA #1366, the concept id as the one component key, accepted script that writes the file, its CI step, the reader's names, and the test constant naming the routes allowed to read the copy"
+    names:
+    - 'scripts/build_components.py'
+    - 'components.json is current'
+    - 'load_components'
+    - 'COMPONENTS_FILE'
+    - 'READ_ROUTES'
 - id: model_weights
   status: accepted
   label_en: model weights
