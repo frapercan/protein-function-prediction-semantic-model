@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.7, under review.
+Version 0.2.8, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -173,6 +173,25 @@ Version 0.2.7, under review.
   (PROTEA #1352: the table `prediction_neighbourhood`, its columns, constraints and foreign key,
   the key `neighbourhoods_recorded`, the event `predict_go_terms_batch.neighbourhoods` and the code
   names).
+- Version 0.2.8 records names addendum 8, which the author accepted in bulk on 2026-11-30, as
+  current names on the cards they belong to, each entry naming PROTEA #1356, the method interface
+  of route step B1 (ADR-D70, drafted there). On the method card: the names of route question Q13,
+  accepted the same day (the runtime image `method-runtime`, tagged
+  `protea-method-runtime:<revision>`, the `method_bundle` compartment, the verbs `describe`,
+  `build` and `predict`, `run_method` with its alias `run_lab_method`, and
+  `check_method_parity`); the operation `build_method_bundle` with its payload, result, events
+  and error code `BundleRefused`; the pin role `bundle` and the weights kind `method_bundle` it
+  pins; the rule of an image-run method's code, the native code plus `-container`; a bundle's
+  weights row, its compartment `methods/<family>/<code>/bundle/<bundle_sha256>/` (without a
+  method id level, as the author confirmed), its files `MANIFEST.json`, `SHA256SUMS` and
+  `inputs.json`, and the keys of the runtime's documents; the runtime's command line, exit
+  statuses and refusal line; the modules and the accepted code names, among them the evaluator's
+  guard `reached_corpus`; the script and the record that build the image; and, as existing
+  names, the spellings the interface reuses. On GO term frequency: rung 0's three `-container`
+  codes and its bundle input `term-frequency.parquet`. On the code revision: `revision_seal`,
+  the revision seal of ADR-D60 decision 4. On the decision record: ADR-D70's file
+  `adr/D70-one-method-interface`. No card is new: the interface's names fit the method card.
+  The test helper `tests/helpers/import_closure.py` is left out, as test names are.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

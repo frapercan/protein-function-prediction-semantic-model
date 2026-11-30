@@ -10,10 +10,11 @@
 # accepted in bulk the same day; version 0.2.5 records names addendum 5, accepted in bulk on 2026-11-30,
 # and names the held-out test's window role held_out_test; version 0.2.6 records names addendum 6, accepted
 # in bulk the same day; version 0.2.7 accepts the names of the 32 version-0 cards in the naming round of
-# 2026-11-30, which gives 42 accepted cards, and records names addendum 7. See README.md, "Status".
+# 2026-11-30, which gives 42 accepted cards, and records names addendum 7; version 0.2.8 records names
+# addendum 8, the method interface, accepted in bulk the same day. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.7
+version: 0.2.8
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -60,6 +61,11 @@ description: >-
   the canonical names, each split moves its current names with its concept, and the spellings the round
   replaces are retired on their cards. It also records names addendum 7, accepted the same day: the
   neighbourhood every nearest neighbour search returned, stored for the similarity-weighted vote.
+  Version 0.2.8 records names addendum 8, accepted in bulk on 2026-11-30: the names of the method
+  interface of PROTEA #1356 (ADR-D70), the runtime image and its three verbs, the bundle a method's
+  apply reads and the operation that builds it, with the names of route question Q13 the author
+  accepted the same day, on the cards of the method, GO term frequency, the code revision and the
+  decision record.
 concepts:
 - id: go_term
   status: accepted
@@ -1100,6 +1106,230 @@ concepts:
   - where: "PROTEA #1344, the ladder in the web, accepted web code name of a prediction set's receipt"
     names:
     - 'lib/receipt.ts'
+  - where: "PROTEA #1356, the method interface (ADR-D70), names accepted on 2026-11-30 (route question Q13): the runtime image tagged by revision, the bundle's compartment, the three verbs, the run with its alias and the parity check"
+    names:
+    - 'method-runtime'
+    - 'protea-method-runtime:<revision>'
+    - 'method_bundle'
+    - 'describe'
+    - 'build'
+    - 'predict'
+    - 'run_method'
+    - 'run_lab_method'
+    - 'check_method_parity'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted operation, on the queue protea.training"
+    names:
+    - 'build_method_bundle'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted payload fields of build_method_bundle (inputs, each with path, uri, sha256 and refs)"
+    names:
+    - 'method_code'
+    - 'inputs'
+    - 'path'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted keys of build_method_bundle's result"
+    names:
+    - 'bundle_sha256'
+    - 'compartment'
+    - 'inputs_manifest_sha256'
+    - 'compartment_found'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted job events of build_method_bundle (fields bytes, bundle_sha256 and the result)"
+    names:
+    - 'build_method_bundle.fetching'
+    - 'build_method_bundle.inputs'
+    - 'build_method_bundle.built'
+    - 'build_method_bundle.storing'
+    - 'build_method_bundle.done'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted error code"
+    names:
+    - 'BundleRefused'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted pin role of a method's bundle, and the existing weights kind it pins (ADR-D54)"
+    names:
+    - 'bundle'
+    - 'method_bundle'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted rule of an image-run method's code, the native code plus the suffix the author confirmed"
+    names:
+    - '<code>-container'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted weights row of a bundle, its name (the method's short name) and its meta key"
+    names:
+    - '<code>-<release>'
+    - 'files'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted store layout of a bundle's compartment, without a method id level, as the author confirmed"
+    names:
+    - 'methods/<family>/<code>/bundle/<bundle_sha256>/'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted files of a bundle and of its inputs folder"
+    names:
+    - 'MANIFEST.json'
+    - 'SHA256SUMS'
+    - 'inputs.json'
+    - 'manifest.json'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted keys of the runtime's documents (describe, MANIFEST.json, inputs.json and the predict record)"
+    names:
+    - 'contract_version'
+    - 'size'
+    - 'about'
+    - 'methods'
+    - 'resources'
+    - 'device'
+    - 'determinism'
+    - 'output'
+    - 'columns'
+    - 'score_significant_digits'
+    - 'bundle'
+    - 'queries'
+    - 'queries.read'
+    - 'queries.with_rows'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted value of determinism (the device takes an operation's resource values, cpu and gpu)"
+    names:
+    - 'same-bytes'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted command line of the runtime, its flags and its refusal line"
+    names:
+    - 'python -m protea.core.method_runtime'
+    - '--method'
+    - '--bundle'
+    - '--inputs'
+    - '--out'
+    - '--method_id'
+    - '<verb>: refused: <reason>'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted exit statuses of the runtime: 0 done, 1 refused, 2 a call it does not take"
+    names:
+    - '0'
+    - '1'
+    - '2'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted modules"
+    names:
+    - 'protea.core.method_runtime'
+    - 'protea.core.method_runtime.contract'
+    - 'protea.core.method_runtime.methods'
+    - 'protea.core.method_runtime.bundle'
+    - 'protea.core.method_runtime.verbs'
+    - 'protea.core.method_runtime.__main__'
+    - 'protea.core.operations.build_method_bundle'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted code names of protea.core.method_runtime"
+    names:
+    - 'CONTRACT_VERSION'
+    - 'PREDICTION_COLUMNS'
+    - 'RUNTIME_PACKAGES'
+    - 'DECLARED'
+    - 'DeclaredInput'
+    - 'Device'
+    - 'MethodDeclaration'
+    - 'PredictionRow'
+    - 'Predictor'
+    - 'declaration'
+    - 'INPUTS_FILE'
+    - 'INPUTS_MANIFEST'
+    - 'LINES_FILE'
+    - 'MANIFEST_FILE'
+    - 'RESERVED'
+    - 'BundleInput'
+    - 'InputsManifest'
+    - 'VerifiedBundle'
+    - 'build_bundle'
+    - 'checked_path'
+    - 'checked_reference'
+    - 'checked_sha256'
+    - 'compartment'
+    - 'manifest_lines'
+    - 'read_inputs_manifest'
+    - 'verify_bundle'
+    - 'write_inputs_manifest'
+    - 'ASPECTS'
+    - 'SAME_BYTES'
+    - 'describe_document'
+    - 'read_queries'
+    - 'main'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted code names of the operation build_method_bundle"
+    names:
+    - 'BUNDLE_ROLE'
+    - 'KIND'
+    - 'PHOTO_REFERENCE'
+    - 'BuildMethodBundleOperation'
+    - 'BuildMethodBundlePayload'
+    - 'BundleInputPayload'
+    - 'resolve_window'
+    - 'with_registered_weights'
+    - 'date_inputs'
+    - 'latest_corpus'
+    - 'fitting_windows'
+    - 'fetch_inputs'
+    - 'refuse_a_second_method'
+    - 'store_bundle'
+    - 'weights_info'
+    - 'method_spec'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted code names of the evaluator's guard, which dates every reference a method reads"
+    names:
+    - 'ReachedCorpus'
+    - 'reached_corpus'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted script that builds the runtime image, and its arguments"
+    names:
+    - 'deploy/method_runtime/build_image.sh'
+    - '<revision> [<record folder>]'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted environment variable and build arguments of the runtime image"
+    names:
+    - 'TORCH_CUDA'
+    - 'PROTEA_REVISION'
+    - 'TORCH_VERSION'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted record of the image's build and its keys (beside digest, host, image, image_id and revision, already in use)"
+    names:
+    - 'method-runtime-<commit>.json'
+    - 'built_at'
+    - 'protea_method_ref'
+    - 'torch'
+    - 'tree'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted page of the documentation that states the contract"
+    names:
+    - 'architecture/method-interface'
+  - where: "PROTEA #1356, the method interface (ADR-D70), existing names it reuses with the same meaning, in develop or in the model"
+    names:
+    - 'cpu'
+    - 'gpu'
+    - 'bytes'
+    - 'rows'
+    - 'container'
+    - 'fit'
+    - 'annotation_set:<uuid>'
+    - 'evaluation_set:<uuid>'
+    - 'model_weights:<uuid>'
+    - 'cut_photo:<uuid>'
+    - 'refs'
+    - 'evaluation_set_id'
+    - 'recipe'
+    - 'uri'
+    - 'sha256'
+    - 'method_id'
+    - 'method'
+    - 'model_weights_id'
+    - 'trained_on_annotation_set_id'
+    - 'training_windows'
+    - 'instance'
+    - 'instance.release'
+    - 'instance.ontology_snapshot_id'
+    - 'code'
+    - 'family'
+    - 'runtime'
+    - 'explains'
+    - 'code_revision'
+    - 'sibling_revisions'
+    - 'environment'
+    - 'environment.software'
+    - 'environment.card'
+    - 'environment.host'
+    - 'name'
+    - 'cut'
+    - 'query_file'
+    - 'predictions'
+    - 'predictions.sha256'
+    - '--query_file'
+    - '--output'
+    - 'protein'
+    - 'go_id'
+    - 'aspect'
+    - 'score'
+    - 'PROTEA_CODE_REVISION'
+    - 'PROTEA_METHOD_REF'
+    - 'LeakageRefusal'
+    - 'operation.method_scratch_dir'
+    - 'operation.method_bundle_root'
+    - 'org.opencontainers.image.revision'
   naming_conflict: The panel uses its own ids; recipe names parameters and the October method.
 - id: method_family
   status: accepted
@@ -1529,6 +1759,9 @@ concepts:
   - where: agent farm
     names:
     - D31-D34
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted record file of ADR-D70, drafted as Proposed"
+    names:
+    - 'adr/D70-one-method-interface'
   naming_conflict: Five series reuse D numbers.
 - id: held_out_test_window
   status: accepted
@@ -1558,6 +1791,9 @@ concepts:
   - where: ADR-D60
     names:
     - revisión seal
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted key of the runtime's documents and code name: the revision seal of ADR-D60 decision 4, the revision the process loaded with the commit of every sibling"
+    names:
+    - 'revision_seal'
   deprecated_names:
   - 'revision stamp'
 # Version 0.2.7: split from the held-out test window in the naming round of 2026-11-30.
@@ -2843,6 +3079,14 @@ concepts:
     - 'proteins'
     - 'denominator'
     - 'population_sha256'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted method codes of rung 0 run through the runtime image, the native codes plus -container"
+    names:
+    - 'term-frequency-lafa-direct-container'
+    - 'term-frequency-propagated-reviewed-experimental-container'
+    - 'term-frequency-propagated-experimental-container'
+  - where: "PROTEA #1356, the method interface (ADR-D70), accepted input file of rung 0's bundle"
+    names:
+    - 'term-frequency.parquet'
   ladder_order: 10
   ladder_position: '0'
   method_family: explainable-units
