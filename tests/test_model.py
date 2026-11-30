@@ -22,14 +22,15 @@ BUILD = ROOT / "scripts" / "build.py"
 DEFINING_FIELDS = ("label_en", "label_es", "definition_en", "candidate_names", "canonical_name")
 
 # Reserved words: "term" names only a GO term and "ontology" only the Gene Ontology, also in
-# the Spanish label.
+# the Spanish label. "Pivot ontology" is retired (version 0.2.7: the pivot snapshot), so it is
+# no longer allowed.
 RESERVED = (
     (re.compile(r"\bterms?\b", re.IGNORECASE), re.compile(r"\bGO terms?\b")),
     (re.compile(r"\btérminos?\b", re.IGNORECASE), re.compile(r"\btérminos? GO\b", re.IGNORECASE)),
     (re.compile(r"\bontology\b", re.IGNORECASE),
-     re.compile(r"\b(Gene Ontology|ontology snapshot|pivot ontology)\b", re.IGNORECASE)),
+     re.compile(r"\b(Gene Ontology|ontology snapshot)\b", re.IGNORECASE)),
     (re.compile(r"\bontología\b", re.IGNORECASE),
-     re.compile(r"\b(Gene Ontology|instantánea de ontología|ontología pivote)\b", re.IGNORECASE)),
+     re.compile(r"\b(Gene Ontology|instantánea de ontología)\b", re.IGNORECASE)),
 )
 # The concept that defines the word itself.
 RESERVED_OWNER = "go_term"
@@ -109,6 +110,8 @@ def test_reserved_words_keep_their_one_meaning(model: dict) -> None:
     "Un término del panel.",
     "The ontology of the laboratory.",
     "La ontología del laboratorio.",
+    "The pivot ontology of a window.",
+    "La ontología pivote de una ventana.",
 ])
 def test_the_reserved_word_check_catches_another_sense(text: str) -> None:
     concept = {"id": "example", "definition_en": text}
@@ -118,7 +121,7 @@ def test_the_reserved_word_check_catches_another_sense(text: str) -> None:
 @pytest.mark.parametrize("text", [
     "The GO terms gained from t0 to t1.",
     "Los términos GO ganados.",
-    "The pivot ontology of a window.",
+    "The ontology snapshot a window is scored in.",
     "Una instantánea de ontología.",
 ])
 def test_the_reserved_word_check_lets_the_one_meaning_pass(text: str) -> None:
