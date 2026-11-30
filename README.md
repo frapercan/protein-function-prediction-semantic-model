@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.5, under review.
+Version 0.2.6, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -116,6 +116,36 @@ Version 0.2.5, under review.
   stamps and guard boundary is the held-out test window (`held_out_test_window`). Last, the
   source card no longer calls ADR-D65 unmerged: it merged into PROTEA's develop as c3107993,
   status Proposed.
+- Version 0.2.6 records names addendum 6, which the author accepted in bulk on 2026-11-30, as
+  current names on the cards they belong to, each entry naming the pull request that carries
+  them and saying what kind of name it is. On the segment encoder: its plan of steps (PROTEA
+  #1340: the plan's argument, flags and runbook placeholders, the record keys, the measured
+  job's profile and its files, the module `protea.core.own_encoder.steps` and its code names,
+  and the port check's key) and its nested reading (#1351: the parent's cut, its argument, the
+  record block `uniref50.parent_cut`, the runbook's names of the two 20 % encoders and the code
+  names). On the evidence channel: the column each annotation row carries from its photo's
+  load, its check and index, the load's result key and event, and the code names (#1343). On the
+  bank: the lexicon bank's cut pilot by length and its replan (#1346). On the evaluation window:
+  the inputs a window's results share, stored once under `eval_inputs/<sha256>`, the fields
+  that record them, the script that deletes the old copies with its options, decisions and
+  summary keys, and the `409` of a rebuilt file that differs (#1339); a window's visitor name,
+  its description, the route of one result's record and the results table's words (#1344); and
+  the evaluator's single read of a prediction file (cafaeval-protea #29, PROTEA #1348). On the
+  ontology snapshot: the evaluator's single parse of the pivot ontology (cafaeval-protea #29,
+  PROTEA #1348) and the rule that gives a window's pivot (#1339). The bootstrap script's new
+  options go to the weighted F measures (#1339), and an operating point reading's single read
+  of each grid file to its card (#1350). The window pages' words of the literature ladder
+  (#1344) go to the cards they name: a window's use (window role) and population (target
+  population), a comparison's rung (rung), its roles and their tooltips (adoption rule), its
+  method axis (reading of an arm), its stack version (literature ladder), its intervals
+  (simultaneous intervals) and its declared thresholds (declared threshold), a rung's family
+  (method family), an arm's name (arm), a cell's sizes (cell), a method's receipt (method), the
+  annotate tool's block and its configuration route (nearest neighbour), and the labels of six
+  weight kinds (declared threshold, segmental lexicon, count map, regime calibration,
+  calibrated maximum, and GO term for its text vectors). No card holds an API key's role
+  (#1345), the response compression and the receipt's words for a step of September's
+  campaign (#1344), or the model's own report script (model #9), so those names are not
+  recorded.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
