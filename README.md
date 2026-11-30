@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.11, under review.
+Version 0.2.12, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -233,10 +233,29 @@ Version 0.2.11, under review.
   user interface: the sixteen rung cards of the literature ladder carry a German, a Portuguese
   and a Chinese label (`label_de`, `label_pt`, `label_zh`, new optional slots of the schema)
   beside their English and Spanish ones, so that PROTEA's web reads every rung's label in its
-  five locales from the model. Each translation states the English label's meaning plainly and
-  awaits the author's read. The SKOS export carries them as language-tagged labels, and the
+  five locales from the model. Each translation states the English label's meaning plainly; the
+  author read and accepted them. The SKOS export carries them as language-tagged labels, and the
   glossary prints them. A check requires the five labels on every rung card, and the three new
   ones together or none on any other card.
+- Version 0.2.12 records names the author accepted in bulk on 2026-11-30, each entry under a
+  where label naming the pull request or the stage it comes from. From PROTEA #1366, the concept
+  id as the one component key: the read route `GET /v1/ladder` with its schemas and a rung's keys
+  (on the literature ladder and the rung), and the key of `components.json` that maps the family
+  registry's slugs to the method family, with its schema and a slug's keys (on the method family).
+  From PROTEA #1368, the rungs' labels from the model: the web's namespace `model`, its files
+  `apps/web/messages/model/<locale>.json` with their key `_about`, and the script that writes them
+  (on the rung). From PROTEA #1367, run_method, the parity gate and the predict paths of rungs 0, 1,
+  2a and 2b (ADR-D70): the operation `export_bundle_inputs`, the payload field `method_run`, result
+  keys, job events, the parity gate's error code and values, store layouts, modules and code names
+  (on the method), and each rung's method codes, bundle files and code names on its own card. The
+  two method codes #1367 retires before merging, `homology-top-hit-container` and
+  `homology-bits-identity-container`, are not recorded. From stage S9b of the literature ladder's
+  toy driver, the weights names of the three segment encoders' readings and transport thresholds
+  (on the reading of an arm and the transport diagnostic). Last, the segment encoder gets the two
+  roles of a comparison its rung lacked, `lexicon_comparison` (between two lexicons) and
+  `data_scale_comparison` (between two corpus sizes), recorded beside `against_reference` on its
+  card, and their visitor's words beside the eleven roles' on the adoption rule, as the author
+  decided the same day. Neither role adopts its arm.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
