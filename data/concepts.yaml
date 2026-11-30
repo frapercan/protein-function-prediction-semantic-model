@@ -8,10 +8,11 @@
 # accepted in bulk on 2026-11-28 and 2026-11-29; version 0.2.3 adds the file stage and settles the spellings
 # the author accepted on 2026-11-29; version 0.2.4 records the names of the calibration and the identity gate,
 # accepted in bulk the same day; version 0.2.5 records names addendum 5, accepted in bulk on 2026-11-30,
-# and names the held-out test's window role held_out_test. See README.md, "Status".
+# and names the held-out test's window role held_out_test; version 0.2.6 records names addendum 6, accepted
+# in bulk the same day. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.5
+version: 0.2.6
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -43,7 +44,14 @@ description: >-
   diagnostics of the toy windows with their two settings at the spellings the author chose, the reader
   of recall beyond rank of PROTEA #1317 as existing names, and lexico-final beside lexico-93k. It also
   renames the window role test_spent to held_out_test, as the author decided the same night, and the
-  card of the 227->230 test becomes the held-out test window.
+  card of the 227->230 test becomes the held-out test window. Version 0.2.6 records names addendum 6,
+  accepted in bulk on 2026-11-30, each entry naming the pull request whose names it records: the segment
+  encoder's plan of steps and its nested reading, the evaluation inputs stored once, the evidence
+  channel stored at photo load, the literature ladder in the web, the lexicon bank's cut pilot by length
+  and its replan, the evaluator's single parse of a window's pivot ontology and single read of a
+  prediction file, and an operating point reading's single read of each grid file. It retires the
+  spellings the plan of steps replaces, PLAN_MINUTES, plan_minutes and --plan-minutes, and the pilot's
+  placement by shard number, spread, which those pull requests leave unused.
 concepts:
 - id: go_term
   status: candidate
@@ -67,6 +75,9 @@ concepts:
     names:
     - término
     - term
+  - where: "PROTEA #1344, the ladder in the web, accepted label of the weight kind term_text_vectors (one vector per GO term, from the text of its name and definition)"
+    names:
+    - 'GO term text vectors'
   naming_conflict: >-
     No conflict in the code; the closure reserves the word for this use and avoids it in criteria and
     texts.
@@ -167,6 +178,23 @@ concepts:
   - where: laboratory
     names:
     - marco de 211
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted code name of protea.core.evaluation, the rule that gives a window's pivot"
+    names:
+    - 'pivot_snapshot_id_of'
+  - where: "PROTEA #1348, one parse and one read per evaluation, accepted code name of the window's pivot ontology as the evaluator parses it, once per inputs"
+    names:
+    - 'EvaluatorInputs.ontology'
+  - where: "cafaeval-protea #29, one parse and one read for several calls, accepted public names of the evaluator's parse of the pivot ontology"
+    names:
+    - 'parse_ontology'
+    - 'ParsedOntology'
+    - 'ParsedOntology.obo_file'
+    - 'ParsedOntology.ia'
+    - 'ParsedOntology.no_orphans'
+    - 'ParsedOntology.graphs'
+    - 'ParsedOntology.parsed_from'
+    - 'ParsedOntology.graphs_for_call'
+    - 'cafa_eval(ontology=)'
   naming_conflict: Snapshot also names annotation sets and exports; the laboratory calls the pivot a frame.
 - id: annotation_set
   status: candidate
@@ -245,6 +273,96 @@ concepts:
   - where: production
     names:
     - tres filas 211->227 valid
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted store prefix of the inputs a window's results share"
+    names:
+    - 'eval_inputs/<sha256>'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted fields of a result's record"
+    names:
+    - 'results.artifacts.shared_inputs'
+    - 'results.artifacts.rebuilt_on_demand'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted fields of the run_cafa_evaluation.artifacts_uploaded event"
+    names:
+    - 'shared_inputs'
+    - 'shared_inputs_written'
+    - 'rebuilt_on_demand'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted answer of the zip and single-file routes to a rebuilt file whose sha256 differs"
+    names:
+    - '409'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted script that deletes the copies a result stored of its inputs"
+    names:
+    - 'scripts/delete_rebuildable_evaluation_inputs.py'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted options of the deletion script"
+    names:
+    - '--dry-run'
+    - '--delete'
+    - '--evaluation-set'
+    - '--limit'
+    - '--record'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted decisions of the deletion script"
+    names:
+    - 'delete'
+    - 'deleted'
+    - 'keep'
+    - 'gone'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted summary keys of the deletion script"
+    names:
+    - 'bytes_it_would_free'
+    - 'bytes_freed'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted modules"
+    names:
+    - 'protea/core/operations/_evaluation_inputs.py'
+    - 'protea/core/operations/_evaluation_input_rebuild.py'
+    - 'protea/services/_evaluation_artifact_files.py'
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted code names"
+    names:
+    - 'store_evaluation_files'
+    - 'StoredEvaluationFiles'
+    - 'recorded_files'
+    - 'RecordedFile'
+    - 'shared_input_key'
+    - 'EvaluationFileUnavailable'
+    - 'RebuiltFileDiffers'
+    - 'RebuildSources'
+    - 'materialise_recorded_file'
+    - 'rebuild_recorded_file'
+    - 'stored_key_of'
+    - 'ServedFile'
+    - 'write_evaluation_artifacts_zip'
+    - 'locate_evaluation_artifact'
+    - 'iter_served_file'
+    - 'iter_file_then_remove'
+    - 'get_eval_result_with_files'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's name of a window"
+    names:
+    - '{from} -> {to}, {use}, {population}'
+  - where: "PROTEA #1344, the ladder in the web, accepted field of a window the API now serves"
+    names:
+    - 'description'
+  - where: "PROTEA #1344, the ladder in the web, accepted route of one result's record"
+    names:
+    - 'GET /v1/annotations/evaluation-sets/{eval_id}/results/{result_id}'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words of the results table"
+    names:
+    - 'result'
+    - 'open the record'
+    - 'close the record'
+  - where: "PROTEA #1344, the ladder in the web, accepted receipt's words for the window a September campaign declared on its job"
+    names:
+    - 'window W'
+  - where: "PROTEA #1344, the ladder in the web, accepted web code names of a window's name"
+    names:
+    - 'lib/windowLabel.ts'
+    - 'windowLabelParts'
+    - 'lib/useWindowName.ts'
+  - where: "PROTEA #1348, one parse and one read per evaluation, accepted parameter of invoke_cafaeval and evaluate_setting"
+    names:
+    - 'prediction_columns'
+  - where: "cafaeval-protea #29, one parse and one read for several calls, accepted public names of a prediction file read once"
+    names:
+    - 'read_prediction_columns'
+    - 'PredictionColumns'
+    - 'cafa_eval(prediction_columns=)'
+    - 'pred_parser(prediction_columns=)'
   naming_conflict: Stored as evaluation_set and read as window; 211->227 names four records.
 - id: window_role
   status: candidate
@@ -282,6 +400,15 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted code names
     names:
     - 'SELECTION_WINDOW_ROLE'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words for a window's use"
+    names:
+    - 'fitting'
+    - 'selection'
+    - 'held-out test'
+    - 'no role declared'
+  - where: "PROTEA #1344, the ladder in the web, accepted web code name of a window's use"
+    names:
+    - 'windowUse'
   deprecated_names:
   - 'SELECTION_ROLE'
   - 'test_spent'
@@ -446,6 +573,10 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted spellings
     names:
     - '<category>:<CAFA aspect>'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words for a cell's size, and for its weighted coverage and weighted size once a result's record is open"
+    names:
+    - 'n'
+    - 'cov ..., n_w ...'
   naming_conflict: Cell, panel and setting name the same thing; panel is also the validation page.
 - id: information_accretion_table
   status: candidate
@@ -545,6 +676,29 @@ concepts:
   - where: PROTEA third batch, accepted API fields
     names:
     - 'evidence_channels'
+  - where: "PROTEA #1343, the evidence channel stored at photo load, accepted column"
+    names:
+    - 'protein_go_annotation.evidence_channel'
+  - where: "PROTEA #1343, the evidence channel stored at photo load, accepted check and index"
+    names:
+    - 'ck_pga_evidence_channel'
+    - 'ix_pga_set_evidence_channel'
+  - where: "PROTEA #1343, the evidence channel stored at photo load, accepted result and event key of load_cut_photo and load_goa_annotations"
+    names:
+    - 'rows_given_a_channel'
+  - where: "PROTEA #1343, the evidence channel stored at photo load, accepted job event"
+    names:
+    - 'load_cut_photo.channels'
+  - where: "PROTEA #1343, the evidence channel stored at photo load, accepted temporary table, dropped at the end of the statements"
+    names:
+    - 'photo_electronic_keys'
+  - where: "PROTEA #1343, the evidence channel stored at photo load, accepted code names"
+    names:
+    - 'STORE_CHANNELS'
+    - 'store_channels'
+    - 'RAISE_WORK_MEM'
+    - 'ANNOTATION_CHANNEL_CHECK'
+    - 'CHANNEL_NAMES'
   naming_conflict: >-
     In the notes a channel is an embedding dimension; absent from the user interface and the glossary.
 - id: target_population
@@ -579,6 +733,10 @@ concepts:
     names:
     - window_sample
     - target_query_set_id
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words for a window's population"
+    names:
+    - 'toy sample of N targets'
+    - 'N targets'
   naming_conflict: Seven names; the exam populations of the laboratory are another concept.
 - id: donor_set
   status: candidate
@@ -680,10 +838,91 @@ concepts:
     names:
     - 'protea.core.lexicon_bank.build.pilot_pass'
     - 'project'
-    - 'spread'
     - 'PILOT_SLICE_RESIDUES'
     - 'protea.core.embedding_bank.build.write_population'
     - 'protea.core.embedding_bank.build.write_bank_manifest'
+  - where: "PROTEA #1346, the cut pilot by length, accepted mode of lexicon_bank.sh and of protea.core.lexicon_bank.build, with its positional argument and its options"
+    names:
+    - 'replan'
+    - 'PLAN_JSON'
+    - '--plan'
+    - '--job-minutes'
+  - where: "PROTEA #1346, the cut pilot by length, accepted option of the pilot"
+    names:
+    - '--stop-after'
+  - where: "PROTEA #1346, the cut pilot by length, accepted files, and the line of one range in a ranges file"
+    names:
+    - 'lexicon/<name>/replan-<run>.json'
+    - 'lexicon/<name>/ranges-<run>.txt'
+    - 'FIRST LAST MINUTES'
+  - where: "PROTEA #1346, the cut pilot by length, accepted keys of the pilot's record"
+    names:
+    - 'placement'
+    - 'placement.slices'
+    - 'placement.rules'
+    - 'measured[].placement'
+    - 'measured[].placement.rule'
+    - 'measured[].placement.target_length'
+    - 'measured[].placement.stretch'
+    - 'measured[].placement.stretch_projected_seconds'
+    - 'measured[].placement.interpolated_residues_per_second'
+    - 'stopped_for_time'
+    - 'ranges_file'
+    - 'ranges_file.file'
+    - 'ranges_file.sha256'
+    - 'ranges_file.ranges'
+  - where: "PROTEA #1346, the cut pilot by length, accepted rules of a slice's placement"
+    names:
+    - 'first shard'
+    - 'last shard'
+    - 'log-length grid'
+    - 'largest projected stretch'
+    - 'every shard'
+  - where: "PROTEA #1346, the cut pilot by length, accepted keys of the replan's record"
+    names:
+    - 'plan'
+    - 'plan.file'
+    - 'plan.sha256'
+    - 'plan.pass'
+    - 'plan.run_id'
+    - 'shards_written'
+    - 'shards_left'
+    - 'written_hours'
+    - 'plan_ranges'
+    - 'plan_ranges[].first'
+    - 'plan_ranges[].last'
+    - 'plan_ranges[].minutes'
+    - 'plan_ranges[].shards'
+    - 'plan_ranges[].written'
+    - 'plan_ranges[].actual_seconds'
+    - 'plan_ranges[].projected_seconds'
+    - 'plan_ranges[].actual_over_projected'
+    - 'plan_ranges[].runs'
+    - 'plan_actual_over_projected'
+    - 'rate_points'
+    - 'rate_points.slices'
+    - 'rate_points.shards'
+    - 'projection'
+    - 'measured'
+    - 'ranges_file'
+  - where: "PROTEA #1346, the cut pilot by length, accepted module and its code names"
+    names:
+    - 'protea.core.lexicon_bank.plan'
+    - 'place_slices'
+    - 'grid_slices'
+    - 'refinement_slice'
+    - 'rate_curve'
+    - 'group_ranges'
+    - 'compare_ranges'
+    - 'replan'
+    - 'ranges_text'
+    - 'mean_length'
+    - 'SLOWEST_MARGIN'
+  - where: "PROTEA #1346, the cut pilot by length, accepted code name of protea.core.lexicon_bank.build"
+    names:
+    - 'replan_pass'
+  deprecated_names:
+  - 'spread'
   naming_conflict: Bank names representations, donor sets and trial batches.
 - id: stratum
   status: candidate
@@ -742,6 +981,16 @@ concepts:
   - where: PROTEA third batch, accepted store layout
     names:
     - 'method-evidence/<method>/<window>/<sha256>.parquet'
+  - where: "PROTEA #1344, the ladder in the web, accepted field names of a method's receipt"
+    names:
+    - 'method'
+    - 'family'
+    - 'instance'
+    - 'runtime'
+    - 'explains'
+  - where: "PROTEA #1344, the ladder in the web, accepted web code name of a prediction set's receipt"
+    names:
+    - 'lib/receipt.ts'
   naming_conflict: The panel uses its own ids; recipe names parameters and the October method.
 - id: method_family
   status: candidate
@@ -773,6 +1022,9 @@ concepts:
     names:
     - PLM family
     - feature families
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words for the family of a rung's method"
+    names:
+    - '{family} family'
   naming_conflict: >-
     The panel shows four families; the user interface calls PLM lines and feature groups families.
 - id: arm
@@ -807,6 +1059,13 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted error codes
     names:
     - 'WindowArmsDiffer'
+  - where: "PROTEA #1344, the ladder in the web, accepted column of the results table"
+    names:
+    - 'arm'
+  - where: "PROTEA #1344, the ladder in the web, accepted web code names of an arm's name"
+    names:
+    - 'ARM_SEPARATOR'
+    - 'donorFactors'
   naming_conflict: Arm names a configuration, a method and a family.
 - id: source
   status: candidate
@@ -863,6 +1122,9 @@ concepts:
   - where: Sphinx
     names:
     - una mención
+  - where: "PROTEA #1344, the ladder in the web, accepted label of the weight kind lexicon"
+    names:
+    - 'Segmental lexicon'
   naming_conflict: Spanish words inside shared identifiers; absent from the docs and the glossary.
 - id: segment_family
   status: candidate
@@ -945,6 +1207,9 @@ concepts:
     - 'recall_within_rank'
     - 'recall_at_the_floor'
     - 'recall_past_rank'
+  - where: "PROTEA #1344, the ladder in the web, accepted label of the weight kind count_map"
+    names:
+    - 'Count map'
   naming_conflict: The panel names it after its units; the docs are silent; its ADRs are unmerged.
   ladder_order: 160
   ladder_position: 12a
@@ -1043,6 +1308,10 @@ concepts:
   - where: laboratory
     names:
     - f_micro_w
+  - where: "PROTEA #1339, evaluation inputs stored once, accepted options of scripts/bootstrap_fmax_ci.py, which reads a result's files through the API"
+    names:
+    - '--api'
+    - '--evaluation-set-id'
   naming_conflict: Weighted Fmax names two measures; the headline of the panel differs from the platform's.
 - id: exploration
   status: candidate
@@ -1164,6 +1433,9 @@ concepts:
   - where: literature ladder driver, stage S9, accepted record file
     names:
     - 'records/S9-count-map-recall.json'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words for a comparison's stack version"
+    names:
+    - 'stack version N'
 - id: rung
   status: accepted
   label_en: rung
@@ -1176,6 +1448,13 @@ concepts:
     One step of the literature ladder: a method, with its literal variants and its recipe variant,
     produced on every window and compared with the rung below it. The rungs run from 0, GO term
     frequency, to 12, the platform's own representations.
+  current_names:
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words for a comparison's rung"
+    names:
+    - 'Rung {position}, {name}'
+  - where: "PROTEA #1344, the ladder in the web, accepted web code name of the chip that leads a comparison's row with its rung"
+    names:
+    - 'LadderDeclarationChip'
 - id: literal_variant
   status: accepted
   label_en: literal variant
@@ -1446,6 +1725,12 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted error codes
     names:
     - 'DeclaredThresholdUnreadable'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's line of a comparison read at declared thresholds"
+    names:
+    - 'Read at declared thresholds: the arm''s from ..., the baseline''s from ...'
+  - where: "PROTEA #1344, the ladder in the web, accepted label of the weight kind operating_threshold"
+    names:
+    - 'Declared threshold'
   deprecated_names:
   - 'pinned_weights'
 - id: transport_diagnostic
@@ -1500,6 +1785,10 @@ concepts:
     - 'ladder-toy-reading-count-map-families-permissive-lexico-93k'
     - 'ladder-toy-reading-ankh-base-level-1-truth'
     - 'ladder-toy-reading-ankh-base-ours'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words for a comparison's method axis"
+    names:
+    - 'axis: ...'
+    - 'method held still'
   ladder_order: 70
   ladder_position: '5'
 - id: operating_point_reading
@@ -1524,6 +1813,14 @@ concepts:
     - 't0_category_disagreement'
     - 'strata_uri'
     - 'strata_sha256'
+  - where: "PROTEA #1350, each grid file read once, accepted code name of the reading's grid reads"
+    names:
+    - '_operating_point_reads.load_sides'
+  - where: "PROTEA #1350, each grid file read once, accepted code names of _paired_panels_artifact, the three steps of load_setting_grid"
+    names:
+    - 'grid_columns'
+    - 'grid_columns_checked'
+    - 'setting_grid_from_table'
 - id: simultaneous_intervals
   status: accepted
   label_en: simultaneous intervals
@@ -1549,6 +1846,14 @@ concepts:
   - where: PROTEA comparison of a flat arm, accepted key of the compare_paired_panels result and of its grid event
     names:
     - 'flat_grid'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's lines of a comparison's intervals, simultaneous over the nine cells or read cell by cell"
+    names:
+    - 'Intervals: joint X % over the N cells (per-cell level Y %), percentile.'
+    - 'Intervals: X % BCa, each cell read alone.'
+  - where: "PROTEA #1344, the ladder in the web, accepted web code names of a comparison's interval family"
+    names:
+    - 'intervalFamily'
+    - 'intervalFamilyText'
 - id: adoption_rule
   status: accepted
   label_en: adoption rule
@@ -1575,6 +1880,27 @@ concepts:
     - below_effect
   - where: PROTEA calibration and identity gate, accepted code names
     names:
+    - 'ADOPTION_ROLES'
+  - where: "PROTEA #1344, the ladder in the web, accepted visitor's words for the eleven roles of a comparison (COMPARISON_ROLES)"
+    names:
+    - 'against the reference'
+    - 'against the secondary reference'
+    - 'axis'
+    - 'choice confirmation'
+    - 'sub-source calibration'
+    - 'comparator'
+    - 'against the previous stack version'
+    - 'coverage guarantee cost'
+    - 'axis check'
+    - 'diagnostic'
+    - 'reported only'
+  - where: "PROTEA #1344, the ladder in the web, accepted tooltips of a comparison's role, for a role in ADOPTION_ROLES and for any other"
+    names:
+    - 'can adopt its arm when its verdict resolves in the arm''s favour'
+    - 'decides nothing: it is read and reported'
+  - where: "PROTEA #1344, the ladder in the web, accepted web copies of the roles"
+    names:
+    - 'COMPARISON_ROLES'
     - 'ADOPTION_ROLES'
   deprecated_names:
   - 'SELECTION_READ_ROLES'
@@ -1790,6 +2116,9 @@ concepts:
     names:
     - 'CalibrationRefused'
     - 'LeakageRefusal'
+  - where: "PROTEA #1344, the ladder in the web, accepted label of the weight kind regime_calibration"
+    names:
+    - 'Regime calibration'
   deprecated_names:
   - 'parity_check'
   - 'fit_windows'
@@ -1935,6 +2264,9 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted method codes
     names:
     - 'calibrated-maximum-<12 hex of the content digest>'
+  - where: "PROTEA #1344, the ladder in the web, accepted label of the weight kind calibrated_maximum"
+    names:
+    - 'Calibrated maximum'
   deprecated_names:
   - 'recipe.sources'
   - 'no_runner_up'
@@ -2619,6 +2951,26 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted code names
     names:
     - 'calibration_stratum.NEAREST_NEIGHBOUR'
+  - where: "PROTEA #1344, the ladder in the web, accepted heading of the annotate page's block on the nearest neighbour search its tool runs, and the block's five lines"
+    names:
+    - 'What this tool runs'
+    - 'Embeddings computed with <model>.'
+    - 'Neighbours: the <depth> nearest annotated proteins of each sequence in that space, with no distance cut; a sequence the store already holds is its own nearest neighbour.'
+    - 'Donors: every annotation of <source> release <release>, published <date>, the newest the store holds.'
+    - 'The predictions of a run open with its receipt, which records the model, the depth, the donors and the release they were read with.'
+    - 'No score is shown for this tool: none of its runs has been read under the literature ladder''s protocol.'
+  - where: "PROTEA #1344, the ladder in the web, accepted route of the annotate tool's configuration and its fields"
+    names:
+    - 'GET /v1/annotate/configuration'
+    - 'embedding_config'
+    - 'default_model_name'
+    - 'depth'
+    - 'self_excluded'
+    - 'distance_threshold'
+    - 'donors'
+  - where: "PROTEA #1344, the ladder in the web, accepted web code name of the block"
+    names:
+    - 'WhatTheToolRuns'
   deprecated_names:
   - 'NEIGHBOUR_KIND'
   ladder_order: 50
@@ -2744,7 +3096,6 @@ concepts:
     - 'pool'
     - 'held_out'
     - 'plan'
-    - 'plan_minutes'
     - 'tokens_per_batch'
     - 'tokens_per_step'
     - 'weight_decay'
@@ -2808,7 +3159,6 @@ concepts:
   - where: PROTEA third batch, accepted keys of state.pt
     names:
     - 'identity'
-    - 'plan_minutes'
     - 'seed'
     - 'corpus'
     - 'corpus_sha256'
@@ -2818,7 +3168,6 @@ concepts:
   - where: PROTEA third batch, accepted arguments of own_encoder_bank.sh
     names:
     - 'CORPUS'
-    - 'PLAN_MINUTES'
     - 'WALL_MINUTES'
     - 'INITIAL_ENCODER_DIR'
   - where: PROTEA third batch, accepted training flags
@@ -2969,6 +3318,101 @@ concepts:
     - 'fscratch/protea-emb/own-encoder/pretrained-uniref50'
     - 'fscratch/protea-emb/own-encoder/fine-tuned-211'
     - 'fscratch/protea-emb/own-encoder/members-160-211.txt'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted argument of own_encoder_bank.sh's train and sample modes"
+    names:
+    - 'PLAN_STEPS'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted placeholders of the runbook"
+    names:
+    - 'PILOT_STEPS'
+    - 'TRAINING_MINUTES'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted training flags"
+    names:
+    - '--plan-steps'
+    - '--draw-workers'
+    - '--profile-steps'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted training record keys"
+    names:
+    - 'plan.plan_steps'
+    - 'progress.steps_per_minute'
+    - 'jobs[].draw_wait_seconds'
+    - 'jobs[].draw_workers'
+    - 'host_peak_gb'
+    - 'profile'
+    - 'profile.steps'
+    - 'profile.first_step'
+    - 'profile.wall_ms_per_step'
+    - 'profile.card_ms_per_step'
+    - 'profile.table'
+    - 'profile.trace'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted files of a measured job's profile"
+    names:
+    - 'profile-table.txt'
+    - 'profile-trace.json.gz'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted key of the start line of metrics.jsonl"
+    names:
+    - 'plan_steps'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted keys of state.pt"
+    names:
+    - 'plan_steps'
+    - 'identity.plan'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted module"
+    names:
+    - 'protea.core.own_encoder.steps'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted code names of protea.core.own_encoder.steps"
+    names:
+    - 'DrawnStep'
+    - 'StepDraws'
+    - 'drawn_steps'
+    - 'step_schedule'
+    - 'update'
+    - 'on_card'
+    - 'adamw'
+    - 'stop_at_sigterm'
+    - 'profiled'
+    - 'DRAW_WORKERS'
+    - 'DRAWS_AHEAD'
+    - 'PROFILE_AFTER'
+    - 'PROFILE_TABLE'
+    - 'PROFILE_TRACE'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted code names of the model and the training"
+    names:
+    - 'model.collate_arrays'
+    - 'train.CADENCES'
+    - 'TrainRun.plan_steps'
+    - 'TrainRun.draw_workers'
+    - 'TrainRun.profile_steps'
+  - where: "PROTEA #1340, the segment encoder's plan of steps, accepted key of the port check's record"
+    names:
+    - 'draw.trainer_step_identical'
+  - where: "PROTEA #1351, the nested reading, accepted training flag and its field"
+    names:
+    - '--parent-bank'
+    - 'TrainRun.parent_bank'
+  - where: "PROTEA #1351, the nested reading, accepted argument of own_encoder_bank.sh's train and sample modes, after INITIAL_ENCODER_DIR"
+    names:
+    - 'PARENT_BANK_DIR'
+  - where: "PROTEA #1351, the nested reading, accepted word of INITIAL_ENCODER_DIR for no pretrained start when a PARENT_BANK_DIR follows"
+    names:
+    - 'none'
+  - where: "PROTEA #1351, the nested reading, accepted keys of own-encoder.json, copied into bank-<config>.json"
+    names:
+    - 'uniref50.parent_cut'
+    - 'uniref50.parent_cut.folder'
+    - 'uniref50.parent_cut.bank_manifest_sha256'
+    - 'uniref50.parent_cut.prepare_sha256'
+    - 'uniref50.parent_cut.sequences'
+  - where: "PROTEA #1351, the nested reading, accepted runbook names of the nested sample's folder and of the two 20 % encoders"
+    names:
+    - 'NESTED'
+    - 'pretrained-nested-10724771-lexico-93k'
+    - 'pretrained-nested-10724771-lexico-final'
+  - where: "PROTEA #1351, the nested reading, accepted code names"
+    names:
+    - 'corpus.uniref50_sample'
+    - 'corpus.population_md5s'
+    - 'corpus.SAMPLE_FILES'
+    - 'uniref50.NESTED_KEYS'
+    - 'uniref50.missing_accessions'
   deprecated_names:
   - '--archive-md5'
   - '<dir>.stream-md5'
@@ -2977,6 +3421,9 @@ concepts:
   - 'uniref50.extract'
   - 'segments_read'
   - 'read_on_their_first_segments'
+  - '--plan-minutes'
+  - 'PLAN_MINUTES'
+  - 'plan_minutes'
   ladder_order: 170
   ladder_position: 12b
   method_family: world-model
