@@ -705,7 +705,7 @@ Names today: PROTEA, accepted names: interval_family, simultaneous, simultaneous
 
 An annotation source is a data origin (GOA, QuickGO); an evidence source is a component of a family that feeds a combiner.
 
-Names today: ORM: source goa, quickgo; satellite: protea-sources; count map: first source; ADR-D65, unmerged: explainable sources.
+Names today: ORM: source goa, quickgo; satellite: protea-sources; count map: first source; ADR-D65, merged (PROTEA c3107993, status Proposed): explainable sources.
 
 ## source release
 

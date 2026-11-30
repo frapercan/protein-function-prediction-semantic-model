@@ -833,7 +833,7 @@ concepts:
   - where: count map
     names:
     - first source
-  - where: ADR-D65, unmerged
+  - where: ADR-D65, merged (PROTEA c3107993, status Proposed)
     names:
     - explainable sources
   naming_conflict: A data origin and a component of a family share the word.

@@ -113,7 +113,9 @@ Version 0.2.5, under review.
   `held_out_test`, as the author decided the same night for the code, the model and the
   documentation: the role's values and definition say held-out test, and `test_spent` is
   retired on the window role card. The candidate card that grouped the 227->230 test with its
-  stamps and guard boundary is the held-out test window (`held_out_test_window`).
+  stamps and guard boundary is the held-out test window (`held_out_test_window`). Last, the
+  source card no longer calls ADR-D65 unmerged: it merged into PROTEA's develop as c3107993,
+  status Proposed.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
