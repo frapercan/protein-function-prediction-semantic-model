@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.14, under review.
+Version 0.2.15, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -339,6 +339,26 @@ Version 0.2.14, under review.
   namespace `resultProvenance` with the provenance strip's code names; and on the evaluation window,
   the window a result was measured on. The names it removed, `generationBadge` and `EvalGeneration`,
   were never recorded, so none is retired.
+- Version 0.2.15 records the names of PROTEA #1379 to #1388, which the author accepted with their
+  merges on 2026-12-01 and 2026-12-03, on the cards they belong to. On the code revision, the stale job
+  reaper's startup line, which names the revision it loaded (#1379). On the adoption rule and the
+  exploration, the names of an exploration that reads the ladder (#1381): `ADOPTION_RULES`, the verdict
+  `below_effect` with its migration `c92e6c7507f4` and the web's words for the six verdicts, and the
+  receipt's and the report's keys and code. On the count map (#1380), the segment encoder (#1382) and the
+  own-annotation ranker (#1385), their image-run method codes, bundle files, predict paths and exports
+  through the method runtime image, among them `count-map-<units>-<lexicon>-own-graph-container`,
+  `jepa-segments-6ef9e94010ae-211-every-member-recipe-container` and `own-annotation-ranker-container`.
+  On the own-annotation ranker, rung 9's feature table with its 31 features and four new feature kinds
+  (#1383), its nested fit on the fitting windows with the payload field `candidate_sets` (#1384), the
+  pin role `own-annotation-ranker`, the laboratory parity script, and the two private modules
+  `export_bundle_inputs` was split into when rung 9 joined route step B3. On the segment encoder, the
+  declared variants behind `--variant` (#1387, #1388): `segments-with-residues`,
+  `segments-with-residues-and-spread`, `segments-with-residues-learned-summary`,
+  `segments-with-residues-learned-summary-and-homologous-pairs` and its `-full-weight` continuation,
+  with the retrieval over a protein's several segment vectors and the homologous pairs' sources,
+  flags, arguments, record keys and code. On the hierarchy restoration, its module, and on the method,
+  the test of a rootless container (#1386). A name the model already records keeps its card and is not
+  repeated.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
