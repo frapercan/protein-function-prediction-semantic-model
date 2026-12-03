@@ -8,7 +8,7 @@ description: >-
   components. Its first ring is concept, component and relation; the model itself is a SKOS
   concept scheme. Two words are reserved: ontology names only the Gene Ontology, and term names
   only a GO term.
-version: 0.2.14
+version: 0.2.15
 prefixes:
   linkml: https://w3id.org/linkml/
   skos: http://www.w3.org/2004/02/skos/core#
