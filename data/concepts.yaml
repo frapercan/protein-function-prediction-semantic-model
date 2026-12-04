@@ -4558,13 +4558,12 @@ concepts:
   - where: "ladder design, accepted pin role, window-varying (it joins WINDOW_VARYING_PIN_ROLES in protea/core/operating_point/window_fields.py): the world model's weights, which differ with the cut each window opens at"
     names:
     - 'world-model-weights'
-  - where: "ladder design, accepted keys of the world model's recipe and of the definition its weights record holds: the weight of the latent prediction loss, a choice between 0.25 and 0, which replaces the ladder design's latent_term_weight because the model keeps the word term for GO terms; the twins' tokens in training examples, with its three values (a twin's tokens without the GO terms the example hides, the recommended one; no twin in training; twins kept whole); the neighbour depth, the ladder's declared retrieval depth; the front dropout, the laboratory's channel dropout; and the pretrained models a method reads (Ankh base, and the text encoder when a text source is read), a key the reader's recipe also holds"
+  - where: "ladder design, accepted keys of the world model's recipe and of the definition its weights record holds: the weight of the latent prediction loss, a choice between 0.25 and 0, which replaces the ladder design's latent_term_weight because the model keeps the word term for GO terms; the twins' tokens in training examples, with its three values (a twin's tokens without the GO terms the example hides, the recommended one; no twin in training; twins kept whole); the neighbour depth, the ladder's declared retrieval depth; the front dropout, the laboratory's channel dropout; and the pretrained models a method reads (Ankh base, and the text encoder when a text source is read), a key the reader's recipe also holds; the third value, kept, is a spelling the model already records (a count of the hard-negative mining, PROTEA #1392) and is not repeated"
     names:
     - 'latent_loss_weight'
     - 'twin_tokens_in_training'
     - 'hidden_terms_removed'
     - 'excluded'
-    - 'kept'
     - 'neighbour_depth'
     - 'front_dropout'
     - 'pretrained_exceptions'
