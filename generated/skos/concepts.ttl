@@ -33,6 +33,22 @@ protein_function_prediction:annotation_source a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:annotation_world_model a skos:Concept ;
+    skos:definition "Rung 12c: the laboratory's annotation world model, its holes arm, ported into the platform. A set-attention trunk reads a protein's fronts at a cut (its sequence vector, its visible experimental GO terms as leaves and as a summary, its denied GO terms, its neighbours, and its own non-experimental GO terms as leaves and as a summary) through three aspect queries, and predicts the GO terms a mask hides from its experimental state, decoding through codecs of GO terms and of GO term sets built on the GO term codes, with a latent prediction loss beside the decoding loss. It is retrained at each opening cut on that cut's own state alone, its masks calibrated on the cut's rebuilt past and its stage lengths chosen by nested selection in the shared folds, and it is cross-fitted inside the cut: a target that is a training member is scored by the fold model that excluded its fold, any other target by the full model. Its scores on a window are the world source. It belongs to the world-model family."@en ;
+    skos:hiddenLabel "latent_term_weight" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "Weltmodell der Annotationen"@de,
+        "annotation world model"@en,
+        "modelo del mundo de las anotaciones"@es,
+        "modelo do mundo das anotações"@pt,
+        "注释世界模型"@zh ;
+    protein_function_prediction_schema:external_match "Set Transformer (Lee et al., 2019) over a protein's evidence, trained by masked prediction of its annotation state, with a joint-embedding predictive loss (LeCun, 2022)." ;
+    protein_function_prediction_schema:ladder_order 180 ;
+    protein_function_prediction_schema:ladder_position "12c" ;
+    protein_function_prediction_schema:method_family "world-model" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method" .
+
 protein_function_prediction:arm a skos:Concept ;
     skos:definition "One evaluated configuration within an exploration; never a family nor a method."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -127,6 +143,14 @@ protein_function_prediction:closest_identity a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:closing_comparison a skos:Concept ;
+    skos:definition "The last comparison of the learned combiners, declared before any read: the final copy-refine-generate reader (every extra it adopted, over the latest adopted stack version, its ensemble kept by the seed stopping rule) against the recipe's final arm without the reader (the calibrated maximum of that stack version, or the trees over the sources over it when they were adopted), compared directly, under the adoption rule. A verdict for the reader makes it the recipe's final arm; otherwise that arm stays. Only the coverage guarantee's own comparison comes after it."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "closing comparison"@en,
+        "comparación de cierre"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "activity" .
+
 protein_function_prediction:code_revision a skos:Concept ;
     skos:definition "The revision of the code a record was produced under, which every record stamps."@en ;
     skos:hiddenLabel "revision stamp" ;
@@ -152,6 +176,21 @@ protein_function_prediction:confirmation_comparison a skos:Concept ;
         "comparación de confirmación"@es ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "activity" .
+
+protein_function_prediction:copy_refine_generate_reader a skos:Concept ;
+    skos:definition "Rung 11b, the second of the ladder's two learned combiners: a small pointer-generator network that scores each candidate (protein, GO term) of the trees' rows from the evidence records behind them, read as evidence tokens. A copy pool and a refine pool, each a learned log-sum-exp over the tokens linked to the candidate, and the generator's score, the multilayer perceptron of the supervised head (rung 10), feed an output network; its loss and output structure are a declared definition picked on the fitting windows. It is fitted on the fitting windows, its epochs chosen by nested selection in the shared folds and its ensemble kept by the seed stopping rule, and read through the same per-cell calibration as the trees. It is compared with the trees over the sources on the same information, and each further input is a declared comparison of its own. It belongs to the world-model family."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "Leser mit Kopieren, Verfeinern und Erzeugen"@de,
+        "copy-refine-generate reader"@en,
+        "lector de copia, refinamiento y generación"@es,
+        "leitor de cópia, refinamento e geração"@pt,
+        "复制-精炼-生成读取器"@zh ;
+    protein_function_prediction_schema:external_match "Pointer-generator networks (See, Liu and Manning, 2017, Get To The Point: Summarization with Pointer-Generator Networks): copying from the input beside generating." ;
+    protein_function_prediction_schema:ladder_order 150 ;
+    protein_function_prediction_schema:ladder_position "11b" ;
+    protein_function_prediction_schema:method_family "world-model" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:count_map a skos:Concept ;
     skos:definition "Per aspect, counts of GO terms per unit at t0, p = (K + m pi) / (N + m), read for the targets with a witness."@en ;
@@ -286,6 +325,14 @@ protein_function_prediction:evidence_channel a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:evidence_tokens a skos:Concept ;
+    skos:definition "The evidence records behind a window's candidate rows, one token per record: each donor annotation behind a neighbour row, each homology hit and each of the protein's own non-experimental rows at t0, with its GO term and its evidence channel. A token is linked to a candidate when the candidate is its GO term or one of its ancestors under the window's t0 graph, the closure the source scores already carry. The declared extras add files of their own (the known state, donor detail, pair alignments, the own non-experimental summary, the world source, the expanded rows). Every file carries its class, same_as_trees or an extra's, and a reader configuration reads only its own classes. The export for a fitting window writes labels only for the expanded rows; the export for the read window never reads the truth."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "evidence tokens"@en,
+        "tokens de evidencia"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:experimental_evidence_codes a skos:Concept ;
     skos:definition "The GO evidence codes that count as experimental: evidence_codes.EXPERIMENTAL (13), cited and never retyped."@en ;
     skos:hiddenLabel "EXPERIMENTAL_EVIDENCE",
@@ -307,6 +354,23 @@ protein_function_prediction:exploration a skos:Concept ;
     protein_function_prediction_schema:external_match "W3C PROV-O: prov:Activity" ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "activity" .
+
+protein_function_prediction:extra_information_comparison a skos:Concept ;
+    skos:definition "A declared comparison that gives the copy-refine-generate reader one more input, an extra (the known-state links, the GO term-code links, the own non-experimental summary, donor detail, pair alignments, donors to the retrieval depth, the world source or candidate expansion), against the same reader with every extra adopted before it: one extra at a time and in that order, compared through their readings, with two paired seeds per arm, read once on the selection window."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "extra-information comparison"@en,
+        "comparación con información adicional"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "activity" .
+
+protein_function_prediction:feature_coverage_parity_rule a skos:Concept ;
+    skos:definition "The check, before any fit reads an input (a world-model front, a kind of evidence token, an extra, or a field inside one), that the read window presents it as the fitting windows did, per t0 category and aspect over every target of a window: its presence share, flagged when it lies below the lowest fitting share or above the highest by more than the binomial bound; each category's share of a categorical field, checked the same way; and a numeric field's Kolmogorov-Smirnov distance to the pool of the fitting windows, flagged when it exceeds the largest leave-one-window-out distance by more than the two-sample bound. The level is the protocol's 5 %, Bonferroni-split over the checks of a table. A flag pauses the stage until a fix, a declared change of the input or the author's acceptance resolves it; an apply's table is keyed by the t0 category only and never reads the truth."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "feature coverage parity rule"@en,
+        "regla de paridad de cobertura de características"@es ;
+    protein_function_prediction_schema:external_match "Checks of covariate shift: binomial and two-sample Kolmogorov-Smirnov bounds under a Bonferroni correction." ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:file_stage a skos:Concept ;
     skos:definition "A step of the platform that runs away from the server, on files only and with no database: it checks the digests of what it reads, records the digests of what it writes, and prints its success line only when every step succeeded. Every cluster job runs one: the measure and the build of a cut photo, the homology table of a cut, its self scores and the homology diagnostics of the toy windows, the banks, and the training and the vectors of the segment encoder, with the UniRef50 sample it is pretrained on."@en ;
@@ -517,7 +581,7 @@ protein_function_prediction:method a skos:Concept ;
     protein_function_prediction_schema:top_category "component" .
 
 protein_function_prediction:method_family a skos:Concept ;
-    skos:definition "One of three: explainable-units, embedding-reranker or world-model (ADR-D60); baselines carry their family. A method that combines families belongs to the family of its own kind (the author, 2026-11-28): the reranker over sources, a set of trees, to embedding-reranker; the set-attention reader to world-model."@en ;
+    skos:definition "One of three: explainable-units, embedding-reranker or world-model (ADR-D60); baselines carry their family. A method that combines families belongs to the family of its own kind (the author, 2026-11-28): the reranker over sources, a set of trees, to embedding-reranker; the copy-refine-generate reader to world-model."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "method family"@en,
         "familia de métodos"@es ;
@@ -713,6 +777,14 @@ protein_function_prediction:reading_of_an_arm a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
 
+protein_function_prediction:rebuilt_past_of_a_cut a skos:Concept ;
+    skos:definition "The earlier experimental state of a cut, rebuilt from its own photo: the cut's experimental rows (no NOT rows, under the t0 rules) whose annotation date is at or before the cut's publication date minus one declared span, the same span at every cut and instance, closed under the cut's graph; a row without a date counts as earlier and is counted. Its pseudo-gains, the cut's closed state minus it per protein and aspect, calibrate the annotation world model's masks (the mask-type shares, the partial-knowledge size rate, the anchors' gap table and the gain pool), so every cut, the first included, is calibrated alike from its own photo alone. The rebuild is checked against the real gains between two photos before any world model trains."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "rebuilt past of a cut"@en,
+        "pasado reconstruido de un corte"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:recipe a skos:Concept ;
     skos:definition "The method the ladder assembles: the declared choice of every rung (donor pool breadth, channels, search space, depth and scoring, homology rule, calibration and combination). A toy runs one recipe fixed in advance; the full run makes each choice on the fitting windows and confirms it on the selection window. A refit at a later cut keeps the frozen recipe's rules, not its numbers."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -764,7 +836,7 @@ protein_function_prediction:regime_calibration a skos:Concept ;
     protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:reranker_over_sources a skos:Concept ;
-    skos:definition "Rung 11, the platform's reranker read last: gradient-boosted trees that rank each candidate (protein, GO term) from features over the stored sources' readings, fitted nested on the fitting windows. It belongs to the embedding-reranker family."@en ;
+    skos:definition "Rung 11a, the first of the ladder's two learned combiners: gradient-boosted trees that rank each candidate (protein, GO term) from features over the stored sources' readings, fitted nested on the fitting windows. It belongs to the embedding-reranker family."@en ;
     skos:hiddenLabel "_LAFA_TYPED_FEATURE_COLS",
         "_LAFA_TYPED_FEATURE_KEYS",
         "_apply_lafa_score_features",
@@ -802,6 +874,14 @@ protein_function_prediction:rung a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
 
+protein_function_prediction:same_information_comparison a skos:Concept ;
+    skos:definition "The comparison of the copy-refine-generate reader with the trees over the sources on the same information: the same fitting windows, rows, labels, groups, folds and columns, both selected nested and read through the same per-cell calibration, the reader also reading the records behind those columns as evidence tokens of the class same_as_trees, a superset in representation and the same in information. It is tested: the trees' own aggregation recomputes every record-derived column from those tokens, equal row by row, and a column it cannot reproduce gets its missing records added or leaves the reader's inputs, recorded before the reader trains. It answers whether the mechanism matters, and its verdict adopts nothing."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "same-information comparison"@en,
+        "comparación con la misma información"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "activity" .
+
 protein_function_prediction:search_space_transform a skos:Concept ;
     skos:definition "A label-free map applied to a bank's vectors and to the queries before the cosine search, built from the space statistics of the bank at the cut. The literal variant removes a fixed count of directions, floor(d / 100), and is never adopted."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -814,6 +894,15 @@ protein_function_prediction:search_space_transform a skos:Concept ;
     protein_function_prediction_schema:ladder_order 80 ;
     protein_function_prediction_schema:ladder_position "6" ;
     protein_function_prediction_schema:method_family "embedding-reranker" ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method" .
+
+protein_function_prediction:seed_stopping_rule a skos:Concept ;
+    skos:definition "How many seeds the ensemble of a fitted network keeps, for the copy-refine-generate reader and the annotation world model: seeds are added in doublings (1, 2, 4, 8 and on), each doubling run as its own jobs after the previous one is read, and the smallest size whose doubling moves no cell of the fitting-window image by 0.001 or more is kept, 0.001 being the intervals' Monte Carlo tolerance. It is a stopping rule, not a choice among candidates: it has no cap, and above eight seeds the work pauses for the author's word, a budget checkpoint. The kept size reaches method identity through the weights record and the recipe."@en ;
+    skos:hiddenLabel "seed_stability" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "seed stopping rule"@en,
+        "regla de parada de semillas"@es ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
 
@@ -956,6 +1045,25 @@ protein_function_prediction:target_population a skos:Concept ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "target population"@en,
         "población objetivo"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:term_code_signal_subspace a skos:Concept ;
+    skos:definition "The subspace one source's GO term codes are reduced to, per snapshot and without labels: the eigen-directions of the codes' covariance whose eigenvalue stands above the Ledoit-Wolf shrinkage target, the shrinkage intensity times the mean eigenvalue, so the dominant directions are kept together with every other direction above that floor. The codes are centred, projected onto it, whitened with the shrunk eigenvalues and scaled to unit length, so every kept direction ends near unit variance and none dominates a cosine; the kept dimension and the variance shares are recorded with the codes."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "GO term-code signal subspace"@en,
+        "subespacio de señal de los códigos de términos GO"@es ;
+    protein_function_prediction_schema:external_match "Ledoit-Wolf shrinkage of a covariance (Ledoit and Wolf, 2004) and whitening by principal components." ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method" .
+
+protein_function_prediction:term_codes a skos:Concept ;
+    skos:definition "One vector per live GO term of an ontology snapshot, learned without labels from one source: the relations of the Gene Ontology release the snapshot was taken from (the reference, a rewrite of anc2vec over the ancestors across aspects), their typed relational profile (positive pointwise mutual information reduced by a truncated singular value decomposition), or the text of each GO term's name and definition through an admitted text encoder. Each source's codes are reduced to their signal subspace and whitened, one weights row per opening-cut snapshot and source. The annotation world model reads one source or two, a declared choice; the reader's links read the raw codes of the relations."@en ;
+    skos:hiddenLabel "term_code_channel" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "GO term codes"@en,
+        "códigos de términos GO"@es ;
+    protein_function_prediction_schema:external_match "anc2vec (Edera, Milone and Stegmayer, Briefings in Bioinformatics, 2022) for the relations; text embeddings of the names and definitions of GO terms." ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
@@ -1110,12 +1218,21 @@ protein_function_prediction:world_model a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method_family" .
 
+protein_function_prediction:world_source a skos:Concept ;
+    skos:definition "The prediction set the annotation world model writes on a window, from the model of the window's opening cut: every live GO term of the cut's graph scored in each aspect for each target by the cross-fitting rule, restored and written at the grid floor. Rungs 7 and 8 read it as one sub-source in stack version 4, the copy-refine-generate reader as a declared extra, and the trees over the sources as three columns once a contracts release carries them."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "world source"@en,
+        "fuente del modelo del mundo"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
     dcterms:hasVersion "0.2.15" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
         protein_function_prediction:annotation_source,
+        protein_function_prediction:annotation_world_model,
         protein_function_prediction:arm,
         protein_function_prediction:aspect,
         protein_function_prediction:band,
@@ -1124,9 +1241,11 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:calibration_stratum,
         protein_function_prediction:cell,
         protein_function_prediction:closest_identity,
+        protein_function_prediction:closing_comparison,
         protein_function_prediction:code_revision,
         protein_function_prediction:component,
         protein_function_prediction:confirmation_comparison,
+        protein_function_prediction:copy_refine_generate_reader,
         protein_function_prediction:count_map,
         protein_function_prediction:coverage_guarantee,
         protein_function_prediction:cross_fitting,
@@ -1141,8 +1260,11 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:embedding_configuration,
         protein_function_prediction:evaluation_window,
         protein_function_prediction:evidence_channel,
+        protein_function_prediction:evidence_tokens,
         protein_function_prediction:experimental_evidence_codes,
         protein_function_prediction:exploration,
+        protein_function_prediction:extra_information_comparison,
+        protein_function_prediction:feature_coverage_parity_rule,
         protein_function_prediction:file_stage,
         protein_function_prediction:fitting_window_image_of_the_adoption_rule,
         protein_function_prediction:frame,
@@ -1178,6 +1300,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:prediction_set,
         protein_function_prediction:protein_group,
         protein_function_prediction:reading_of_an_arm,
+        protein_function_prediction:rebuilt_past_of_a_cut,
         protein_function_prediction:recipe,
         protein_function_prediction:recipe_across_language_models,
         protein_function_prediction:recipe_channels,
@@ -1185,7 +1308,9 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:reranker_over_sources,
         protein_function_prediction:residue_vocabulary,
         protein_function_prediction:rung,
+        protein_function_prediction:same_information_comparison,
         protein_function_prediction:search_space_transform,
+        protein_function_prediction:seed_stopping_rule,
         protein_function_prediction:segment_encoder,
         protein_function_prediction:segment_family,
         protein_function_prediction:segmental_lexicon,
@@ -1199,6 +1324,8 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:supervised_head,
         protein_function_prediction:t0_category,
         protein_function_prediction:target_population,
+        protein_function_prediction:term_code_signal_subspace,
+        protein_function_prediction:term_codes,
         protein_function_prediction:term_frequency,
         protein_function_prediction:theme,
         protein_function_prediction:top_hit_identity,
@@ -1209,5 +1336,6 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:window_role,
         protein_function_prediction:window_sample,
         protein_function_prediction:window_truth,
-        protein_function_prediction:world_model .
+        protein_function_prediction:world_model,
+        protein_function_prediction:world_source .
 

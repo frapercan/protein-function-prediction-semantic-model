@@ -177,6 +177,9 @@ def test_the_glossary_note_is_true_for_the_statuses_it_finds(build_script, statu
 
 #: The rung cards in ladder order, as the author placed them on 2026-11-28, with each one's
 #: display position and family (None: the reading of an arm registers no method of its own).
+#: The copy-refine-generate reader (11b) and the annotation world model (12c) take the orders
+#: 150 and 180 that placement left free for them, with the names addendum of the ladder's two
+#: learned combiners and the world model.
 LADDER = (
     ("term_frequency", "0", "explainable-units"),
     ("own_annotations", "1", "explainable-units"),
@@ -192,8 +195,10 @@ LADDER = (
     ("own_annotation_ranker", "9", "explainable-units"),
     ("supervised_head", "10", "embedding-reranker"),
     ("reranker_over_sources", "11a", "embedding-reranker"),
+    ("copy_refine_generate_reader", "11b", "world-model"),
     ("count_map", "12a", "explainable-units"),
     ("segment_encoder", "12b", "world-model"),
+    ("annotation_world_model", "12c", "world-model"),
 )
 
 
