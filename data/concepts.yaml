@@ -4367,12 +4367,13 @@ concepts:
     - 'process_kilobytes'
     - 'per_fold'
     - 'labelled'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of a head's constants in head.json: 10a's grid, penalty, edge extension and L-BFGS settings; 10b's epoch bound, doubling rule, hidden width, dropout and layer normalisation; and both heads' selection and training losses, check members and parity tolerance"
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of a head's constants in head.json: 10a's grid, penalty, edge extension and L-BFGS settings (its cap on evaluations among them); 10b's epoch bound (the one the fit grew its curves to), doubling rule, hidden width, activation, dropout, layer normalisation, optimizer and batch size; and both heads' roots, selection and training losses, precision, check members and parity tolerance"
     names:
     - 'penalty_grid'
     - 'penalty'
     - 'edge_extension'
     - 'maximum_iterations'
+    - 'maximum_evaluations'
     - 'gradient_tolerance'
     - 'history_size'
     - 'change_tolerance'
@@ -4382,13 +4383,21 @@ concepts:
     - 'hidden_width'
     - 'dropout'
     - 'layer_norm_epsilon'
+    - 'activation'
+    - 'optimizer'
+    - 'batch_size'
+    - 'roots'
     - 'selection_loss'
     - 'training_loss'
+    - 'precision'
     - 'check_members_per_fold'
     - 'parity_tolerance'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of the nested record in head.json and in the weights' meta: 10a's extended grid and its inner fits; 10b's epochs, the argmin at the bound and the next bound; the fold models' records; and a sample's measured outer folds"
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of the nested record in head.json and in the weights' meta, of the whole selection and of each choice in it: 10a's grid, the sides it was extended on (low, high) and whether a pick still lies at an edge, and its inner fits; 10b's epochs, whether an argmin reached the bound and whether a pick lies at the doubled bound; the fold models' records; and a sample's record (its measured outer folds and the full fit's projected time)"
     names:
+    - 'grid'
     - 'extended'
+    - 'low'
+    - 'high'
     - 'at_an_edge_after_extension'
     - 'inner_fits'
     - 'inner_loss'
@@ -4397,12 +4406,14 @@ concepts:
     - 'converged'
     - 'epochs'
     - 'argmin_at_the_bound'
-    - 'next_epoch_bound'
+    - 'at_the_bound_after_doubling'
     - 'inner_seconds'
     - 'models'
     - 'fold_model'
+    - 'measurement'
     - 'outer_folds_measured'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of the weights file's document, beside the head's kind, folds, width, cut, fold digest, configuration, models, revision and format version"
+    - 'projected_seconds'
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of the weights file's document, beside the head's kind, folds, width, cut, fold assignment digest, configuration, models, revision and format version"
     names:
     - 'training_set_sha256'
     - 'terms_sha256'
@@ -4412,16 +4423,18 @@ concepts:
     - 'members_per_fold'
     - 'labelled_in_no_aspect'
     - 'members_denied_a_term'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of the check's reproduction, which the load records: the largest differences of the fold models and of the full model, whether both are within the tolerance, whether the platform's vectors equal the cluster's; and the members each model scores, with the fold it left out"
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of the check's reproduction, which the load records: the largest differences of the fold models and of the full model, whether both are within the parity tolerance, whether the platform's vectors equal the cluster's; and the members each model scores: the members it was trained on and the members of the fold it left out"
     names:
     - 'largest_difference_fold_models'
     - 'largest_difference_full_model'
     - 'within'
     - 'vectors_equal_to_the_cluster'
     - 'members_per_model'
+    - 'trained_on'
     - 'left_out'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of the weights' meta (the head's record by its sha256) and of the applied set's meta and result (the members checked against the instance's folds, the targets without a stored vector)"
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted keys of the weights' meta (the head's kind, also a key of its method's recipe, and the head's record by its sha256) and of the applied set's meta and result (the members checked against the instance's folds, the targets without a stored vector)"
     names:
+    - 'head'
     - 'head_record'
     - 'members_checked_against_the_folds'
     - 'targets_without_a_vector'
@@ -4448,6 +4461,7 @@ concepts:
     - 'PENALTY_GRID'
     - 'DECADE'
     - 'MAXIMUM_ITERATIONS'
+    - 'MAXIMUM_EVALUATIONS'
     - 'GRADIENT_TOLERANCE'
     - 'HISTORY_SIZE'
     - 'CHANGE_TOLERANCE'
@@ -4515,18 +4529,24 @@ concepts:
     - 'LogisticModel'
     - 'fit_logistic'
     - '_InnerFit'
+    - 'widened_penalties'
     - 'LogisticProblem'
+    - 'LogisticProblem.inner_loss'
     - 'PerceptronModel'
     - 'train_perceptron'
+    - 'widened_epochs'
     - 'PerceptronProblem'
+    - 'PerceptronProblem.inner_loss'
     - 'HeadFit'
     - '_refuse_empty_folds'
+    - '_choices'
     - '_nested_record'
     - '_trained'
     - '_six_models'
     - 'fit_logistic_head'
     - 'fit_perceptron_head'
     - 'fit_head'
+    - '_sampled'
     - 'measure_head'
     - 'Head'
     - 'scored'
@@ -4587,6 +4607,7 @@ concepts:
     - 'registered_head'
     - 'head_photo'
     - 'recorded_assignment'
+    - 'declared_window_targets'
     - 'refuse_other_member_folds'
     - 'applied_weights_id'
     - 'embedding_document'
@@ -4637,9 +4658,11 @@ concepts:
     - 'LATER_TERM'
     - 'SEQUENCES'
     - 'WITHOUT_A_VECTOR'
+    - 'TARGETS'
     - 'extra_rows'
     - 'HeadWorld'
     - '_vectors'
+    - 'declare_targets'
     - 'make_head_world'
   ladder_order: 130
   ladder_position: '10'
@@ -5317,6 +5340,18 @@ concepts:
     names:
     - 'EmptyFoldModel'
     - 'FoldLayout.training_parts'
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted names of the grid selection's widening: a grid widened past an edge a pick reached (a penalty grid extended by a decade, an epoch bound doubled) is widened for each choice by its own curve alone, the inner curve of its fold or the pooled curve, so the labels of a fold move neither its choice nor the candidates it ranged over. The rule's parameter, the candidates each choice ranged over (a key of each fold's and of the full model's record, and the fold's attribute), the full choice's, and the selection's state with its methods"
+    names:
+    - 'widen'
+    - 'candidates'
+    - 'FoldFit.candidates'
+    - 'NestedFit.full_candidates'
+    - '_GridSelection'
+    - '_GridSelection.inner_parts'
+    - '_GridSelection.inner_loss'
+    - '_GridSelection.ranged'
+    - '_GridSelection.over'
+    - '_GridSelection.fold_fit'
 - id: fitting_window_image_of_the_adoption_rule
   status: accepted
   label_en: fitting-window image of the adoption rule
