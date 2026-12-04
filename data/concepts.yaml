@@ -195,9 +195,11 @@ description: >-
   arguments, payload fields, method codes and short names, the ladder positions, pin roles, files, store
   keys, model names, the weights file's arrays and parameter names, the keys of the records and metas,
   events, code names, pages and test modules; and on the nested selection, the names of the grid
-  selection's widening. Spellings an earlier entry records are named beside the new names as ones the
-  model already records and are not repeated: among them kept, a count of the hard negatives' mining,
-  beside the world model's values, and the seven spellings of version 0.2.16 that PROTEA #1393 shares.
+  selection's widening. Spellings an earlier entry records are mostly named beside the new names as
+  ones the model already records and are not repeated: among them kept, a count of the hard negatives'
+  mining, beside the world model's values, and the seven spellings of version 0.2.16 that PROTEA #1393
+  shares. Five are recorded again, with another meaning or on another card: world_model, GO term text
+  vectors, TARGETS, candidates and grid.
 concepts:
 - id: go_term
   status: accepted
