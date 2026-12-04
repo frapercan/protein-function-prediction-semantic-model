@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.16, under review.
+Version 0.2.17, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -387,6 +387,61 @@ Version 0.2.16, under review.
   `residue-sparse` to the segment encoder, the fingerprint and the fusion. From this version on, the
   author accepts new names in bulk (his rule of 2026-12-04), with the list left for his review; the
   names this version adds are that list.
+- Version 0.2.17 gathers three lists of new names, accepted in bulk under the author's rule of 2026-12-04
+  with the lists left for his review, as in version 0.2.16: 623 names new to the model, 156 of PROTEA
+  #1392, 118 of the ladder's two learned combiners and the world model (ADR-D69) and 349 of PROTEA #1393.
+  On the segment encoder, the names of PROTEA #1392, the segment encoder's hard negatives for the
+  homologous pairs, in eleven where labels: the variant
+  `segments-with-residues-learned-summary-and-homologous-pairs-and-hard-negatives`, which continues a
+  summary-and-pairs encoder and adds to the pairs' contrastive loss sequences cut into the same themes as
+  a side of a pair that are homologues of neither side; the modules
+  `protea.core.own_encoder.hard_negatives` and `protea.core.own_encoder.hard_negative_mining` with the
+  miner's flags; the job argument `HARD_NEGATIVES_FILE` and the flag `--hard-negatives`; the mined files'
+  columns `md5_anchor` and `md5_negative`, their names, their record's keys (among them
+  `checked_against`) and counts; a training's block `hard_negatives`, its identity key
+  `hard_negatives_sha256`, the logged `hard_negatives` and `hard_negative_gap` and the batch key
+  `negative_of`; the code; the runbook's names; and, as existing names, the spellings of the training,
+  its loss and its pairs that they reuse. It adds twelve accepted cards for the ladder's two learned
+  combiners and the world model of ADR-D69, with the ladder design's names for them, each on the card of
+  its concept under a where label that names its source, and the names PROTEA #1394 adds for the feature
+  coverage parity rule. Two of the cards are rungs of the world-model family, labelled in the five
+  locales, at the orders 150 and 180 that version 0.2 left free for them, so the ladder now has eighteen
+  rung cards: the copy-refine-generate reader (`copy_refine_generate_reader`, rung 11b), the second
+  learned combiner, and the annotation world model (`annotation_world_model`, rung 12c). The ten others,
+  labelled in English and Spanish, are evidence tokens, the same-information, extra-information and
+  closing comparisons, the world source, the rebuilt past of a cut, GO term codes, the GO term-code
+  signal subspace, the seed stopping rule and the feature coverage parity rule. Three names sit on
+  existing cards: `input_artifacts` on the prediction set, `round_bound_hit` on the reranker over
+  sources, now defined as rung 11a, the first learned combiner, and the record file of ADR-D69 on the
+  decision record. The world model's recipe key for the weight of its latent prediction loss is
+  `latent_loss_weight`: the ladder design's `latent_term_weight` used the word term, which the model
+  keeps for GO terms, and is retired, as `term_code_channel` and `seed_stability` are. On the supervised
+  head, the names of PROTEA #1393, rung 10's two supervised heads: 10a, a logistic regression per GO
+  term, and 10b, the laboratory's multilayer perceptron, fitted nested in the shared folds on a cluster
+  from a cut's exported training set, loaded once the platform reproduces the cluster's check, and
+  applied by the cross-fitting rule, natively and through the method runtime image. Beside the three
+  operations, the weights kind and the two head kinds it already records, the card records 342 names in
+  28 where labels: the package `protea.core.heads` and its modules with the command line, the cluster job
+  `deploy/cluster/supervised_head.sh` and its arguments, four payload fields, the method codes
+  `per-term-logistic` and `multilayer-perceptron` with their short names and image-run codes, the ladder
+  positions `10a` and `10b`, the pin roles `supervised-head` and `embedding-bank`, the files, the store
+  keys, the model names, the arrays and parameter names of the weights file, the keys of the records and
+  metas, the events, the code names, the pages and the test modules. On the nested selection, ten names
+  of the grid selection's widening (each choice is widened past an edge by its own curve alone, so, for
+  the training set's term list, the labels of a fold move neither its choice nor the candidates it ranged
+  over): the parameter `widen`, the candidates each choice ranged over and the selection's state,
+  `_GridSelection`, with its methods. A spelling one entry records is not repeated by a later one, which
+  names it beside its own names as a spelling the model already records: `--bank`, `--seed` and
+  `bank_manifest_sha256` of version 0.2.16 beside the names of PROTEA #1392; `kept`, a count of the hard
+  negatives' mining, beside the world model's values; and, beside the names of PROTEA #1393, the seven
+  spellings of version 0.2.16 it shares: `--bank`, `--revision` and `run` (the embedding bank),
+  `CONFIG_ID` (the weighted cosine fusion) and `SEED`, `_SOFTWARE` and `_parser` (the residue word
+  fingerprint). Five spellings the model already recorded are recorded again, with another meaning or on
+  another card, and are not counted as new: `world_model`, the identifier of the world model family's
+  card, on the world source as a calibration fit's source kind and the calibrated maximum's winner and on
+  the annotation world model as its weights kind; the web's label `GO term text vectors`, moved from the
+  GO term to GO term codes; and `TARGETS`, `candidates` and `grid`, which top-hit identity, the
+  fitting-window image of the adoption rule and the own-annotation ranker held before.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
