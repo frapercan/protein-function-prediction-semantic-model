@@ -27,11 +27,14 @@
 # and the own-annotation ranker through the image, rung 9's feature table and nested fit, the segment
 # encoder's residue, summary and homologous-pairs variants, and a rootless container's test; version 0.2.16
 # adds the cards of the residue word fingerprint and the weighted cosine fusion with the names of PROTEA
-# #1391, accepted in bulk under the author's rule of 2026-12-04, the list left for his review. See
-# README.md, "Status".
+# #1391, accepted in bulk under the author's rule of 2026-12-04, the list left for his review; version
+# 0.2.17 records the names of PROTEA #1392, the segment encoder's hard negatives for the homologous pairs,
+# adds the twelve cards of the ladder's two learned combiners and the world model (ADR-D69) with the
+# ladder design's names for them, and records the names of PROTEA #1393, rung 10's two supervised heads,
+# accepted in bulk under the same rule, the lists left for his review. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.16
+version: 0.2.17
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -175,7 +178,26 @@ description: >-
   the two producers share, the loader's table of producers and, as existing names, the spellings of the
   bank's writer the producers reuse; on the embedding configuration, a review note on its definition.
   The author accepts new names in bulk from this version on (his rule of 2026-12-04), with the list left
-  for his review.
+  for his review. Version 0.2.17 records three lists of new names, accepted in bulk under the same rule
+  with the lists left for his review. On the segment encoder, the names of PROTEA #1392, its hard
+  negatives for the homologous pairs: the variant that continues a summary-and-pairs encoder with hard
+  negatives in the pairs' contrastive loss, the miner and the reader of the negatives with their flags,
+  the job argument, the mined files' columns, names and record, a training's keys, the code and the
+  runbook's names, with the existing spellings they reuse. It adds twelve accepted cards for the ladder's
+  two learned combiners and the world model (ADR-D69), among them the copy-refine-generate reader (rung
+  11b) and the annotation world model (rung 12c), which make the ladder's rung cards eighteen, with the
+  ladder design's names for them on the cards of their concepts and the names PROTEA #1394 adds for the
+  feature coverage parity rule; the reranker over sources is now defined as rung 11a, the first of the
+  two learned combiners, the method family names the reader by its canonical name, and
+  latent_term_weight, term_code_channel and seed_stability are retired. On the supervised head, the
+  names of PROTEA #1393, rung 10's two supervised heads, a logistic regression per GO term (10a) and the
+  laboratory's multilayer perceptron (10b): the modules and the command line, the cluster job and its
+  arguments, payload fields, method codes and short names, the ladder positions, pin roles, files, store
+  keys, model names, the weights file's arrays and parameter names, the keys of the records and metas,
+  events, code names, pages and test modules; and on the nested selection, the names of the grid
+  selection's widening. Spellings an earlier entry records are named beside the new names as ones the
+  model already records and are not repeated: among them kept, a count of the hard negatives' mining,
+  beside the world model's values, and the seven spellings of version 0.2.16 that PROTEA #1393 shares.
 concepts:
 - id: go_term
   status: accepted
@@ -4736,9 +4758,9 @@ concepts:
   ladder_order: 140
   ladder_position: '11a'
   method_family: embedding-reranker
-# The ladder's two learned combiners and the world model (ADR-D69): twelve cards and the names of the
-# ladder design for them, each on the card of its concept (a few on existing cards), accepted in bulk
-# under the author's rule of 2026-12-04, with the list left for his review.
+# Version 0.2.17: the ladder's two learned combiners and the world model (ADR-D69), twelve cards and the
+# names of the ladder design for them, each on the card of its concept (a few on existing cards), accepted
+# in bulk under the author's rule of 2026-12-04, with the list left for his review.
 - id: copy_refine_generate_reader
   status: accepted
   label_en: copy-refine-generate reader
