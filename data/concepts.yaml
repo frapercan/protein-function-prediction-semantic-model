@@ -4278,12 +4278,10 @@ concepts:
     names:
     - 'protea.core.operations._supervised_head_records'
     - 'protea.core.operations._supervised_head_inputs'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted flags of the cluster stage's command line: the training set's folder, the embedding bank's folder, the head, the head's folder (written once), the code revision, the device, the outer folds a sample fits and times, and 10b's epoch bound"
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted flags of the cluster stage's command line, beside --bank (the embedding bank's folder), --out (the head's folder, written once) and --revision (the code revision), which the model already records: the training set's folder, the head, the device, the outer folds a sample fits and times, and 10b's epoch bound"
     names:
     - '--training'
-    - '--bank'
     - '--kind'
-    - '--revision'
     - '--device'
     - '--outer-folds'
     - '--epoch-bound'
@@ -4451,7 +4449,7 @@ concepts:
     names:
     - 'strong_wolfe'
     - 'AdamW'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted code names of protea.core.heads"
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted code names of protea.core.heads, beside SEED (the seed every model is trained from), _SOFTWARE (the packages whose versions a head's record names), run and _parser (the cluster stage's run and its argument parser), which the model already records"
     names:
     - 'HEAD_KINDS'
     - 'HeadKind'
@@ -4472,7 +4470,6 @@ concepts:
     - 'WEIGHT_DECAY'
     - 'BATCH_SIZE'
     - 'LAYER_NORM_EPSILON'
-    - 'SEED'
     - 'EVALUATION_ROWS'
     - 'ROOT_OF'
     - 'ROOTS'
@@ -4552,15 +4549,12 @@ concepts:
     - 'scored'
     - 'floor_rows'
     - 'reproduce_check'
-    - '_SOFTWARE'
     - 'bank_vectors'
     - 'check_members'
     - 'head_arrays'
     - 'cluster_check'
     - '_peaks'
     - '_record_head'
-    - 'run'
-    - '_parser'
   - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted code names of the three operations and their private modules"
     names:
     - 'PREFIX'
@@ -4635,10 +4629,9 @@ concepts:
     - 'tests/test_method_runtime_supervised_head.py'
     - 'tests/helpers/supervised_heads.py'
     - 'tests/helpers/supervised_head_world.py'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted code names of the test helpers"
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted code names of the test helpers, beside CONFIG_ID (the synthetic bank's embedding configuration), which the model already records"
     names:
     - 'RECIPE'
-    - 'CONFIG_ID'
     - 'CUT'
     - 'COUNT'
     - 'DIMENSION'
@@ -5340,7 +5333,7 @@ concepts:
     names:
     - 'EmptyFoldModel'
     - 'FoldLayout.training_parts'
-  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted names of the grid selection's widening: a grid widened past an edge a pick reached (a penalty grid extended by a decade, an epoch bound doubled) is widened for each choice by its own curve alone, the inner curve of its fold or the pooled curve, so the labels of a fold move neither its choice nor the candidates it ranged over. The rule's parameter, the candidates each choice ranged over (a key of each fold's and of the full model's record, and the fold's attribute), the full choice's, and the selection's state with its methods"
+  - where: "PROTEA #1393, rung 10's two supervised heads, fitted nested on a cluster and applied by the cross-fitting rule, accepted names of the grid selection's widening: a grid widened past an edge a pick reached (a penalty grid extended by a decade, an epoch bound doubled) is widened for each choice by its own curve alone, the inner curve of its fold or the pooled curve, so, for the training set's term list, the labels of a fold move neither its choice nor the candidates it ranged over. The rule's parameter, the candidates each choice ranged over (a key of each fold's and of the full model's record, and the fold's attribute), the full choice's, and the selection's state with its methods"
     names:
     - 'widen'
     - 'candidates'
