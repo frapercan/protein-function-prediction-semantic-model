@@ -794,6 +794,17 @@ protein_function_prediction:residue_vocabulary a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "component" .
 
+protein_function_prediction:residue_word_fingerprint a skos:Concept ;
+    skos:definition "A label-free vector of a protein that no model computes: the counts of its words of three consecutive residues of the 20 standard amino acids (8,000 words; a word with any other letter does not count), folded into a fixed number of dimensions by signed feature hashing, each word's dimension and sign drawn once from a seeded generator, and scaled to unit length, so that the cosine of two fingerprints approximates the cosine of their counts. A protein without any word has a zero vector. Each folding (its width and its seed) is one embedding configuration, named after the sha256 of its folding table; the folding of rung 12b's research arm, width 1,024 and seed 0, was picked label-free on the fitting windows (ADR-D67, decision 10)."@en ;
+    skos:example "residue-word-fingerprint/<sha256 of the folding table>",
+        "residue-word-fingerprint/a1b1a5cdfd741bce625dd5ec71a7584c90cc067e401d7b8f6f42502d5c9cbdde (width 1,024, seed 0)" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "residue word fingerprint"@en,
+        "huella de palabras de residuos"@es ;
+    protein_function_prediction_schema:external_match "The k-mer spectrum of a sequence (k = 3) compressed by the hashing trick, signed feature hashing (Weinberger et al., 2009, Feature hashing for large scale multitask learning)." ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method" .
+
 protein_function_prediction:rung a skos:Concept ;
     skos:definition "One step of the literature ladder: a method, with its literal variants and its recipe variant, produced on every window and compared with the rung below it. The rungs run from 0, GO term frequency, to 12, the platform's own representations."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -1021,6 +1032,17 @@ protein_function_prediction:universe_of_a_cut a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:weighted_cosine_fusion a skos:Concept ;
+    skos:definition "A label-free joining of two or more embedding configurations of the same population into one: each part's vector scaled to unit length, then by the square root of its declared share (the shares positive and summing to one), and the parts joined, so that the cosine of two fused vectors is the shares' weighted sum of the parts' cosines and a fused nearest neighbour score is one configuration's cosine. A fusion fits nothing, and a part fitted against annotations is refused, since the leakage guard reads only the fused configuration. A row with a zero part keeps it at zero. Each declaration (the parts' configuration ids and shares, in their order) is one embedding configuration, named after the sha256 of the declaration. Rung 12b's research arm joins the segment encoder's variant 4 at share 0.25 with the residue word fingerprint at 0.75, the share picked label-free on the fitting windows (ADR-D67, decision 10)."@en ;
+    skos:example "weighted-cosine-fusion/8f2bb419682f23ad80862f5ed4eea5ede0c4c6ad87e27da140a28af2a516aee5 (variant 4 at 0.25, the residue word fingerprint of width 1,024 and seed 0 at 0.75)",
+        "weighted-cosine-fusion/<sha256 of the declaration>" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "weighted cosine fusion"@en,
+        "fusión ponderada de cosenos"@es ;
+    protein_function_prediction_schema:external_match "Score-level (late) fusion of similarities by a weighted sum, written as the cosine of one concatenated vector of square-root-weighted unit parts." ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method" .
+
 protein_function_prediction:weighted_maximum_f_measure a skos:Concept ;
     skos:definition "The protein-centred maximum F-measure over thresholds that cafaeval computes, with each GO term weighted by its information accretion; always named by its field, fmax_w."@en ;
     skos:hiddenLabel "CAFAEVAL_NORM",
@@ -1111,7 +1133,7 @@ protein_function_prediction:world_model a skos:Concept ;
     protein_function_prediction_schema:top_category "method_family" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.15" ;
+    dcterms:hasVersion "0.2.16" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
@@ -1184,6 +1206,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:regime_calibration,
         protein_function_prediction:reranker_over_sources,
         protein_function_prediction:residue_vocabulary,
+        protein_function_prediction:residue_word_fingerprint,
         protein_function_prediction:rung,
         protein_function_prediction:search_space_transform,
         protein_function_prediction:segment_encoder,
@@ -1204,6 +1227,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:top_hit_identity,
         protein_function_prediction:transport_diagnostic,
         protein_function_prediction:universe_of_a_cut,
+        protein_function_prediction:weighted_cosine_fusion,
         protein_function_prediction:weighted_maximum_f_measure,
         protein_function_prediction:weighted_micro_f_measure,
         protein_function_prediction:window_role,
