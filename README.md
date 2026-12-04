@@ -363,22 +363,30 @@ Version 0.2.16, under review.
   #1391, which rung 12b's declared research arm (question Q08, reopened on 2026-12-03) reads through the
   platform. The residue word fingerprint (`residue_word_fingerprint`) counts a protein's words of three
   consecutive residues of the 20 standard amino acids, folds the 8,000 counts by signed feature hashing
-  (width 1,024 and seed 0, picked label-free on the fitting windows) and scales them to unit length. The
-  weighted cosine fusion (`weighted_cosine_fusion`) joins two or more configurations' unit vectors, each
-  scaled by the square root of its declared share, so that the cosine of two fused vectors is the shares'
-  weighted sum of the parts' cosines; the arm joins the segment encoder's variant 4 at share 0.25 with the
-  fingerprint at 0.75. Each card holds its concept's names: the backend values `residue-word-fingerprint`
-  and `weighted-cosine-fusion`, the `model_name` conventions
+  (width 1,024, picked label-free on the fitting windows, with the seed fixed at 0 before the pick) and
+  scales them to unit length. The weighted cosine fusion (`weighted_cosine_fusion`) joins two or more
+  configurations' unit vectors, each scaled by the square root of its declared share, so that the cosine
+  of two fused vectors is the shares' weighted sum of the parts' cosines; the arm joins the segment
+  encoder's declared variant `segments-with-residues-learned-summary-and-homologous-pairs` at share 0.25
+  with the fingerprint at 0.75. Each card holds its concept's names: the backend values
+  `residue-word-fingerprint` and `weighted-cosine-fusion`, the `model_name` conventions
   `residue-word-fingerprint/<sha256 of the folding table>` and
   `weighted-cosine-fusion/<sha256 of the declaration>`, the modules and command lines, the flags, the keys
-  of the banks' blocks and records, the display names, the banks' short names, the code and the test
-  modules, with the laboratory's and the roadmap's names for them (`huella`, `K3`, `k-mer fingerprint`,
-  `k-mer fingerprint fusion`). On the embedding bank, it records the loader's table of producers,
-  `_PRODUCER_DESCRIPTIONS`, and, as existing names, the spellings of the bank's writer the two producers
-  reuse. On the embedding configuration, a review note: its definition names a protein language model,
-  which the segment encoder, the fingerprint and the fusion are not. From this version on, the author
-  accepts new names in bulk (his rule of 2026-12-04), with the list left for his review; these two cards
-  and their names are that list.
+  of the folding table, of the banks' blocks and of their shard and run records (among them
+  `folded_to_zero`, the fingerprint's rows whose words cancel in the folding, and `part_shards` and
+  `part_banks`, which tie a fused bank to its parts' banks), the display names, the banks' short names,
+  the code, the loader's check of a fusion's parts and the test modules, with the laboratory's and the
+  roadmap's names for them (`huella`, `K3`, `k-mer fingerprint`, `triple fingerprint`,
+  `k-mer fingerprint fusion`, `fusion weight`, `alpha`). The fingerprint's card records a naming
+  conflict: the laboratory's `huella` names every fingerprint it built, and the block's key `generator`
+  also spells a kind of PROTEA's weights registry that no card records. On the embedding bank, it records
+  the check of a population the two producers share, `checked_population`, the loader's table of
+  producers, `_PRODUCER_DESCRIPTIONS`, and, as existing names, the spellings of the bank's writer the
+  producers reuse. On the embedding configuration, a review note: its definition names a protein
+  language model, which none of the seven producers that `VALID_BACKENDS` tags is, from
+  `residue-sparse` to the segment encoder, the fingerprint and the fusion. From this version on, the
+  author accepts new names in bulk (his rule of 2026-12-04), with the list left for his review; the
+  names this version adds are that list.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
