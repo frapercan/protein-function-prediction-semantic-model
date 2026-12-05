@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.17, under review.
+Version 0.2.18, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -442,6 +442,49 @@ Version 0.2.17, under review.
   the annotation world model as its weights kind; the web's label `GO term text vectors`, moved from the
   GO term to GO term codes; and `TARGETS`, `candidates` and `grid`, which top-hit identity, the
   fitting-window image of the adoption rule and the own-annotation ranker held before.
+- Version 0.2.18 records the names of PROTEA #1401 and #1399, which the author accepted on 2026-12-05
+  (ADR-D67, decision 16) with one change, `theme_count` for the theme mass's count of themes: 45 names
+  new to the model, 19 of #1401 and 26 of #1399. It adds one accepted card, the standardised residue
+  words (`standardised_residue_words`), which #1401 proposed with its definition: a protein's
+  frequencies of its words of five residues of the 20 standard amino acids, each word standardised by its
+  mean and standard deviation over one photo's member sequences (the word statistics, stored once per
+  photo under their sha256), and two proteins as near as the exact cosine of their standardised
+  frequencies, counted from their sequences at the search, with no bank and no stored vector (ADR-D71).
+  No public page shows it, so it is labelled in English and Spanish, as the residue word fingerprint
+  is. The card holds the names
+  of #1401: the operation `compute_residue_word_statistics`; the receipt key
+  `standardised_residue_words`, a key of the method's identity in the revision seal; the statistics'
+  columns `word`, `holders`, `mean` and `standard_deviation`; the backend value
+  `standardised-residue-words` and the `model_name` convention
+  `standardised-residue-words/<sha256 of the declaration>`, with the declaration's keys
+  `standard_deviation_offset`, `statistics_sha256` and `photo_manifest_sha256`; the store folders
+  `residue-word-statistics/` and `standardised-residue-words/`; and the batch events
+  `predict_go_terms_batch.residue_words_pool` (`references`, `entries`, `megabytes`) and
+  `predict_go_terms_batch.residue_words` (`queries_without_population_words`, `pool_counted`,
+  `counting_seconds`). On the embedding configuration, the storage of #1399: the columns
+  `sequence_embedding.sparse_embedding` and `embedding_config.vector_storage` (also a field of the
+  configuration's body and listings and a key of a bank's manifest) with its values `dense` and
+  `sparse`, the checks `ck_sequence_embedding_one_vector` and `ck_embedding_config_vector_storage`, and
+  the batch events of a configuration stored sparse, `predict_go_terms_batch.stored_sparse_pool`
+  (`dimensions`) and `predict_go_terms_batch.stored_sparse` (`queries_with_an_empty_vector`,
+  `pool_read`, `reading_seconds`); its review note now counts nine producer tags and says that two of
+  them store no dense vector. On the lexicon bank, whose mass pass the lexicon theme mass copies into an
+  embedding bank stored sparse, the names of that bank: the backend value `lexicon-theme-mass`, the
+  `model_name` convention `lexicon-theme-mass/<sha256 of the declaration>`, the declaration's keys
+  `theme_count` and `mass`, the manifest block `lexicon_theme_mass` with its keys `themes_held`,
+  `most_themes_held`, `without_mass` and `without_mass_examples`, the shards' columns `themes` and
+  `shares`, and the shard record's `mass_shard_sha256`; a review note asks whether the theme mass takes
+  a card of its own. Spellings the model already records with the same meaning are named beside the new
+  names and not repeated, among them `alphabet`, `word_length`, `cut_release`, `seconds`, `queries`,
+  `md5`, `name`, `lexicon`, `lexicon_sha256`, `lexicon_bank_manifest_sha256`, `declaration`,
+  `declaration_sha256` and `lexicon_bank`, the run record's key, which is the lexicon bank's identifier.
+  Two spellings the model already recorded with another meaning are recorded again and are not counted
+  as new: `mean`, the segment encoder's retrieval method, now also a column of the word statistics, and
+  `entries`, the count of a UniRef50 sample's entries, now also the entries of a pool's rows.
+  `statistics_sha256`, new to the model, also names a field of the embedding transform's search space
+  in PROTEA's code, the space statistics' sha256. Three spellings beyond #1401's names list, the
+  declaration's keys `standard_deviation_offset` and `photo_manifest_sha256` and the statistics'
+  column `mean`, were accepted by the author on 2026-12-05 after this release's review.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
