@@ -1663,7 +1663,7 @@ concepts:
     - 'most_themes_held'
     - 'without_mass'
     - 'without_mass_examples'
-  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted columns of a lexicon bank's mass shard and of the theme mass bank's shard that copies it (vectors/<config>/shard-NNNNN.parquet; lexicon_theme_mass.MASS_COLUMNS and SHARD_COLUMNS, and load_embedding_bank.SPARSE_COLUMNS), beside md5, which the model already records: each protein's themes, strictly ascending (int32), and the share of its length each explains (float32), which load_embedding_bank writes into sequence_embedding.sparse_embedding"
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted columns of a lexicon bank's mass shard and of the theme mass bank's shard that copies it (vectors/<config>/shard-NNNNN.parquet; lexicon_theme_mass.MASS_COLUMNS and SHARD_COLUMNS, and load_embedding_bank.SPARSE_COLUMNS), beside md5, which the model already records: each protein's themes, strictly ascending (int32), and the share of its length each explains (float16 in the lexicon bank's shard, float32 in the copy), which load_embedding_bank writes into sequence_embedding.sparse_embedding"
     names:
     - 'themes'
     - 'shares'
@@ -7506,7 +7506,7 @@ concepts:
   - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted model_name convention of its embedding configurations: one configuration per word statistics, so one per photo, named after the sha256 of its declaration as canonical JSON; the configuration's body is of kind pretrained, with no training release"
     names:
     - 'standardised-residue-words/<sha256 of the declaration>'
-  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted keys of the declaration whose sha256 names the configuration, beside alphabet, word_length and cut_release, which the model already records: the offset added to every word's standard deviation (1e-6, the laboratory's), the word statistics' sha256 and the sha256 of the photo's manifest; the receipt repeats the last two, and the pool's event names the statistics' sha256"
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted keys of the declaration whose sha256 names the configuration, beside alphabet, word_length and cut_release, which the model already records: the offset added to every word's standard deviation (1e-6, the laboratory's), the word statistics' sha256 and the sha256 of the photo's manifest; the receipt repeats the last two, and the pool's event names the statistics' sha256. statistics_sha256 also names, unrecorded until now, a field of the embedding transform's search space (operating_point.window_fields, _search_space), the sha256 of the space statistics; the two meanings share the spelling. The author accepted standard_deviation_offset, photo_manifest_sha256 and the statistics' column mean on 2026-12-05, after the review of this release"
     names:
     - 'standard_deviation_offset'
     - 'statistics_sha256'

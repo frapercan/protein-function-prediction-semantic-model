@@ -481,6 +481,10 @@ Version 0.2.18, under review.
   Two spellings the model already recorded with another meaning are recorded again and are not counted
   as new: `mean`, the segment encoder's retrieval method, now also a column of the word statistics, and
   `entries`, the count of a UniRef50 sample's entries, now also the entries of a pool's rows.
+  `statistics_sha256`, new to the model, also names a field of the embedding transform's search space
+  in PROTEA's code, the space statistics' sha256. Three spellings beyond #1401's names list, the
+  declaration's keys `standard_deviation_offset` and `photo_manifest_sha256` and the statistics'
+  column `mean`, were accepted by the author on 2026-12-05 after this release's review.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
