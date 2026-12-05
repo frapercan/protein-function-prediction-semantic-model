@@ -31,10 +31,13 @@
 # 0.2.17 records the names of PROTEA #1392, the segment encoder's hard negatives for the homologous pairs,
 # adds the twelve cards of the ladder's two learned combiners and the world model (ADR-D69) with the
 # ladder design's names for them, and records the names of PROTEA #1393, rung 10's two supervised heads,
-# accepted in bulk under the same rule, the lists left for his review. See README.md, "Status".
+# accepted in bulk under the same rule, the lists left for his review; version 0.2.18 adds the card of
+# the standardised residue words with the names of PROTEA #1401, and records the names of PROTEA #1399,
+# the lexicon theme mass stored sparse, on the embedding configuration and the lexicon bank, accepted by
+# the author on 2026-12-05. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.17
+version: 0.2.18
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -199,7 +202,22 @@ description: >-
   ones the model already records and are not repeated: among them kept, a count of the hard negatives'
   mining, beside the world model's values, and the seven spellings of version 0.2.16 that PROTEA #1393
   shares. Five are recorded again, with another meaning or on another card: world_model, GO term text
-  vectors, TARGETS, candidates and grid.
+  vectors, TARGETS, candidates and grid. Version 0.2.18 records the names of PROTEA #1401 and #1399,
+  which the author accepted on 2026-12-05 with one change: theme_count for the count of themes. It adds
+  one accepted card, the standardised residue words, which PROTEA #1401 proposed: a protein's
+  frequencies of its words of five residues, each standardised over one photo's member sequences, and
+  two proteins as near as the exact cosine of their standardised frequencies, counted at the search,
+  with no bank and no stored vector (ADR-D71). The card holds the names of #1401: the operation that
+  computes a photo's word statistics, the receipt key, the statistics' columns, the backend value, the
+  model_name convention and the declaration's keys, the store folders and the two batch events with
+  their fields. On the embedding configuration, the names of the storage of #1399: the column of
+  sequence_embedding that holds a sparse vector, the column vector_storage of embedding_config with its
+  values dense and sparse, their two checks and the batch events of a configuration stored sparse; its
+  review note counts nine producer tags. On the lexicon bank, whose mass pass the lexicon theme mass
+  copies into an embedding bank: the backend value, the model_name convention, the declaration's keys,
+  the manifest block and its keys, the shards' columns and the records' keys, with a review note on
+  whether the theme mass takes a card of its own. Spellings the model already records with the same
+  meaning are not repeated; two it records with another meaning are recorded again: mean and entries.
 concepts:
 - id: go_term
   status: accepted
@@ -1396,14 +1414,40 @@ concepts:
   - where: "PROTEA #1344, the ladder in the web, accepted field of the annotate tool's configuration route (on the nearest neighbour card until version 0.2.10)"
     names:
     - 'embedding_config'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted columns of migration 505c5f2ea47b: sequence_embedding.sparse_embedding, a sparsevec (the indices and single-precision values of a vector's non-zero entries), nullable beside embedding, which becomes nullable; and embedding_config.vector_storage, which of the two columns holds a configuration's vectors (NOT NULL, server default dense; not an identity field, so no configuration's id moves). vector_storage is also a field of the configuration's body (POST /v1/embeddings/configs) and of the listings (GET /v1/embeddings/configs and GET /v1/embeddings/configs/{config_id}), and a key of a bank's manifest (dense when it names none), which load_embedding_bank holds to its configuration's"
+    names:
+    - 'sequence_embedding.sparse_embedding'
+    - 'sparse_embedding'
+    - 'embedding_config.vector_storage'
+    - 'vector_storage'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted values of vector_storage: dense, the vectors in embedding (halfvec), as for every configuration before the sparse column and every protein language model's; sparse, the vectors in sparse_embedding, which the configuration endpoint takes from a backend of SPARSE_STORAGE_BACKENDS alone (the lexicon theme mass) and requires of it"
+    names:
+    - 'dense'
+    - 'sparse'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted checks of migration 505c5f2ea47b: each row of sequence_embedding holds exactly one of its two vectors, and vector_storage takes one of its two values"
+    names:
+    - 'ck_sequence_embedding_one_vector'
+    - 'ck_embedding_config_vector_storage'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted job events of predict_go_terms_batch for a configuration stored sparse (predict_go_terms._stored_sparse): the reading of the pool once per process, with its own field, the pool's dimensions, beside references, entries, megabytes and seconds, which the pool event of the standardised residue words spells with the same meaning; and a batch's reading of its queries' vectors, with its fields beside queries, which the model already records: the queries whose vector holds no entry (each a zero row, given the first k donors at distance 1), whether the batch read the pool, and the reading's seconds"
+    names:
+    - 'predict_go_terms_batch.stored_sparse_pool'
+    - 'dimensions'
+    - 'predict_go_terms_batch.stored_sparse'
+    - 'queries_with_an_empty_vector'
+    - 'pool_read'
+    - 'reading_seconds'
   review_note: >-
-    The definition names a protein language model, but seven values of VALID_BACKENDS name the producer
+    The definition names a protein language model, but nine values of VALID_BACKENDS name the producer
     of a representation rather than a model family, and none of those producers is a protein language
     model: residue-sparse, learned-code, residue-vocabulary and ingested-method (written only by
     encode_residue_sparse, apply_learned_encoder, encode_residue_vocabulary and ingest_method_predictions),
-    own-encoder (the segment encoder, PROTEA #1317), and residue-word-fingerprint and
-    weighted-cosine-fusion (the residue word fingerprint and the weighted cosine fusion, PROTEA #1391).
-    Whether the definition widens to any recipe whose vectors make one space is the author's to settle.
+    own-encoder (the segment encoder, PROTEA #1317), residue-word-fingerprint and weighted-cosine-fusion
+    (the residue word fingerprint and the weighted cosine fusion, PROTEA #1391), standardised-residue-words
+    (the standardised residue words, PROTEA #1401) and lexicon-theme-mass (the lexicon theme mass, PROTEA
+    #1399). Two of them store no dense vector either: the standardised residue words store none, their
+    words counted from the sequences at the search, and the lexicon theme mass stores its vectors sparse
+    (vector_storage). Whether the definition widens to any recipe whose vectors make one space is the
+    author's to settle.
 - id: embedding_bank
   status: accepted
   label_en: embedding bank
@@ -1602,8 +1646,38 @@ concepts:
   - where: "PROTEA, the operation defined in protea/core/operations/load_lexicon_bank.py"
     names:
     - 'load_lexicon_bank'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted backend value: the producer tag in VALID_BACKENDS of the theme mass's embedding configurations (protea.core.lexicon_theme_mass, whose command line copies a lexicon bank's mass pass, each member's share of its length that each theme explains, into an embedding bank), the only one in SPARSE_STORAGE_BACKENDS, and not in the leakage guard's FITTED_BACKENDS: no label is fitted, and the lexicon was trained on sequences alone"
+    names:
+    - 'lexicon-theme-mass'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted model_name convention of its embedding configurations: one configuration per lexicon, named after the sha256 of its declaration as canonical JSON, so that every bank of one lexicon's masses, whatever its population, is a bank of the same configuration (for lexico-93k, lexicon-theme-mass/33220b70211124d7ec6f1de61f9faff168091437554798628a71c0c20c4648dd)"
+    names:
+    - 'lexicon-theme-mass/<sha256 of the declaration>'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted keys of the declaration whose sha256 names the configuration, beside lexicon_sha256, which the model already records: how many themes the masses range over (32,768, as in each of the platform's two lexicons) and the definition of a share, the mass pass's (the lexicon bank's pass is spelt mass too, in protea.core.lexicon_bank.build's PASSES); the bank's block repeats theme_count"
+    names:
+    - 'theme_count'
+    - 'mass'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted key of the block a theme mass bank's manifest (bank-<config>.json) carries, and the block's keys beside name, lexicon, lexicon_sha256, lexicon_bank_manifest_sha256, declaration and declaration_sha256, which the model already records, and theme_count, recorded with the declaration: the themes held, counted over every protein, the most themes one protein holds, and the proteins without mass (each kept as a row with an empty vector), with up to five of their md5s; a shard's record repeats the last four for its rows"
+    names:
+    - 'lexicon_theme_mass'
+    - 'themes_held'
+    - 'most_themes_held'
+    - 'without_mass'
+    - 'without_mass_examples'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted columns of a lexicon bank's mass shard and of the theme mass bank's shard that copies it (vectors/<config>/shard-NNNNN.parquet; lexicon_theme_mass.MASS_COLUMNS and SHARD_COLUMNS, and load_embedding_bank.SPARSE_COLUMNS), beside md5, which the model already records: each protein's themes, strictly ascending (int32), and the share of its length each explains (float32), which load_embedding_bank writes into sequence_embedding.sparse_embedding"
+    names:
+    - 'themes'
+    - 'shares'
+  - where: "PROTEA #1399, the lexicon theme mass stored sparse, searched by its exact cosine (rung 12b), accepted key of a theme mass bank shard's record: the sha256 of the lexicon bank's mass shard it copied. The run's record names the lexicon bank it read, by its name and its manifest's sha256, under lexicon_bank, this card's identifier, which the model already records"
+    names:
+    - 'mass_shard_sha256'
   deprecated_names:
   - 'spread'
+  review_note: >-
+    The definition names the segmentation alone, but the bank's second pass, mass, writes each member's
+    theme mass (the share of its length that each theme explains), which PROTEA #1399 copies into an
+    embedding bank stored sparse (lexicon-theme-mass); the theme mass's names are recorded here. Whether
+    the theme mass takes a card of its own, as the residue word fingerprint did, is the author's to
+    settle.
 - id: stratum
   status: accepted
   label_en: stratum
@@ -7390,6 +7464,69 @@ concepts:
     - 'k-mer fingerprint fusion'
     - 'fusion weight'
     - 'alpha'
+# Version 0.2.18: the standardised residue words, a new concept of PROTEA #1401 (rung 12b's declared
+# research arm, question Q08), proposed there with its definition (PROPOSED_CONCEPTS) and accepted by the
+# author on 2026-12-05 with the names of PROTEA #1401.
+- id: standardised_residue_words
+  status: accepted
+  label_en: standardised residue words
+  label_es: palabras de residuos estandarizadas
+  candidate_names:
+  - standardised residue words
+  canonical_name: standardised residue words
+  top_category: method
+  definition_en: >-
+    A protein's frequencies of its words of five residues of the 20 standard amino acids, each word
+    standardised by its mean and standard deviation over one photo's member sequences (the word
+    statistics, stored once per photo under their sha256), and two proteins as near as the exact cosine
+    of their standardised frequencies, counted from their sequences at the search: no bank and no stored
+    vector (ADR-D71).
+  examples:
+  - standardised-residue-words/<sha256 of the declaration>
+  - standardised-residue-words/6c785d398594d0b9f752af4a4e5eb615e72b5c4b44b9fe73ecb68511e2f62659 (the photo of cut 211 whose manifest's sha256 begins 37767527, its word statistics' sha256 e1e3ae2f682e41d567a3dfbc3070bd2d247c659d55ef69cb24d596779693077c)
+  external_match: >-
+    The k-mer spectrum of a sequence (k = 5), each k-mer's frequency standardised over a reference
+    population and compared by the cosine: an alignment-free comparison of sequences.
+  current_names:
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted operation (protea/core/operations/compute_residue_word_statistics.py, a job on protea.jobs whose payload names the photo, cut_photo_id): the word statistics of a photo's member sequences, streamed from the store in bounded memory, and the declaration of the configuration over them, both written to the artifact store; it declares this concept once PROTEA pins a release of the model that holds it, and waits in AWAITING_A_CONCEPT until then"
+    names:
+    - 'compute_residue_word_statistics'
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted key of a prediction set's meta, the receipt of the words a run searched with (the declaration's and the statistics' sha256, the word length, the population words, the proteins, and the photo's cut and manifest sha256), and a key of the method's identity in the revision seal (method_seal._IDENTITY_META): other statistics or another photo make another method"
+    names:
+    - 'standardised_residue_words'
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted columns of the word statistics (residue_word_statistics.STATISTICS_COLUMNS, in word-statistics.parquet): each population word's code, how many population proteins hold it, and the mean and the standard deviation of its frequency over the population, the offset added to the standard deviation. mean is recorded again here with this meaning, beside the segment encoder's retrieval method of that spelling, the mean of a protein's segment vectors"
+    names:
+    - 'word'
+    - 'holders'
+    - 'mean'
+    - 'standard_deviation'
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted backend value: the producer tag in VALID_BACKENDS that only this concept's configurations carry, not in the leakage guard's FITTED_BACKENDS, since the word statistics are label-free and fit nothing"
+    names:
+    - 'standardised-residue-words'
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted model_name convention of its embedding configurations: one configuration per word statistics, so one per photo, named after the sha256 of its declaration as canonical JSON; the configuration's body is of kind pretrained, with no training release"
+    names:
+    - 'standardised-residue-words/<sha256 of the declaration>'
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted keys of the declaration whose sha256 names the configuration, beside alphabet, word_length and cut_release, which the model already records: the offset added to every word's standard deviation (1e-6, the laboratory's), the word statistics' sha256 and the sha256 of the photo's manifest; the receipt repeats the last two, and the pool's event names the statistics' sha256"
+    names:
+    - 'standard_deviation_offset'
+    - 'statistics_sha256'
+    - 'photo_manifest_sha256'
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted folders of the artifact store: the word statistics, one folder per sha256 (word-statistics.parquet and its record, word-statistics.json), and the declarations, one folder per sha256 (declaration.json)"
+    names:
+    - 'residue-word-statistics/'
+    - 'standardised-residue-words/'
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted job event of predict_go_terms_batch, the counting of the pool's words once per process, and its fields beside seconds, which the model already records, and statistics_sha256, recorded with the declaration: the donors counted, the entries of their rows (each donor's population words) and the rows' size in megabytes. entries is recorded again here with this meaning, beside the segment encoder's count of a UniRef50 sample's entries. PROTEA #1399 gives the pool event of a configuration stored sparse the same references, entries, megabytes and seconds"
+    names:
+    - 'predict_go_terms_batch.residue_words_pool'
+    - 'references'
+    - 'entries'
+    - 'megabytes'
+  - where: "PROTEA #1401, the standardised residue words, searched by their exact cosine (rung 12b), accepted job event of predict_go_terms_batch, a batch's counting of its queries' words, and its fields beside queries, which the model already records: the queries without any population word (each a zero row, given the first k donors at distance 1), whether the batch counted the pool, and the counting's seconds, which the search's clock leaves out"
+    names:
+    - 'predict_go_terms_batch.residue_words'
+    - 'queries_without_population_words'
+    - 'pool_counted'
+    - 'counting_seconds'
 # Version 0.2.3: the file stage, a concept the author accepted on 2026-11-29.
 - id: file_stage
   status: accepted
