@@ -35,7 +35,8 @@
 # the standardised residue words with the names of PROTEA #1401, and records the names of PROTEA #1399,
 # the lexicon theme mass stored sparse, on the embedding configuration and the lexicon bank, accepted by
 # the author on 2026-12-05; version 0.2.19 records the names of PROTEA #1406, the fused exact cosine,
-# on the weighted cosine fusion card, accepted by the author on 2026-12-06. See README.md, "Status".
+# on the weighted cosine fusion card, accepted by the author on 2026-12-06, and the three flags of its
+# command line, which he accepted the same day after the names list. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
 version: 0.2.19
@@ -227,8 +228,10 @@ description: >-
   the declaration's, a component's and the weight pick's keys, the kind stored-sparse, the receipt key,
   the two batch events and their new field, two tuning fields of the operation category, and the code
   names of the module, the fused search, the exact cosine path and the leakage guard's reading of an
-  encoding's training cut. Two spellings it records with another meaning are recorded again:
-  components and record_sha256.
+  encoding's training cut. The author accepted the three flags of the module's command line on
+  2026-12-06 after the names list (--component, --pick-record-sha256 and --last-release-read); they are
+  recorded in a where label of their own on the same card. Two spellings it records with another
+  meaning are recorded again: components and record_sha256.
 concepts:
 - id: go_term
   status: accepted
@@ -7538,6 +7541,11 @@ concepts:
     - 'read_declaration'
     - 'resolve'
     - 'weights_release'
+  - where: "PROTEA #1406, the fused exact cosine (ADR-D73, rung 12b), accepted options of the module's command line (python -m protea.core.fused_exact_cosine), accepted by the author on 2026-12-06 after the names list: a component, required and repeated once per component, as KIND=WEIGHT[@CONFIG] (dense=0.5@<config id>, stored-sparse=0.2@<config id>, or standardised-residue-words=0.3, the words named by kind and by no configuration), the weights summing to one; and the weight pick, given together or refused, its record's sha256 and the last release whose labels it read, which the declaration holds as weights_pick (record_sha256, last_release_read). Without them the weights are declared by hand. The command line writes the declaration into the artifact store and prints its sha256 and the body of POST /embeddings/configs; a declaration it refuses exits 2 with the refusal"
+    names:
+    - '--component'
+    - '--pick-record-sha256'
+    - '--last-release-read'
   - where: "PROTEA #1406, the fused exact cosine (ADR-D73, rung 12b), accepted code names of the fused search in predict_go_terms (_fused_cosine.py: the run's verified declaration and its resolved components, and the refusals before the set exists; _fused_rows.py: the pool and the queries every component reads, the two-way coverage refusal that holds every component to exactly the pool's donors, and the memory preflight)"
     names:
     - 'FusedSearch'
