@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.18, under review.
+Version 0.2.19, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -485,6 +485,38 @@ Version 0.2.18, under review.
   in PROTEA's code, the space statistics' sha256. Three spellings beyond #1401's names list, the
   declaration's keys `standard_deviation_offset` and `photo_manifest_sha256` and the statistics'
   column `mean`, were accepted by the author on 2026-12-05 after this release's review.
+- Version 0.2.19 records the names of PROTEA #1406, the fused exact cosine (ADR-D73), which the author
+  accepted on 2026-12-06 (ADR-D67, decision 16): 52 names new to the model, among them the four its
+  names gate flagged (`fused_exact_cosine`, `weights_pick`, `weight` and `last_release_read`). The fused
+  exact cosine is one embedding configuration whose search adds its components' exact cosines by weight,
+  the sum of `w_i * cosine_i`, in one pass of protea-method's `fused_cosine.fused_unified_knn`, with no
+  vector of its own: components stored dense, stored sparse (the lexicon theme mass) and the
+  standardised residue words, which no dense bank can hold. Its names are recorded on the weighted
+  cosine fusion card, the same weighted sum of cosines written as one bank, whose new review note asks
+  whether the fused exact cosine takes a card of its own. They are: the backend value
+  `fused-exact-cosine` and its constant `FUSED_EXACT_COSINE_BACKEND`; the `model_name` convention
+  `fused-exact-cosine/<sha256 of the declaration>`; the store folders `fused-exact-cosine/` and
+  `fused-exact-cosine-weight-pick/`, the second proposed by the pull request's plan for the weight
+  pick's records; the declaration's keys `components` and `weights_pick`, a component's key `weight`,
+  the kind `stored-sparse` and the weight pick's keys `record_sha256` and `last_release_read`; the
+  receipt key `fused_exact_cosine`, a key of the method's identity in the revision seal; the batch
+  events `predict_go_terms_batch.fused_exact_cosine_pool` and
+  `predict_go_terms_batch.fused_exact_cosine` with the field `queries_with_a_zero_vector`; the operation
+  category's tuning fields `batch_worker_memory_gigabytes` and `exact_pool_memory_share`; and the code
+  names of the module `protea.core.fused_exact_cosine` and its command line, of the fused search, of the
+  exact cosine path's shared pieces (aspect-separated retrieval among them) and of the leakage guard's
+  one reading of an encoding's training cut (`encoding_training_cut`). Spellings the model already
+  records with the same meaning are named beside the new names and not repeated, among them `kind`,
+  `dense`, `standardised-residue-words`, `embedding_config_id`, `alphabet`, `word_length`,
+  `standard_deviation_offset`, `model_name`, `declaration_sha256`, `references`, `megabytes`, `seconds`,
+  `pool_read` and `reading_seconds`. Two spellings the model already recorded with another meaning are
+  recorded again and are not counted as new: `components`, the model's own components, now also a fused
+  declaration's, and `record_sha256`, the UniRef50 extract's record in a sample's `prepare.json`, now
+  also the weight pick's record. The lists of code names name every code name the author accepted,
+  eleven of them spellings the model already records on other cards (`BACKEND`, `WORDS`, `Part`,
+  `component`, `declaration`, `declaration_sha256`, `model_name`, `configuration`,
+  `configuration_recipe`, `configuration_id` and `resolve`), as the residue word fingerprint's and the
+  weighted cosine fusion's lists do; they are not counted as new.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
