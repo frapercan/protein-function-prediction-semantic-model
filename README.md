@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.20, under review.
+Version 0.2.21, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -533,6 +533,17 @@ Version 0.2.20, under review.
   `protea/core/method_write.py`, `protea/core/code_revision.py` and its test module, were accepted in
   bulk under the author's rule of 2026-12-04, the list left for his review; they are recorded in a where
   label of their own on the same card. 21 names in 4 where labels, all new to the model.
+- Version 0.2.21 records the names of PROTEA #1411 on the code revision card. The stale job reaper
+  now settles, at its next pass, a RUNNING job whose claiming process is gone: a kill at the unit's own
+  memory limit fails the job at once, and any other death re-queues it within the lease path's budget.
+  The author accepted its six stored names on 2026-12-06 (ADR-D67, decision 16), with #1408 before the
+  worker-death check moved to #1411: the `job.started` keys `pid`, `process_start_ticks`, `boot_id` and
+  `pid_namespace`, which name the process that claimed the job; the error code `worker_died`; and the
+  job event `job.worker_died`. The pull request's 29 public code names, in
+  `protea/workers/worker_process.py`, `protea/workers/worker_died.py`, `protea/workers/stale_job_reaper.py`,
+  `protea/workers/base_worker.py` and its test module, were accepted in bulk under the author's rule of
+  2026-12-04, the list left for his review; private helpers are not recorded. 35 names in 4 where
+  labels, all new to the model.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

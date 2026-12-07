@@ -38,10 +38,12 @@
 # on the weighted cosine fusion card, accepted by the author on 2026-12-06, and the three flags of its
 # command line, which he accepted the same day after the names list; version 0.2.20 records the names
 # of PROTEA #1409, a memoized writer hands back a stored prediction set only when the running code
-# wrote it, on the code revision card, accepted by the author on 2026-12-06. See README.md, "Status".
+# wrote it, on the code revision card, accepted by the author on 2026-12-06; version 0.2.21 records
+# the names of PROTEA #1411, the stale job reaper settles a job whose worker process is gone, on the
+# code revision card, accepted by the author on 2026-12-06. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.20
+version: 0.2.21
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -239,6 +241,11 @@ description: >-
   names the author accepted on 2026-12-06 (same_revision, sets_not_reused and its entries' key
   differs_in), and the pull request's code names, accepted in bulk under his rule of 2026-12-04, the
   list left for his review.
+  Version 0.2.21 records the names of PROTEA #1411, in which the stale job reaper settles at its next
+  pass a job whose worker process is gone, on the code revision card: the six stored names the author
+  accepted on 2026-12-06 (the job.started keys pid, process_start_ticks, boot_id and pid_namespace, the
+  error code worker_died and the job event job.worker_died), and the pull request's code names,
+  accepted in bulk under his rule of 2026-12-04, the list left for his review.
 concepts:
 - id: go_term
   status: accepted
@@ -3290,6 +3297,49 @@ concepts:
     - '_read_dependency_revisions'
     - '_DEPENDENCIES_AT_IMPORT'
     - 'tests/test_a_stored_set_is_reused_only_by_the_code_that_wrote_it.py'
+  - where: "PROTEA #1411, the stale job reaper settles a job whose worker process is gone at its next pass, accepted by the author on 2026-12-06 (with #1408, before the worker-death check moved to #1411), keys of the job.started event that name the process that claimed the job, beside the code revision the job records (PROCESS_FIELDS in protea/workers/worker_process.py): its pid, its start time in clock ticks since boot (read by the function of the same spelling), the kernel's boot id and its pid namespace"
+    names:
+    - 'pid'
+    - 'process_start_ticks'
+    - 'boot_id'
+    - 'pid_namespace'
+  - where: "PROTEA #1411, the stale job reaper settles a job whose worker process is gone at its next pass, accepted by the author on 2026-12-06, error code of a job whose claimer is gone: killed at its own memory cgroup's limit, failed at the first pass, or a death past the max_lease_requeues budget the lease path shares"
+    names:
+    - 'worker_died'
+  - where: "PROTEA #1411, the stale job reaper settles a job whose worker process is gone at its next pass, accepted by the author on 2026-12-06, job event the reaper writes when it settles a job whose claimer is gone"
+    names:
+    - 'job.worker_died'
+  - where: "PROTEA #1411, the stale job reaper settles a job whose worker process is gone at its next pass, code names accepted in bulk under the author's rule of 2026-12-04, the list left for his review: in protea/workers/worker_process.py, the claiming process and whether it still runs (its recorded fields, the claimer, its state); in protea/workers/worker_died.py, what follows a gone claimer (the error code and event constants, the initial pid namespace, the kernel log read once per claim, the kill at the unit's own memory limit, the per-queue count of first deaths re-queued at once, the outcome and its words); in protea/workers/stale_job_reaper.py, the lease re-queue count made public; in protea/workers/base_worker.py, the parent rule both failures apply; and the test module. Private helpers are not recorded"
+    names:
+    - 'protea/workers/worker_process.py'
+    - 'PROCESS_FIELDS'
+    - 'Claimer'
+    - 'WorkerProcess'
+    - 'fields'
+    - 'this_process'
+    - 'claimer_state'
+    - 'protea/workers/worker_died.py'
+    - 'WORKER_DIED'
+    - 'WORKER_DIED_EVENT'
+    - 'INITIAL_PID_NAMESPACE'
+    - 'kernel_log_since'
+    - 'killed_at_its_own_memory_limit'
+    - 'MemoryLimitKills'
+    - 'new_pass'
+    - 'of_claim'
+    - 'of'
+    - 'latest_start'
+    - 'claimer_fields'
+    - 'memory_limit_message'
+    - 'ended_message'
+    - 'first_death_requeues_since'
+    - 'WorkerDeathOutcome'
+    - 'requeues'
+    - 'event'
+    - 'outcome_of_a_worker_death'
+    - 'lease_requeue_attempts'
+    - 'fail_parent_if_no_child_succeeded'
+    - 'tests/test_the_reaper_settles_a_job_whose_worker_died.py'
   deprecated_names:
   - 'revision stamp'
 # Version 0.2.7: split from the held-out test window in the naming round of 2026-11-30.
