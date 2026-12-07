@@ -36,10 +36,12 @@
 # the lexicon theme mass stored sparse, on the embedding configuration and the lexicon bank, accepted by
 # the author on 2026-12-05; version 0.2.19 records the names of PROTEA #1406, the fused exact cosine,
 # on the weighted cosine fusion card, accepted by the author on 2026-12-06, and the three flags of its
-# command line, which he accepted the same day after the names list. See README.md, "Status".
+# command line, which he accepted the same day after the names list; version 0.2.20 records the names
+# of PROTEA #1409, a memoized writer hands back a stored prediction set only when the running code
+# wrote it, on the code revision card, accepted by the author on 2026-12-06. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.19
+version: 0.2.20
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -232,6 +234,11 @@ description: >-
   2026-12-06 after the names list (--component, --pick-record-sha256 and --last-release-read); they are
   recorded in a where label of their own on the same card. Two spellings it records with another
   meaning are recorded again: components and record_sha256.
+  Version 0.2.20 records the names of PROTEA #1409, which makes a memoized writer hand back a stored
+  prediction set only when the running code wrote it, on the code revision card: the three stored
+  names the author accepted on 2026-12-06 (same_revision, sets_not_reused and its entries' key
+  differs_in), and the pull request's code names, accepted in bulk under his rule of 2026-12-04, the
+  list left for his review.
 concepts:
 - id: go_term
   status: accepted
@@ -3254,6 +3261,35 @@ concepts:
     - '_revision_words'
     - 'test_the_words_say_when_the_tree_has_moved'
     - 'test_the_reapers_startup_line_names_its_revision'
+  - where: "PROTEA #1409, a memoized writer hands back a stored prediction set only when the running code wrote it, accepted by the author on 2026-12-06, field of a job's result and of the writer's reuse event (run_*.already_read, apply_supervised_head.already_applied, <operation>.done): on a reuse, the revision fields the handed-back set shares with the running code, code_revision and dependency_revisions, spellings the model already records"
+    names:
+    - 'same_revision'
+  - where: "PROTEA #1409, a memoized writer hands back a stored prediction set only when the running code wrote it, accepted by the author on 2026-12-06, field of a job's result and of the writer's .done event: on a rerun, the newest ten stored sets of the same request (the same method on the same window, for the same declared target set, from the same inputs or receipt) that other code wrote, each named by prediction_set_id with the value it recorded for each revision field, under code_revision and dependency_revisions; for apply_regime_calibration it sits in each source's entry under sets. Running code that names no code (an unknown revision, a dirty tree, no sibling commits) reuses nothing and names nothing here"
+    names:
+    - 'sets_not_reused'
+  - where: "PROTEA #1409, a memoized writer hands back a stored prediction set only when the running code wrote it, accepted by the author on 2026-12-06, key of an entry of sets_not_reused: the revision fields in which the stored set differs from the running code"
+    names:
+    - 'differs_in'
+  - where: "PROTEA #1409, a memoized writer hands back a stored prediction set only when the running code wrote it, code names accepted in bulk under the author's rule of 2026-12-04, the list left for his review: in protea/core/method_write.py, the one reuse decision every memoized writer reads (the revision fields, which are the method seal's recorded identity, the number of sets named, the running code's revisions and a stored set's, the refusal of running code that names no code, the decision and its parts); in protea/core/code_revision.py, the sibling commits read once and stamped at import; and the test module"
+    names:
+    - 'REVISION_FIELDS'
+    - 'NOT_REUSED_NAMED'
+    - 'running_revisions'
+    - 'revisions_of'
+    - 'unnamed_running_code'
+    - 'ReuseDecision'
+    - 'reused'
+    - 'not_reused'
+    - 'not_compared_because'
+    - 'reuse_record'
+    - 'reuse_result'
+    - 'rerun_record'
+    - 'rerun_message'
+    - 'decide_reuse'
+    - 'decide_reuse_on_window'
+    - '_read_dependency_revisions'
+    - '_DEPENDENCIES_AT_IMPORT'
+    - 'tests/test_a_stored_set_is_reused_only_by_the_code_that_wrote_it.py'
   deprecated_names:
   - 'revision stamp'
 # Version 0.2.7: split from the held-out test window in the naming round of 2026-11-30.

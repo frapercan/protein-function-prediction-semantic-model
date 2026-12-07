@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.19, under review.
+Version 0.2.20, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -520,6 +520,19 @@ Version 0.2.19, under review.
   (`BACKEND`, `WORDS`, `Part`, `component`, `declaration`, `declaration_sha256`, `model_name`,
   `configuration`, `configuration_recipe`, `configuration_id` and `resolve`), as the residue word
   fingerprint's and the weighted cosine fusion's lists do; they are not counted as new.
+- Version 0.2.20 records the names of PROTEA #1409 on the code revision card. A memoized writer now
+  hands back a stored prediction set only when the running code wrote it, the same `code_revision` and
+  `dependency_revisions` the method seal compares; otherwise it runs again and writes a set that records
+  the running revision. The author accepted its three stored names on 2026-12-06 (ADR-D67, decision
+  16): `same_revision`, the field of a job's result and of the writer's reuse event that says which
+  revision fields the handed-back set shares with the running code; `sets_not_reused`, the field of a
+  job's result and of the writer's `.done` event that names, on a rerun, the newest ten stored sets of
+  the same request that other code wrote; and `differs_in`, the key of each of its entries naming the
+  revision fields that differ. The entries reuse spellings the model already records
+  (`prediction_set_id`, `code_revision`, `dependency_revisions`). The pull request's 18 code names, in
+  `protea/core/method_write.py`, `protea/core/code_revision.py` and its test module, were accepted in
+  bulk under the author's rule of 2026-12-04, the list left for his review; they are recorded in a where
+  label of their own on the same card. 21 names in 4 where labels, all new to the model.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
