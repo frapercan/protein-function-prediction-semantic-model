@@ -30,7 +30,7 @@ from pydantic import (
 
 
 metamodel_version = "1.12.0"
-version = "0.2.19"
+version = "0.2.20"
 
 
 class ConfiguredBaseModel(BaseModel):
