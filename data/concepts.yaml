@@ -43,10 +43,13 @@
 # code revision card, accepted by the author on 2026-12-06; version 0.2.22 adds the card of co-annotation
 # from known GO terms with the names of PROTEA #1414, and records the names of the platform's deploy 14
 # (PROTEA #1415 to #1417 and #1419 to #1421) and of the ladder's toy driver, accepted by the author on
-# 2026-12-07 and 2026-12-08, the code names in bulk under his rule of 2026-12-04. See README.md, "Status".
+# 2026-12-07 and 2026-12-08, the code names in bulk under his rule of 2026-12-04; version 0.2.23 records
+# the two choices of the regime calibration that PROTEA #1423 declares, the reading of co-annotation from
+# known GO terms and the order within a map's blocks, accepted by the author on 2026-12-08, on the card of
+# the fitting-window image of the adoption rule. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.22
+version: 0.2.23
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -257,7 +260,11 @@ description: >-
   gain origin axis of the strata (#1419), the calibration fits' finished windows kept in files (#1420)
   and the ladder's stage boards in the web (#1421), with the names of the ladder's toy driver; the
   stored names accepted by the author on 2026-12-08, the code names in bulk under his rule of
-  2026-12-04, the lists left for his review.
+  2026-12-04, the lists left for his review. Version 0.2.23 records two more choice labels of the
+  ladder declaration on the regime calibration's rung, accepted by the author on 2026-12-08 for PROTEA
+  #1423: the reading of co-annotation from known GO terms (its join and its shrinkage) and the order
+  within a map's blocks (a calibration that keeps the raw order within each block against the plain
+  one), with the pull request's code names in bulk under his rule of 2026-12-04.
 concepts:
 - id: go_term
   status: accepted
@@ -5875,6 +5882,8 @@ concepts:
     - 'calibration_identity'
     - 'reranker_objective'
     - 'lexicon_variant'
+    - 'co_annotation_reading'
+    - 'order_within_blocks'
   - where: PROTEA calibration and identity gate, accepted keys of the pick's payload and result
     names:
     - 'choice'
@@ -5898,6 +5907,12 @@ concepts:
     - 'fold_assignment_digest'
     - 'th_step'
     - 'picked'
+  - where: "PROTEA #1423, the regime calibration declares the co-annotation reading and the order within blocks as choices, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: the test class and its tests in tests/test_ladder_declaration.py"
+    names:
+    - 'TestTheRegimeCalibrationsChoices'
+    - 'test_the_regime_calibration_lists_its_three_choices'
+    - 'test_a_pick_declares_the_choice_and_its_confirmation_names_the_pick'
+    - 'test_a_pick_of_a_choice_no_rung_declares_is_refused'
     - 'reference_stays'
     - 'reason'
     - 'table'

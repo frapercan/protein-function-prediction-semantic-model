@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.22, under review.
+Version 0.2.23, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -563,6 +563,14 @@ Version 0.2.22, under review.
   the literature ladder card) and of the ladder's toy driver, the lists left for his review. #1418 adds
   only a private helper; private helpers are not recorded. 351 names in 35 where labels; 308 of the
   distinct names are new to the model.
+- Version 0.2.23 records two more choices of the regime calibration that PROTEA #1423 declares in
+  the ladder declaration, each picked by `pick_on_fitting_windows` and confirmed on its rung:
+  `co_annotation_reading`, the reading of co-annotation from known GO terms (its join and its
+  shrinkage), and `order_within_blocks`, a calibration that keeps the raw order within its maps'
+  blocks against the plain one. The author accepted both on 2026-12-08 for stage S8; they join
+  the card's list of accepted choice labels. The pull request's code names, its test class and three
+  tests, are recorded in bulk under his rule of 2026-12-04, the list left for his review. 6 names in
+  2 where labels, all new to the model.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
