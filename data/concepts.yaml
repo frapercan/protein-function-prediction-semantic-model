@@ -40,10 +40,13 @@
 # of PROTEA #1409, a memoized writer hands back a stored prediction set only when the running code
 # wrote it, on the code revision card, accepted by the author on 2026-12-06; version 0.2.21 records
 # the names of PROTEA #1411, the stale job reaper settles a job whose worker process is gone, on the
-# code revision card, accepted by the author on 2026-12-06. See README.md, "Status".
+# code revision card, accepted by the author on 2026-12-06; version 0.2.22 adds the card of co-annotation
+# from known GO terms with the names of PROTEA #1414, and records the names of the platform's deploy 14
+# (PROTEA #1415 to #1417 and #1419 to #1421) and of the ladder's toy driver, accepted by the author on
+# 2026-12-07 and 2026-12-08, the code names in bulk under his rule of 2026-12-04. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.21
+version: 0.2.22
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -246,6 +249,15 @@ description: >-
   accepted on 2026-12-06 (the job.started keys pid, process_start_ticks, boot_id and pid_namespace, the
   error code worker_died and the job event job.worker_died), and the pull request's code names,
   accepted in bulk under his rule of 2026-12-04, the list left for his review.
+  Version 0.2.22 adds the card of co-annotation from known GO terms, the native source for partial
+  knowledge of PROTEA #1414, with the names the author accepted for it on 2026-12-07 and its
+  calibration source kind, accepted on 2026-12-08, and records the names of the platform's deploy 14:
+  the restoration record of the regime calibration apply (#1415), the stored component names of the
+  fused exact cosine (#1416), the option that keeps the raw order within a map's blocks (#1417), the
+  gain origin axis of the strata (#1419), the calibration fits' finished windows kept in files (#1420)
+  and the ladder's stage boards in the web (#1421), with the names of the ladder's toy driver; the
+  stored names accepted by the author on 2026-12-08, the code names in bulk under his rule of
+  2026-12-04, the lists left for his review.
 concepts:
 - id: go_term
   status: accepted
@@ -1722,6 +1734,29 @@ concepts:
   - where: "PROTEA, the operation defined in protea/core/operations/stratify_evaluation.py"
     names:
     - 'stratify_evaluation'
+  - where: "PROTEA #1419, a gain origin axis that splits partial knowledge by what made each target's gains, accepted by the author on 2026-12-08, axis of the strata (protea/core/strata.py, GainOrigin) and query parameter of /strata/compare: what made a partial-knowledge target's gains in one aspect"
+    names:
+    - 'gain_origin'
+  - where: "PROTEA #1419, a gain origin axis that splits partial knowledge by what made each target's gains, accepted by the author on 2026-12-08, bands of the gain origin axis: a partial-knowledge target whose every gain in the aspect an edit to the Gene Ontology alone made, one with at least one gain a new direct annotation explains, and every no-knowledge and limited-knowledge target"
+    names:
+    - 'graph_only'
+    - 'new_annotation'
+    - 'not_partial_knowledge'
+  - where: "PROTEA #1419, a gain origin axis that splits partial knowledge by what made each target's gains, accepted by the author on 2026-12-08, key of the compare_paired_panels.stratum event: each panel's targets in the stratum"
+    names:
+    - 'n_in_stratum_by_panel'
+  - where: "PROTEA #1419, a gain origin axis that splits partial knowledge by what made each target's gains, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: in protea/core/strata.py and protea/core/own_graph_frame.py"
+    names:
+    - 'GainOrigin'
+    - 'AXIS_BANDS'
+    - 'gain_origin_for'
+    - 'gain_origin_in_cell'
+    - 'with_gain_origin'
+    - 'GainsByAspect'
+    - 'gains_by_aspect'
+    - 'graph_only_aspects'
+    - 'graph_only_aspects_of_window'
+    - 'own_graph_inputs'
   naming_conflict: >-
     Two schemes for the same axes; band is also a window and an interval; identity per method or per target.
 # Version 0.2.7: split from the stratum in the naming round of 2026-11-30.
@@ -1767,6 +1802,23 @@ concepts:
     names:
     - 'window_placement'
     - 'window_placement_target'
+  - where: "PROTEA #1419, a gain origin axis that splits partial knowledge by what made each target's gains, accepted by the author on 2026-12-08, column of window_placement_target (migration 1fead388ab15) and its check: the aspect codes, in the order P, F, C, in which a target is a partial-knowledge target whose every gain an edit to the Gene Ontology alone made, empty when none, NULL until place_window_targets is asked for its window again"
+    names:
+    - 'graph_only_aspects'
+    - 'ck_window_placement_target_graph_only_aspects'
+  - where: "PROTEA #1419, a gain origin axis that splits partial knowledge by what made each target's gains, accepted by the author on 2026-12-08, keys of place_window_targets's result and its job event"
+    names:
+    - 'gain_origin_by_aspect'
+    - 'graph_only_aspects_written'
+    - 'place_window_targets.graph_only_aspects_kept'
+  - where: "PROTEA #1419, a gain origin axis that splits partial knowledge by what made each target's gains, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: in protea/core/window_placement.py and protea/core/operations/place_window_targets.py"
+    names:
+    - 'kept_graph_only_aspects'
+    - 'GraphOnlyAspectsNotKeptError'
+    - 'GraphOnlyAspects'
+    - 'graph_only_aspects_for'
+    - 'window_truth'
+    - 'complete'
   deprecated_names:
   - 'nearest experimental donor identity'
 - id: method
@@ -3407,6 +3459,227 @@ concepts:
     - 'LadderOut'
     - 'model'
     - 'rungs'
+  - where: "The ladder's toy driver (laboratory code), deploy 14, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: the cells that decide a reading, the verdict read under bare names, the descriptive columns of a reading, the stage board's generator and the units of the driver's tests"
+    names:
+    - 'deciding_cells'
+    - 'verdict_read_under_bare_names'
+    - 'DESCRIPTIVE_COLUMNS'
+    - 'descriptive_rows'
+    - 'descriptive_by_column'
+    - 'descriptive_columns'
+    - 'checks/stage_board.py'
+    - 'ladder-check-ladder-tests-*'
+  - where: "PROTEA #1421, a board page per toy stage of the literature ladder, the front page's summary of the last one, and History marks for what came before the ladder, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: routes of the stage boards and anchors of the History page"
+    names:
+    - '/ladder/stages'
+    - '/ladder/stages/[stage]'
+    - '/ladder/stages/[stage]/readings/[reading]'
+    - '/history#results-before-the-ladder'
+    - '/history#toy-lines-before-the-boards'
+  - where: "PROTEA #1421, a board page per toy stage of the literature ladder, the front page's summary of the last one, and History marks for what came before the ladder, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: web components"
+    names:
+    - 'StageBoardView'
+    - 'StageReadingView'
+    - 'StageBoardsList'
+    - 'NineCells'
+    - 'HistoryMark'
+  - where: "PROTEA #1421, a board page per toy stage of the literature ladder, the front page's summary of the last one, and History marks for what came before the ladder, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: keys of a stage board (apps/web/lib/stageBoards/<stage>.json), each at its first appearance; its metric and count fields and its cell names are the records' own"
+    names:
+    - 'board.schemaVersion'
+    - 'board.stage'
+    - 'board.decidesNothing'
+    - 'board.generatedAt'
+    - 'board.window'
+    - 'board.window.id'
+    - 'board.window.label'
+    - 'board.window.cells'
+    - 'board.window.nBySetting'
+    - 'board.fittingWindows'
+    - 'board.parts'
+    - 'board.parts[].part'
+    - 'board.parts[].deploy'
+    - 'board.parts[].revision'
+    - 'board.parts[].startedAt'
+    - 'board.parts[].endedAt'
+    - 'board.parts[].jobs'
+    - 'board.parts[].byStatus'
+    - 'board.parts[].planned'
+    - 'board.parts[].planned.basis'
+    - 'board.parts[].firstAttemptSetAside'
+    - 'board.parts[].firstAttemptSetAside.stoppedOnJob'
+    - 'board.exitCheck'
+    - 'board.exitCheck.passed'
+    - 'board.exitCheck.items'
+    - 'board.exitCheck.items[].name'
+    - 'board.exitCheck.items[].ok'
+    - 'board.sources'
+    - 'board.sources[].record'
+    - 'board.sources[].role'
+    - 'board.sources[].sha256'
+    - 'board.metrics'
+    - 'board.readings'
+    - 'board.readings[].key'
+    - 'board.readings[].slug'
+    - 'board.readings[].kind'
+    - 'board.readings[].rung'
+    - 'board.readings[].rung.position'
+    - 'board.readings[].rung.concept'
+    - 'board.readings[].rung.family'
+    - 'board.readings[].declaration'
+    - 'board.readings[].readIn'
+    - 'board.readings[].ids'
+    - 'board.readings[].ids.evaluationResult'
+    - 'board.readings[].ids.operatingPoint'
+    - 'board.readings[].ids.declaredThreshold'
+    - 'board.readings[].ids.job'
+    - 'board.readings[].strataSha256'
+    - 'board.readings[].means'
+    - 'board.readings[].means.fmax_w.all'
+    - 'board.readings[].means.fmax_w.all.mean'
+    - 'board.readings[].means.fmax_w.flatMean'
+    - 'board.readings[].fitting'
+    - 'board.readings[].fitting.of'
+    - 'board.readings[].margins'
+    - 'board.readings[].margins.columns'
+    - 'board.readings[].margins.smallBelow'
+    - 'board.readings[].margins.homology'
+    - 'board.readings[].margins.length'
+    - 'board.readings[].margins.coverage'
+    - 'board.readings[].graphOnlyGains'
+    - 'board.readings[].graphOnlyGains.<cell>.with'
+    - 'board.readings[].graphOnlyGains.<cell>.without'
+    - 'board.readings[].graphOnlyGains.<cell>.reproducesTheStoredReading'
+    - 'board.readings[].configuration'
+    - 'board.readings[].inputStage'
+    - 'board.comparisons'
+    - 'board.comparisons[].metric'
+    - 'board.comparisons[].axis'
+    - 'board.comparisons[].nResamples'
+    - 'board.comparisons[].monteCarloError'
+    - 'board.comparisons[].ids.baselineEvaluationResult'
+    - 'board.comparisons[].ids.baselineDeclaredThreshold'
+    - 'board.comparisons[].payloadSha256'
+    - 'board.comparisons[].declaredPayloadSha256'
+    - 'board.comparisons[].declaredPayloadDiffersIn'
+    - 'board.comparisons[].stratum'
+    - 'board.comparisons[].secondary'
+    - 'board.comparisons[].secondary.cellStatuses'
+    - 'board.comparisons[].readAgainAfterRefusal'
+    - 'board.refusals'
+    - 'board.refusals[].comparison'
+    - 'board.refusals[].refusedWith'
+    - 'board.refusals[].fieldsNotDeclared'
+    - 'board.refusals[].then'
+    - 'board.refusals[].then.readAgainIn'
+    - 'board.refusals[].then.setAsideJobs'
+    - 'board.picks'
+    - 'board.picks[].choice'
+    - 'board.picks[].reference'
+    - 'board.picks[].picked'
+    - 'board.picks[].pickedIn'
+    - 'board.picks[].rule'
+    - 'board.picks[].candidates'
+    - 'board.picks[].candidates[].arm'
+    - 'board.picks[].candidates[].order'
+    - 'board.picks[].candidates[].out'
+    - 'board.picks[].candidates[].cellsGaining'
+    - 'board.picks[].candidates[].f_micro_w.fittingImage'
+    - 'board.picks[].candidates[].f_micro_w.gains'
+    - 'board.picks[].candidates[].f_micro_w.smallestGain'
+    - 'board.picks[].candidates[].fmax_w.toy'
+    - 'board.picks[].confirmation'
+    - 'board.failureReviews'
+    - 'board.failureReviews[].title'
+    - 'board.failureReviews[].findings'
+    - 'board.failureReviews[].findings[].lead'
+    - 'board.failureReviews[].findings[].points'
+    - 'board.failureReviews[].workedProteins'
+    - 'board.failureReviews[].workedProteins[].accession'
+    - 'board.failureReviews[].workedProteins[].cell'
+    - 'board.failureReviews[].workedProteins[].criterion'
+    - 'board.failureReviews[].workedProteins[].matches'
+    - 'board.failureReviews[].workedProteins[].cause'
+    - 'board.failureReviews[].levers'
+    - 'board.failureReviews[].levers[].rank'
+    - 'board.refusals[].then.standsAsRead'
+    - 'board.picks[].confirmation.notNeeded'
+  - where: "PROTEA #1421, a board page per toy stage of the literature ladder, the front page's summary of the last one, and History marks for what came before the ladder, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: keys of the front page's summary of the last stage (latestStage in apps/web/lib/ladderStatus.json), with the three values of a headline's role"
+    names:
+    - 'latestStage'
+    - 'latestStage.board'
+    - 'latestStage.endedAt'
+    - 'latestStage.rungs'
+    - 'latestStage.comparisons.read'
+    - 'latestStage.headline'
+    - 'latestStage.headline[].role'
+    - 'ours'
+    - 'calibratedMaximum'
+    - 'coverageGuarantee'
+    - 'latestStage.headline[].slug'
+    - 'latestStage.boardSha256'
+  - where: "PROTEA #1421, a board page per toy stage of the literature ladder, the front page's summary of the last one, and History marks for what came before the ladder, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: message keys in the five catalogues (stageBoard is a namespace; landing.read.stageBoard replaces landing.read.latest and landing.read.latestRung)"
+    names:
+    - 'stageBoard'
+    - 'nav.literatureLadder'
+    - 'nav.stageBoards'
+    - 'nav.stageReadings'
+    - 'evaluation.stageBoards'
+    - 'ladder.states.readWithoutStage'
+    - 'ladder.notes.headsReadAlone'
+    - 'landing.read.stageBoard'
+    - 'history.mark'
+    - 'history.markTitle'
+    - 'history.windowNotice'
+    - 'history.keptResultsTitle'
+    - 'history.keptResultsBody'
+    - 'history.keptResultsMarked'
+    - 'history.keptResultsWindow'
+    - 'history.keptResultsArms'
+    - 'history.toyLinesTitle'
+    - 'history.toyLinesIntro'
+    - 'history.toyLinesNext'
+    - 'history.toyLinesLatest'
+  - where: "PROTEA #1421, a board page per toy stage of the literature ladder, the front page's summary of the last one, and History marks for what came before the ladder, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: web code names in apps/web/lib, and the step of the web's workflow that runs its unit tests"
+    names:
+    - 'apps/web/lib/stageBoard.ts'
+    - 'StageBoard'
+    - 'StageReading'
+    - 'StageComparison'
+    - 'StageRefusal'
+    - 'StagePick'
+    - 'PickCandidate'
+    - 'ReviewSummary'
+    - 'StagePart'
+    - 'ReadingCell'
+    - 'MarginRow'
+    - 'GraphOnlySplit'
+    - 'DECIDES_NOTHING'
+    - 'TOY_WINDOW_LABELS'
+    - 'CELL_METRICS'
+    - 'VERDICTS'
+    - 'MARGIN_AXES'
+    - 'meansOf'
+    - 'weightedMean'
+    - 'flatMean'
+    - 'boardProblems'
+    - 'latestStageProblems'
+    - 'readingsByRung'
+    - 'verdictCounts'
+    - 'apps/web/lib/stageBoards/'
+    - 'STAGE_BOARDS'
+    - 'apps/web/lib/publishedBoards.ts'
+    - 'publishedBoard'
+    - 'publishedBoards'
+    - 'apps/web/lib/ladderStatus.ts'
+    - 'LatestStage'
+    - 'MeansWithN'
+    - 'apps/web/lib/history.ts'
+    - 'RESULTS_BEFORE_THE_LADDER'
+    - 'LABORATORY_ARMS_BEFORE_THE_LADDER'
+    - 'isResultBeforeTheLadder'
+    - 'isLaboratoryArmBeforeTheLadder'
+    - 'TOY_LINES_BEFORE_THE_BOARDS'
+    - 'Run the web''s unit tests'
 - id: rung
   status: accepted
   label_en: rung
@@ -4179,6 +4452,32 @@ concepts:
   - where: "PROTEA #1344, the ladder in the web, accepted label of the weight kind regime_calibration"
     names:
     - 'Regime calibration'
+  - where: "PROTEA #1415, the regime calibration apply records the restoration before the map, accepted by the author on 2026-12-08, key of an applied set's written counts (prediction_set.meta) and of the apply's result per source, holding the restoration counts rows_in, rows_out, raised and added, which the model already records; rows_read keeps its name and now counts the stored rows"
+    names:
+    - 'restoration_before_the_map'
+  - where: "PROTEA #1415, the regime calibration apply records the restoration before the map, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: in protea/core/operations/_calibration_apply.py"
+    names:
+    - 'input_counts'
+  - where: "PROTEA #1417, a regime calibration may keep the raw order within its maps' blocks, accepted by the author on 2026-12-08, field of FitRegimeCalibrationPayload, key of the fitted method's recipe (written only when true) and of the method seal's READING_RECIPE_KEYS: every fitted map reads a score by its block's level and its place in the block"
+    names:
+    - 'keep_raw_order_within_blocks'
+  - where: "PROTEA #1417, a regime calibration may keep the raw order within its maps' blocks, accepted by the author on 2026-12-08, key of a fitted map's document beside starts and values, each block's end, the largest score it pools, written only when the option is on"
+    names:
+    - 'ends'
+  - where: "PROTEA #1417, a regime calibration may keep the raw order within its maps' blocks, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: the step function's order-keeping read in protea/core/calibration/isotonic.py, and the test module"
+    names:
+    - 'keeping_raw_order'
+    - 'tests/test_calibration_maps_keep_the_raw_order.py'
+  - where: "PROTEA #1420, the fits keep finished windows in files and drop what only the fit reads, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: in protea/core/operations/_calibration_fit.py, protea/core/calibration/regime.py and protea/core/operations/fit_regime_calibration.py, and the test module"
+    names:
+    - 'spill'
+    - 'SpilledPiece'
+    - 'PIECE_COLUMNS'
+    - 'released'
+    - 'is_released'
+    - 'ScoredSource'
+    - 'declared_thresholds'
+    - 'tests/test_calibration_fit_keeps_finished_windows_in_files.py'
   deprecated_names:
   - 'parity_check'
   - 'fit_windows'
@@ -4330,6 +4629,9 @@ concepts:
   - where: "PROTEA #1344, the ladder in the web, accepted label of the weight kind calibrated_maximum"
     names:
     - 'Calibrated maximum'
+  - where: "PROTEA #1420, the fits keep finished windows in files and drop what only the fit reads, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: in protea/core/operations/fit_calibrated_maximum.py, rung 8's windows restored and written to files"
+    names:
+    - 'restored_windows'
   deprecated_names:
   - 'recipe.sources'
   - 'no_runner_up'
@@ -7662,6 +7964,9 @@ concepts:
     - 'EncodingCut'
     - 'fitted'
     - 'training_release'
+  - where: "PROTEA #1416, the fused exact cosine's description names each stored component by its model name, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: in protea/core/fused_exact_cosine.py"
+    names:
+    - 'stored_names'
   review_note: >-
     The definition joins dense banks into one bank, so a fused nearest neighbour score is one
     configuration's cosine. The fused exact cosine of PROTEA #1406 (ADR-D73) adds the same weighted sum
@@ -7732,6 +8037,158 @@ concepts:
     - 'queries_without_population_words'
     - 'pool_counted'
     - 'counting_seconds'
+# Version 0.2.22: co-annotation from known GO terms, a new concept of PROTEA #1414 (a native source for
+# partial knowledge, read at stage S8 of the ladder), proposed there with its definition
+# (PROPOSED_CONCEPTS) and accepted by the author on 2026-12-07 with the card's names. Its labels spell
+# the proposed name's "terms" as "GO terms", the one meaning the model gives the word; the id keeps the
+# proposed spelling.
+- id: co_annotation_from_known_terms
+  status: accepted
+  label_en: co-annotation from known GO terms
+  label_es: coanotación a partir de términos GO conocidos
+  candidate_names:
+  - co-annotation from known GO terms
+  canonical_name: co-annotation from known GO terms
+  top_category: method
+  definition_en: >-
+    Per aspect Y, a target's known leaves at t0 read as evidence for its new GO terms: P(t | k) =
+    (n(k, t) + m prior(t)) / (n(k, Y) + m) over the population's closed states at t0, the target left
+    out of its own counts, joined by the maximum or by noisy-OR with the prior as its leak; partial
+    knowledge reads the leaves of its own aspect, limited knowledge those of the others.
+  examples:
+  - co-annotation-noisy-or-shrinkage-1-experimental
+  external_match: >-
+    King, Foulger, Dwight, White and Roth (2003), predicting gene function from patterns of
+    annotation: the GO terms a gene already holds read as evidence for those it lacks.
+  current_names:
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, accepted by the author on 2026-12-07 (decision 3), operation (protea/core/operations/run_co_annotation.py, a job on protea.jobs that writes one reading's prediction set per window and population)"
+    names:
+    - 'run_co_annotation'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, accepted by the author on 2026-12-07 (decision 3), fields of RunCoAnnotationPayload: the join of a target's evidence and the shrinkage m toward the prior"
+    names:
+    - 'join'
+    - 'shrinkage'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, accepted by the author on 2026-12-07 (decision 3), value of the join: noisy-OR with the prior as its leak (max, the other join, is already recorded)"
+    names:
+    - 'noisy_or'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, accepted by the author on 2026-12-08, calibration source kind of a co-annotation set (calibration_stratum.SOURCE_KINDS and the calibration payloads' SourceKind), read by a regime calibration as a count map's set is"
+    names:
+    - 'co_annotation'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, the card's names accepted by the author on 2026-12-07 (decision 3), keys of the method's recipe (method.recipe) beside source, population, state, score and floor, which the model already records"
+    names:
+    - 'known_terms'
+    - 'candidates'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, the card's names accepted by the author on 2026-12-07 (decision 3), method codes: the join noisy-or or max, m in positional decimals with p for the point and never an exponent, the population experimental or reviewed-experimental"
+    names:
+    - 'co-annotation-<join>-shrinkage-<m>-<population>'
+    - 'noisy-or'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, the card's names accepted by the author on 2026-12-07 (decision 3), job events of run_co_annotation"
+    names:
+    - 'run_co_annotation.already_read'
+    - 'run_co_annotation.inputs'
+    - 'run_co_annotation.done'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, the card's names accepted by the author on 2026-12-07 (decision 3), keys of a co-annotation set's written counts"
+    names:
+    - 'targets'
+    - 'categories'
+    - 'targets_with_rows'
+    - 'rows'
+    - 'most_rows_per_target'
+    - 'terms_written'
+    - 'proteins_with_a_term'
+    - 'terms_counted'
+    - 'denominators'
+    - 'leaves_read'
+    - 'leaves_with_pairs'
+    - 'pairs'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, the card's names accepted by the author on 2026-12-07 (decision 3), the pair-count artifact: columns of the evidence table, co-annotation-counts.parquet (a GO term's own row has no known_go_id and holds n(t), a leaf's row has no go_id and holds n(k, aspect), a pair's row has both and holds n(k, t)), and its schema metadata"
+    names:
+    - 'known_go_id'
+    - 'go_id'
+    - 'aspect'
+    - 'proteins'
+    - 'population'
+    - 'population_sha256'
+    - 'denominators'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, the card's names accepted by the author on 2026-12-07 (decision 3), files of the method's bundle and their keys or columns: the reading (native_code, join and shrinkage), the targets' known GO terms (accession, go_id, aspect, leaf, and member, whether the target is a member of the population counted) and their denials"
+    names:
+    - 'co-annotation-counts.parquet'
+    - 'co-annotation.json'
+    - 'native_code'
+    - 'known-terms.parquet'
+    - 'accession'
+    - 'leaf'
+    - 'member'
+    - 'denials.parquet'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, code names accepted in bulk on 2026-12-07 (decision 3) under the author's rule of 2026-12-04, the list left for his review: in protea/core/co_annotation_counts.py"
+    names:
+    - 'protea/core/co_annotation_counts.py'
+    - 'Counted'
+    - 'counts'
+    - 'members'
+    - 'record'
+    - 'State'
+    - 'count_population'
+    - 'cycle_components'
+    - 'known_leaves'
+    - 'needed_leaves'
+    - 'target_knowledge'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, code names accepted in bulk on 2026-12-07 (decision 3) under the author's rule of 2026-12-04, the list left for his review: in protea/core/method_runtime/co_annotation.py"
+    names:
+    - 'protea/core/method_runtime/co_annotation.py'
+    - 'ASPECTS'
+    - 'BOUND_MARGIN'
+    - 'COUNT_TABLE'
+    - 'DENIALS_FILE'
+    - 'FILES'
+    - 'JOINS'
+    - 'KNOWN_TERMS_FILE'
+    - 'READING_FILE'
+    - 'ROOTS'
+    - 'AspectPairs'
+    - 'leaves'
+    - 'in_aspect'
+    - 'counts'
+    - 'Counts'
+    - 'terms'
+    - 'aspects'
+    - 'holders'
+    - 'denominators'
+    - 'pairs'
+    - 'span'
+    - 'same_as'
+    - 'Knowledge'
+    - 'known'
+    - 'denied'
+    - 'member'
+    - 'Reading'
+    - 'Row'
+    - 'co_annotation_rows'
+    - 'counts_table'
+    - 'evidence_leaves'
+    - 'knowledge_category'
+    - 'predict'
+    - 'read_counts'
+    - 'read_knowledge'
+    - 'read_reading'
+    - 'reading_document'
+    - 'scored'
+    - 'write_co_annotation_inputs'
+  - where: "PROTEA #1414, co-annotation from known GO terms, a native source for partial knowledge, code names accepted in bulk on 2026-12-07 (decision 3) under the author's rule of 2026-12-04, the list left for his review: in protea/core/operations/run_co_annotation.py and protea/core/_cut_state.py"
+    names:
+    - 'protea/core/operations/run_co_annotation.py'
+    - 'CoAnnotationRefused'
+    - 'RunCoAnnotationOperation'
+    - 'RunCoAnnotationPayload'
+    - 'fits_the_code'
+    - 'Join'
+    - 'JOINS_IN_WORDS'
+    - 'SHRINKAGE_CHARACTERS'
+    - 'TARGETS_PER_WRITE'
+    - 'method_code'
+    - 'method_spec'
+    - 'shrinkage_word'
+    - 'own_graph_cut_state_with_ontology'
 # Version 0.2.3: the file stage, a concept the author accepted on 2026-11-29.
 - id: file_stage
   status: accepted
