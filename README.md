@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.21, under review.
+Version 0.2.22, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -544,6 +544,25 @@ Version 0.2.21, under review.
   `protea/workers/base_worker.py` and its test module, were accepted in bulk under the author's rule of
   2026-12-04, the list left for his review; private helpers are not recorded. 35 names in 4 where
   labels, all new to the model.
+- Version 0.2.22 adds the card of co-annotation from known GO terms and records the names of the
+  platform's deploy 14. The card is the native source for partial knowledge of PROTEA #1414, after
+  King, Foulger, Dwight, White and Roth (2003): per aspect, a target's known leaves at t0 read as
+  evidence for its new GO terms over the population's closed states at t0, the target left out of its
+  own counts. The author accepted the concept, its operation `run_co_annotation`, its payload fields
+  `join` and `shrinkage`, the join's value `noisy_or` and the card's names in bulk on 2026-12-07
+  (decision 3), and its calibration source kind `co_annotation` on 2026-12-08. Its labels spell the
+  proposed name's "terms" as "GO terms", the one meaning the model gives the word; the id keeps the
+  proposed spelling. On 2026-12-08 he accepted the stored names of #1415 (`restoration_before_the_map`,
+  on the regime calibration card, where `rows_read` keeps its name and now counts the stored rows),
+  #1417 (`keep_raw_order_within_blocks` and the map key `ends`, on the same card) and #1419 (the axis
+  `gain_origin` and its bands `graph_only`, `new_annotation` and `not_partial_knowledge`, with an event
+  key, on the stratum card; the column `window_placement_target.graph_only_aspects`, its check, two
+  result keys and a job event on the closest identity card, beside the placement), and in bulk, under
+  his rule of 2026-12-04, the code names of #1414 to #1417, #1419 and #1420, of #1421's stage boards in
+  the web (routes, anchors, components, board keys, the front page's summary keys and message keys, on
+  the literature ladder card) and of the ladder's toy driver, the lists left for his review. #1418 adds
+  only a private helper; private helpers are not recorded. 351 names in 35 where labels; 308 of the
+  distinct names are new to the model.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

@@ -151,6 +151,16 @@ protein_function_prediction:closing_comparison a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "activity" .
 
+protein_function_prediction:co_annotation_from_known_terms a skos:Concept ;
+    skos:definition "Per aspect Y, a target's known leaves at t0 read as evidence for its new GO terms: P(t | k) = (n(k, t) + m prior(t)) / (n(k, Y) + m) over the population's closed states at t0, the target left out of its own counts, joined by the maximum or by noisy-OR with the prior as its leak; partial knowledge reads the leaves of its own aspect, limited knowledge those of the others."@en ;
+    skos:example "co-annotation-noisy-or-shrinkage-1-experimental" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "co-annotation from known GO terms"@en,
+        "coanotación a partir de términos GO conocidos"@es ;
+    protein_function_prediction_schema:external_match "King, Foulger, Dwight, White and Roth (2003), predicting gene function from patterns of annotation: the GO terms a gene already holds read as evidence for those it lacks." ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "method" .
+
 protein_function_prediction:code_revision a skos:Concept ;
     skos:definition "The revision of the code a record was produced under, which every record stamps."@en ;
     skos:hiddenLabel "revision stamp" ;
@@ -1260,7 +1270,7 @@ protein_function_prediction:world_source a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.21" ;
+    dcterms:hasVersion "0.2.22" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
@@ -1275,6 +1285,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:cell,
         protein_function_prediction:closest_identity,
         protein_function_prediction:closing_comparison,
+        protein_function_prediction:co_annotation_from_known_terms,
         protein_function_prediction:code_revision,
         protein_function_prediction:component,
         protein_function_prediction:confirmation_comparison,
