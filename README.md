@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.27, under review.
+Version 0.2.28, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -600,6 +600,13 @@ Version 0.2.27, under review.
   They are accepted in bulk under the author's rule of 2026-12-09 for names composed of names the
   model records; the list is left for his review. One reading name, whose arm key carries the token
   k5 the model does not record, waits for his word.
+- Version 0.2.28 records rung 11a's two comparators, which PROTEA #1428 fits as rules of the
+  calibrated maximum (GOLabeler's ensembles over every calibrated sub-source of a stack): the rule
+  values `weighted_vote_by_out_of_fold_average_precision` and `consensus`, which the author accepted as
+  spelled on 2026-12-09, on the card of the calibrated maximum and, as the ladder declaration's labels
+  of the comparators, on the card of the reranker over sources; the key of the fit's record that holds
+  a weighted vote's average precisions (`average_precisions`); and the rules' code names, accepted in
+  bulk under the author's rule of 2026-12-04, the list left for his review.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

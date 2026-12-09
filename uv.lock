@@ -939,7 +939,7 @@ wheels = [
 
 [[package]]
 name = "protein-function-prediction-semantic-model"
-version = "0.2.27"
+version = "0.2.28"
 source = { virtual = "." }
 
 [package.dev-dependencies]

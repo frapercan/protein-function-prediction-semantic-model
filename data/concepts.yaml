@@ -57,11 +57,14 @@
 # under the author's rule of 2026-12-09 for the apply's names composed of recorded names, the list left
 # for his review; version 0.2.27 records the names stage S8 of the literature ladder stores (its
 # sub-source labels, its pick candidates and the weights names of its readings, rung 7's groups, rung 8's
-# maxima and rung 9's ranker), accepted in bulk under the same rule, the list left for his review. See
-# README.md, "Status".
+# maxima and rung 9's ranker), accepted in bulk under the same rule, the list left for his review;
+# version 0.2.28 records rung 11a's two comparators of PROTEA #1428 (the rule values
+# weighted_vote_by_out_of_fold_average_precision and consensus, which the author accepted as spelled on
+# 2026-12-09, the record key average_precisions, and the code names, in bulk under his rule of
+# 2026-12-04, the list left for his review). See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.27
+version: 0.2.28
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -296,7 +299,13 @@ description: >-
   review. Version 0.2.27 records the names stage S8 of the literature ladder stores: the sub-source labels
   of its new members, the candidate labels of its picks on the fitting windows, and the weights names of
   its readings, rung 7's groups, rung 8's maxima and rung 9's ranker, accepted in bulk under the same
-  rule, the list left for his review.
+  rule, the list left for his review. Version 0.2.28 records rung 11a's two comparators, which PROTEA
+  #1428 fits as rules of the calibrated maximum: the rule values
+  weighted_vote_by_out_of_fold_average_precision and consensus, which the author accepted as spelled on
+  2026-12-09, on the cards of the calibrated maximum and of the reranker over sources (the ladder
+  declaration's labels); the key of the fit's record that holds a weighted vote's average precisions;
+  and the code names of the rules, accepted in bulk under the author's rule of 2026-12-04, the list left
+  for his review.
 concepts:
 - id: go_term
   status: accepted
@@ -4751,6 +4760,20 @@ concepts:
     - 'ladder-toy-identity-gate-version-2-without-supervised-head-multilayer-perceptron-keep-raw-order-within-blocks'
     - 'ladder-toy-identity-gate-version-2-without-supervised-head-per-term-logistic'
     - 'ladder-toy-identity-gate-version-2-without-supervised-head-per-term-logistic-keep-raw-order-within-blocks'
+  - where: "PROTEA #1428, rung 11a's comparators as two rules of fit_calibrated_maximum (GOLabeler's ensembles over every calibrated sub-source of a stack), accepted values of rule: the author accepted them as spelled on 2026-12-09"
+    names:
+    - 'weighted_vote_by_out_of_fold_average_precision'
+    - 'consensus'
+  - where: "PROTEA #1428, accepted the same day: the key of the fit's record holding a weighted vote's average precision per aspect and sub-source, in record.combination and in each of record.outer_folds"
+    names:
+    - 'average_precisions'
+  - where: "PROTEA #1428, code names accepted in bulk under the author's rule of 2026-12-04, the list left for his review: the two rules' functions and the combination's field (protea/core/calibration/maximum.py)"
+    names:
+    - 'average_precision'
+    - 'average_precisions_per_aspect'
+    - 'weighted_vote'
+    - 'consensus'
+    - 'Combination.average_precisions'
   deprecated_names:
   - 'recipe.sources'
   - 'no_runner_up'
@@ -5493,6 +5516,10 @@ concepts:
     - 'calibrated_columns'
     - 'AppliedCandidates'
     - 'applied_candidates'
+  - where: "PROTEA, the ladder declaration (_RERANKER_COMPARATORS), accepted labels of rung 11a's two comparators in the roles comparison_arm and comparator: the author accepted them as spelled on 2026-12-09; PROTEA #1428 fits them as rules of fit_calibrated_maximum"
+    names:
+    - 'weighted_vote_by_out_of_fold_average_precision'
+    - 'consensus'
   deprecated_names:
   - 'lafa_classifier'
   - 'lafa_self_prior'
