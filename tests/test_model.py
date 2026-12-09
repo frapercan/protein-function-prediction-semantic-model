@@ -199,6 +199,7 @@ LADDER = (
     ("count_map", "12a", "explainable-units"),
     ("segment_encoder", "12b", "world-model"),
     ("annotation_world_model", "12c", "world-model"),
+    ("stratum_mixture", "13", "embedding-reranker"),
 )
 
 

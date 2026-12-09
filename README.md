@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.24, under review.
+Version 0.2.25, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -577,6 +577,16 @@ Version 0.2.24, under review.
   code names; and `whiten_above_storage_noise`, the sixth search-space transform, which the space
   statistics justify in 11 of the 17 bank configurations PROTEA recorded. The author accepted them on
   2026-12-09 in one addendum. 83 names in 6 where labels.
+- Version 0.2.25 adds the card of the stratum mixture, the ladder's third learned combiner, at rung 13
+  (order 190, after the world model and before the coverage guarantee), with the names of PROTEA #1424:
+  its concept, method code, pin role and weights kind, accepted on 2026-12-08; its operations, payload
+  fields, document and table keys, stratum spellings, parquet columns and store key, accepted on
+  2026-12-09; and its code names in bulk under the author's rule of 2026-12-04, the list left for his
+  review. The table's header names the fold assignment `fold_assignment_digest`, the digest the
+  calibration's records already use, never the retired `fold_digest`. It also records four names of
+  PROTEA #1427 on the card of the reranker over sources (`feature_sources`, `objective`, `group`,
+  `best_bits`), with its weights kind and store prefix, accepted on 2026-12-09. 190 names in 20 where
+  labels, 135 of them new to the model.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
