@@ -49,10 +49,13 @@
 # the fitting-window image of the adoption rule; version 0.2.24 records the names of protea-contracts #58,
 # release 2.0.0: the nine source feature families of the trees over the sources with their 57 columns, and
 # the sixth search-space transform, whitening above the storage noise, accepted by the author on 2026-12-09
-# in one addendum. See README.md, "Status".
+# in one addendum; version 0.2.25 adds the card of the stratum mixture, the ladder's third learned
+# combiner (rung 13), with the names of PROTEA #1424, and records four names of PROTEA #1427 on the card
+# of the reranker over sources, accepted by the author on 2026-12-09, the code names in bulk under his
+# rule of 2026-12-04, the list left for his review. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.24
+version: 0.2.25
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -271,7 +274,16 @@ description: >-
   the names of protea-contracts #58 (release 2.0.0, feature schema v7): the nine source feature families
   of the trees over the sources and their 57 columns, the declared values of the column maximum_winner,
   and whiten_above_storage_noise, the sixth search-space transform, accepted by the author on 2026-12-09
-  in one addendum.
+  in one addendum. Version 0.2.25 adds the card of the stratum mixture, the ladder's third learned
+  combiner, at rung 13 (order 190, after the world model and before the coverage guarantee), with the
+  names of PROTEA #1424: its concept, method code, pin role and weights kind (accepted on 2026-12-08),
+  its operations, payload fields, document and table keys, stratum spellings, parquet columns and store
+  key (accepted on 2026-12-09), and its code names in bulk under the author's rule of 2026-12-04, the
+  list left for his review; the table's header names the fold assignment by the digest the calibration's
+  records already use, fold_assignment_digest, never the retired fold_digest. It also records four names
+  of PROTEA #1427 on the card of the reranker over sources (the export's feature_sources and group, the
+  fit's objective and the homology vote's best_bits), with its weights kind and store prefix, accepted
+  on 2026-12-09.
 concepts:
 - id: go_term
   status: accepted
@@ -5335,6 +5347,16 @@ concepts:
     names:
     - 'protea_contracts._source_feature_docs'
     - 'SOURCE_FEATURE_DOCS'
+  - where: "PROTEA #1427, rung 11a over the stored sources, accepted by the author on 2026-12-09: the field of ExportRerankerDatasetPayload naming the sources the export reads (protea/core/operations/export_reranker_dataset_from_sources.py), the fit's objective (FitRerankerOverSourcesPayload in protea/core/operations/fit_reranker_over_sources.py), the export's group key column (KEY_COLUMNS) and the homology vote's evidence column the source columns read (_EVIDENCE_COLUMNS in protea/core/operations/_reranker_source_rows.py)"
+    names:
+    - 'feature_sources'
+    - 'objective'
+    - 'group'
+    - 'best_bits'
+  - where: "PROTEA #1427, accepted the same day: the weights kind of the trees over the sources and the store prefix of their models"
+    names:
+    - 'reranker_over_sources'
+    - 'reranker-over-sources/<release>/<manifest sha256>'
   deprecated_names:
   - 'lafa_classifier'
   - 'lafa_self_prior'
@@ -8308,6 +8330,256 @@ concepts:
     - 'method_spec'
     - 'shrinkage_word'
     - 'own_graph_cut_state_with_ontology'
+# Version 0.2.25: the stratum mixture, the ladder's third learned combiner (rung 13), a new concept of
+# PROTEA #1424 (roadmap F1 and F2), with its names: the concept, its codes and its weights kind accepted by
+# the author on 2026-12-08 (Q23), the rest on 2026-12-09, the code names in bulk under his rule of
+# 2026-12-04, the list left for his review.
+- id: stratum_mixture
+  status: accepted
+  label_en: stratum mixture
+  label_es: mezcla por estrato
+  label_de: Mischung nach Schichten
+  label_pt: mistura por estrato
+  label_zh: 分层混合
+  candidate_names:
+  - stratum mixture
+  - routing by stratum
+  canonical_name: stratum mixture
+  top_category: method
+  definition_en: >-
+    A learned combiner after the closing comparison and before the coverage guarantee: the members'
+    calibrated, restored probabilities mixed by weights on the simplex per stratum at t0 (the t0
+    category and the aspect, then the identity band of the closest truth member, then the length
+    band), fitted out of fold by the information-accretion weighted cross-entropy, each stratum's
+    weights pulled toward its parent's with a strength chosen in inner folds and kept only when it
+    lowers the inner-fold loss. Each predicted GO term is explained by its stratum, the weights used
+    and its top contributing member. Also called routing by stratum.
+  examples:
+  - stratum-mixture-<12 hex of the content digest>
+  current_names:
+  - where: "PROTEA #1424, the stratum mixture, names accepted by the author on 2026-12-08 (Q23): the concept, its method code prefix and pin role, its weights kind, and the label alias"
+    names:
+    - 'stratum_mixture'
+    - 'stratum-mixture'
+    - 'stratum_mixture_weights'
+    - 'routing by stratum'
+  - where: "PROTEA #1424, accepted by the author on 2026-12-09: the two operations on protea.training, family embedding-reranker (FitStratumMixtureOperation in protea/core/operations/fit_stratum_mixture.py and ApplyStratumMixtureOperation in protea/core/operations/apply_stratum_mixture.py), and their job events"
+    names:
+    - 'fit_stratum_mixture'
+    - 'apply_stratum_mixture'
+    - 'fit_stratum_mixture.done'
+    - 'apply_stratum_mixture.done'
+  - where: "PROTEA #1424, accepted the same day: the method code, one per table, and the pin role of the table it pins (APPLIED_PIN_ROLES in protea/core/operating_point/declared_for.py; the code prefix in METHOD_NAME_OF_KIND, protea/core/operations/_calibration_records.py)"
+    names:
+    - 'stratum-mixture-<12 hex of the content digest>'
+    - 'stratum-mixture'
+  - where: "PROTEA #1424, accepted the same day: the weights kind (WEIGHT_KINDS in protea/infrastructure/orm/models/embedding/model_weights.py, registered as KIND in protea/core/operations/fit_stratum_mixture.py), declared where PROTEA lists the kinds that declare thresholds and explain their rows (DECLARING_WEIGHT_KINDS, EXPLAINING_KINDS and the apply's KINDS)"
+    names:
+    - 'stratum_mixture_weights'
+  - where: "PROTEA #1424, accepted the same day: fields of FitStratumMixturePayload, a member's fields, and the two values of weighting; one_member_per_stratum is the diagnostic selector (Q27), which the apply refuses but as a fitting-window check"
+    names:
+    - 'members'
+    - 'label'
+    - 'out_of_fold_weights_id'
+    - 'label_in_weights'
+    - 'weighting'
+    - 'simplex'
+    - 'one_member_per_stratum'
+  - where: "PROTEA #1424, accepted the same day: keys of the weights document, with the value of recipe.objective"
+    names:
+    - 'recipe.members'
+    - 'recipe.combination'
+    - 'recipe.objective'
+    - 'information-accretion weighted cross-entropy'
+    - 'recipe.weighting'
+    - 'recipe.levels'
+    - 'recipe.rule_version'
+    - 'table'
+    - 'table_sha256'
+    - 'table_artifact'
+  - where: "PROTEA #1424, accepted the same day: keys of the table document, the values of its levels and of an infinite strength, and a node's keys"
+    names:
+    - 'rule_version'
+    - 'levels'
+    - 'every row'
+    - 't0 category and aspect'
+    - 'identity band'
+    - 'length band'
+    - 'members'
+    - 'weighting'
+    - 'strength'
+    - 'infinite'
+    - 'nodes'
+    - 'key'
+    - 'level'
+    - 'kept'
+    - 'weights_level'
+    - 'weights'
+    - 'rows'
+    - 'mass'
+    - 'inner_loss_gain'
+  - where: "PROTEA #1424, accepted the same day: the spelling of a stratum's key, one example per level (every row; the evaluator cell; the cell and the identity band; the cell, the identity band and the length band)"
+    names:
+    - 'all'
+    - 'NK:MFO'
+    - 'NK:MFO|30-60'
+    - 'NK:MFO|30-60|<=512'
+  - where: "PROTEA #1424, accepted the same day: keys of the fit's record, beside outer_folds, full, training_folds, inner_curve and pooled_curve, which the nested selection records, and of the fit's result"
+    names:
+    - 'strengths'
+    - 'strength'
+    - 'kept_strata'
+    - 'strata'
+    - 'weighting'
+    - 'table_sha256'
+  - where: "PROTEA #1424, accepted the same day: keys of the apply's result and written counts, and the prediction set's meta key"
+    names:
+    - 'rows_mixed'
+    - 'rows_by_level'
+    - 'explanations'
+    - 'table_sha256'
+  - where: "PROTEA #1424, accepted the same day with the explanation's shape as built: keys of a row's explanation in prediction_explanation"
+    names:
+    - 'stratum'
+    - 'level'
+    - 'weights'
+    - 'top_member'
+  - where: "PROTEA #1424, accepted the same day: columns of the evidence parquet (meta.evidence_artifact) and its schema metadata key"
+    names:
+    - 'accession'
+    - 'go_id'
+    - 'stratum'
+    - 'level'
+    - 'top_member'
+    - 'score'
+    - 'mixed_score'
+    - 'member_probabilities'
+    - 'members'
+  - where: "PROTEA #1424, accepted the same day: columns of the table parquet, its schema metadata key and its header's keys; the header names the fold assignment by the digest the calibration's records already use"
+    names:
+    - 'stratum'
+    - 't0_category'
+    - 'aspect'
+    - 'identity_band'
+    - 'length_band'
+    - 'level'
+    - 'kept'
+    - 'weights_level'
+    - 'member'
+    - 'member_method_id'
+    - 'weight'
+    - 'rows'
+    - 'mass'
+    - 'inner_loss_gain'
+    - 'strength'
+    - 'stratum_mixture'
+    - 'rule_version'
+    - 'levels'
+    - 'weighting'
+    - 'members'
+    - 'out_of_fold_weights_id'
+    - 'label_in_weights'
+    - 'weights_sha256'
+    - 'method_id'
+    - 'fold_assignment_digest'
+    - 'fitting_windows'
+    - 'code_revision'
+  - where: "PROTEA #1424, accepted the same day: the store key of a table"
+    names:
+    - 'model-weights/stratum_mixture_weights/table-<sha256>.parquet'
+  - where: "PROTEA #1424, code names recorded in bulk under the author's rule of 2026-12-04, the list left for his review: the modules"
+    names:
+    - 'protea/core/stratum_mixture/__init__.py'
+    - 'protea/core/stratum_mixture/table.py'
+    - 'protea/core/stratum_mixture/fit.py'
+    - 'protea/core/stratum_mixture/apply.py'
+    - 'protea/core/operations/fit_stratum_mixture.py'
+    - 'protea/core/operations/apply_stratum_mixture.py'
+  - where: "PROTEA #1424, code names recorded in bulk under the same rule: the classes"
+    names:
+    - 'MixtureTable'
+    - 'TableNode'
+    - 'StratumTree'
+    - 'StratumUnreadable'
+    - 'MixtureFit'
+    - 'MixtureInputs'
+    - 'MixtureUnfittable'
+    - 'FitRows'
+    - 'FoldChoice'
+    - 'TreeWeights'
+    - 'Mixed'
+    - 'MixtureMember'
+    - 'FitStratumMixturePayload'
+    - 'FitStratumMixtureOperation'
+    - 'ApplyStratumMixtureOperation'
+    - 'MixtureContext'
+    - 'MixtureRows'
+    - 'RowPaths'
+    - 'Explained'
+  - where: "PROTEA #1424, code names recorded in bulk under the same rule: the functions"
+    names:
+    - 'leaf_path'
+    - 'key_of'
+    - 'level_of'
+    - 'key_text'
+    - 'canonical_order'
+    - 'canonical_bytes'
+    - 'read_parquet_header'
+    - 'render_strength'
+    - 'read_strength'
+    - 'fit_mixture'
+    - 'tree_pass'
+    - 'fold_loss'
+    - 'solve_weights'
+    - 'merged_rows'
+    - 'mix'
+    - 'loss'
+    - 'one_hot'
+    - 'candidate_strengths'
+    - 'mixed_scores'
+    - 'explanation'
+    - 'path_outside_photo'
+    - 'refuse_member'
+    - 'member_levels'
+    - 'member_method'
+    - 'information_accretion'
+    - 'member_columns'
+    - 'window_paths'
+    - 'mixture_rows'
+    - 'fit_table'
+    - 'table_header'
+    - 'table_key'
+    - 'put_table'
+    - 'member_rows'
+    - 'row_paths'
+    - 'explained_rows'
+    - 'method_name_of_kind'
+  - where: "PROTEA #1424, code names recorded in bulk under the same rule: the constants"
+    names:
+    - 'SIMPLEX'
+    - 'ONE_MEMBER_PER_STRATUM'
+    - 'WEIGHTINGS'
+    - 'STRENGTHS'
+    - 'EPSILON'
+    - 'LEVELS'
+    - 'KEY_LENGTH'
+    - 'ASPECTS'
+    - 'CATEGORIES'
+    - 'IDENTITY_BANDS'
+    - 'LENGTH_BANDS'
+    - 'WEIGHT_DECIMALS'
+    - 'RECORD_DECIMALS'
+    - 'INFINITE'
+    - 'RULE_VERSION'
+    - 'PARQUET_TYPES'
+    - 'PARQUET_COLUMNS'
+    - 'HEADER_KEY'
+    - 'EVIDENCE_TYPES'
+    - 'METHOD_NAME_OF_KIND'
+    - 'EXPLAINING_KINDS'
+  ladder_order: 190
+  ladder_position: '13'
+  method_family: embedding-reranker
 # Version 0.2.3: the file stage, a concept the author accepted on 2026-11-29.
 - id: file_stage
   status: accepted
