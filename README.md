@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.25, under review.
+Version 0.2.26, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -587,6 +587,12 @@ Version 0.2.25, under review.
   PROTEA #1427 on the card of the reranker over sources (`feature_sources`, `objective`, `group`,
   `best_bits`), with its weights kind and store prefix, accepted on 2026-12-09. 190 names in 20 where
   labels, 135 of them new to the model.
+- Version 0.2.26 records the names of PROTEA #1427's native apply of the trees over the sources on a
+  window, on the card of the reranker over sources: its operation and payload, the kinds it reads, its
+  event, the keys of what it wrote (among them `column_coverage`, which the fit's document also keeps),
+  and the code names of the apply and of the reading it shares with the export. The author accepted
+  them in bulk on 2026-12-09, under his rule for the apply's names composed of names the model
+  records; the list is left for his review.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

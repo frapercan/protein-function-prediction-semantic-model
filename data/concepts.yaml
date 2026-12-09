@@ -52,10 +52,13 @@
 # in one addendum; version 0.2.25 adds the card of the stratum mixture, the ladder's third learned
 # combiner (rung 13), with the names of PROTEA #1424, and records four names of PROTEA #1427 on the card
 # of the reranker over sources, accepted by the author on 2026-12-09, the code names in bulk under his
-# rule of 2026-12-04, the list left for his review. See README.md, "Status".
+# rule of 2026-12-04, the list left for his review; version 0.2.26 records the names of PROTEA #1427's
+# native apply of the trees over the sources on the card of the reranker over sources, accepted in bulk
+# under the author's rule of 2026-12-09 for the apply's names composed of recorded names, the list left
+# for his review. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.25
+version: 0.2.26
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -283,7 +286,11 @@ description: >-
   records already use, fold_assignment_digest, never the retired fold_digest. It also records four names
   of PROTEA #1427 on the card of the reranker over sources (the export's feature_sources and group, the
   fit's objective and the homology vote's best_bits), with its weights kind and store prefix, accepted
-  on 2026-12-09.
+  on 2026-12-09. Version 0.2.26 records the names of PROTEA #1427's native apply of the trees over the
+  sources on a window (its operation and payload, its event, the keys of what it wrote, and the code
+  names of the apply and of the reading it shares with the export), accepted in bulk under the author's
+  rule of 2026-12-09 for the apply's names composed of names the model records, the list left for his
+  review.
 concepts:
 - id: go_term
   status: accepted
@@ -5357,6 +5364,54 @@ concepts:
     names:
     - 'reranker_over_sources'
     - 'reranker-over-sources/<release>/<manifest sha256>'
+  - where: "PROTEA #1427, the native apply (protea/core/operations/apply_reranker_over_sources.py), accepted in bulk under the author's rule of 2026-12-09 for the apply's names composed of recorded names, the list left for his review: the operation and its payload, the kinds it reads, its event, its payload field naming the information accretion set and the meta key that records it"
+    names:
+    - 'apply_reranker_over_sources'
+    - 'ApplyRerankerOverSourcesOperation'
+    - 'ApplyRerankerOverSourcesPayload'
+    - 'KINDS'
+    - 'apply_reranker_over_sources.done'
+    - 'information_accretion_set_id'
+    - 'information_accretion_set'
+  - where: "PROTEA #1427, accepted under the same rule: the keys of the apply's written_counts (the window's targets and candidates, the rows read and those without an aspect, the restoration, the rows written, the coverage of each feature column, which the fit's document also keeps, and the check that the inputs come from the fitting windows' export)"
+    names:
+    - 'written_counts'
+    - 'targets'
+    - 'candidates'
+    - 'inputs'
+    - 'rows_read'
+    - 'rows_without_an_aspect'
+    - 'restoration'
+    - 'rows'
+    - 'column_coverage'
+    - 'fitting_window_check'
+  - where: "PROTEA #1427, code names accepted in bulk under the author's rule of 2026-12-04, the list left for his review: the apply's functions (protea/core/operations/apply_reranker_over_sources.py)"
+    names:
+    - 'stack_of'
+    - 'stack_inputs'
+    - 'accretion_table'
+    - 'already_applied_with_accretion'
+    - 'full_booster'
+    - 'feature_matrix'
+    - 'read_candidates'
+    - 'scored_window'
+  - where: "PROTEA #1427, code names accepted in bulk under the same rule: the reading the export and the apply share (protea/core/operations/_reranker_source_rows.py), which computes every source column with candidate_features"
+    names:
+    - 'KeptRows'
+    - 'benchmark_rows'
+    - 'with_aspect'
+    - 'aspect_rows'
+    - 'RawFrame'
+    - 'RawInput'
+    - 'read_raw'
+    - 'evidence_of'
+    - 'canonical_order'
+    - 'sub_source_readings'
+    - 'candidate_features'
+    - 'CalibratedInput'
+    - 'calibrated_columns'
+    - 'AppliedCandidates'
+    - 'applied_candidates'
   deprecated_names:
   - 'lafa_classifier'
   - 'lafa_self_prior'
