@@ -61,10 +61,13 @@
 # version 0.2.28 records rung 11a's two comparators of PROTEA #1428 (the rule values
 # weighted_vote_by_out_of_fold_average_precision and consensus, which the author accepted as spelled on
 # 2026-12-09, the record key average_precisions, and the code names, in bulk under his rule of
-# 2026-12-04, the list left for his review). See README.md, "Status".
+# 2026-12-04, the list left for his review); version 0.2.29 records the declared coverage of a prediction
+# set that PROTEA #1430 adds to the evaluator (covered_knowledge_categories, the results key and the
+# readers' label of a setting outside that coverage, its job events and its code names, accepted by the
+# author on 2026-12-09). See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.28
+version: 0.2.29
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -305,7 +308,10 @@ description: >-
   2026-12-09, on the cards of the calibrated maximum and of the reranker over sources (the ladder
   declaration's labels); the key of the fit's record that holds a weighted vote's average precisions;
   and the code names of the rules, accepted in bulk under the author's rule of 2026-12-04, the list left
-  for his review.
+  for his review. Version 0.2.29 records the declared coverage of a prediction set, which PROTEA #1430
+  adds to the evaluator: the knowledge categories a set declares it writes rows for
+  (covered_knowledge_categories), the results key and the readers' label of a setting recorded outside
+  that coverage, its job events and its code names, all accepted by the author on 2026-12-09.
 concepts:
 - id: go_term
   status: accepted
@@ -8803,3 +8809,71 @@ concepts:
   - where: PROTEA cluster status helper, accepted file name
     names:
     - 'deploy/cluster/manifest_status.sh'
+- id: declared_coverage
+  status: accepted
+  label_en: declared coverage of a prediction set
+  label_es: cobertura declarada de un conjunto de predicciones
+  candidate_names:
+  - declared coverage
+  - covered knowledge categories
+  canonical_name: declared coverage
+  top_category: data
+  definition_en: >-
+    The knowledge categories a prediction set declares it writes rows for, spelt as the values of the
+    knowledge category in their order; a set that declares none covers all three. A setting outside the
+    declaration has no number by declaration: the evaluator checks that the set holds no row on that
+    setting's targets (a protein of its truth, in the aspect of a GO term it gains there), runs no
+    evaluation and writes no file for it, and records it as outside the coverage, and every reader of
+    the result reads it so, neither as a failure nor as a missing file. A set derived from one set
+    carries its declaration on, one combining several covers what any of them covers, and the coverage
+    guarantee also covers every setting its declared thresholds name. Distinct from the coverage
+    guarantee, which forces GO terms into a set's rows.
+  examples:
+  - covered_knowledge_categories = [limited_knowledge, partial_knowledge], declared by co-annotation from known GO terms, which writes no row for a target without knowledge
+  current_names:
+  - where: "PROTEA #1430, the evaluator's declared coverage, accepted by the author on 2026-12-09, the one name the names gate reports against v0.2.28: the declared key of a prediction set's meta, classified as execution by the method seal (EXECUTION_META in protea/core/_method_seal_execution_meta.py), written by run_co_annotation and carried on by the calibration, stack, mixture, trees and guarantee applies"
+    names:
+    - 'covered_knowledge_categories'
+  - where: "PROTEA #1430, accepted the same day: the key of an evaluation result's results recording each setting outside its set's declared coverage, and the keys of its record (declared_by names the prediction set and the meta key)"
+    names:
+    - 'knowledge_categories_outside_the_declared_coverage'
+    - 'knowledge_category'
+    - 'targets'
+    - 'declared_by'
+    - 'prediction_set_id'
+    - 'meta_key'
+  - where: "PROTEA #1430, accepted the same day: the key under which a reader lists what a result leaves outside its set's coverage (the paired comparison's result, the declared threshold's document, the stratification summary, the window summary, the window page's comparisons, the exploration receipt), and the state the audit of the per-protein files and the exploration report label it with"
+    names:
+    - 'outside_the_declared_coverage'
+  - where: "PROTEA #1430, accepted the same day: job events and their fields"
+    names:
+    - 'evaluate_prediction_set.outside_the_declared_coverage'
+    - 'settings_outside_the_declared_coverage'
+    - 'compare_paired_panels.outside_the_declared_coverage'
+    - 'settings_outside_by_side'
+  - where: "PROTEA #1430, code names accepted the same day: protea/core/declared_coverage.py"
+    names:
+    - 'COVERED_KNOWLEDGE_CATEGORIES'
+    - 'OUTSIDE_THE_DECLARED_COVERAGE'
+    - 'LABEL_OUTSIDE_THE_DECLARED_COVERAGE'
+    - 'MalformedCoverageDeclaration'
+    - 'covered_settings'
+    - 'declaration'
+    - 'declaration_of_the_union'
+    - 'listed_outside'
+    - 'settings_outside_the_declared_coverage'
+    - 'cells_outside_the_declared_coverage'
+  - where: "PROTEA #1430, code names accepted the same day: protea/core/domain/cell.py, protea/core/operations/_evaluate_prediction_set_coverage.py, _calibration_records.py, run_co_annotation.py, read_operating_point.py, protea/api/routers/_stratum_drops.py and the evaluator's run context"
+    names:
+    - 'KNOWLEDGE_CATEGORY_OF_SETTING'
+    - 'SETTING_OF_KNOWLEDGE_CATEGORY'
+    - 'RowsOutsideTheDeclaredCoverage'
+    - 'settings_outside'
+    - 'refuse_rows_outside'
+    - 'outside_record'
+    - 'coverage_record'
+    - 'guaranteed_coverage'
+    - 'COVERED_SETTINGS'
+    - 'OUTSIDE_THE_DECLARED_COVERAGE_REASON'
+    - 'refuse_a_setting_outside_the_declared_coverage'
+    - 'outside_the_declared_coverage'

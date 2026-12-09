@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.28, under review.
+Version 0.2.29, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -607,6 +607,12 @@ Version 0.2.28, under review.
   of the comparators, on the card of the reranker over sources; the key of the fit's record that holds
   a weighted vote's average precisions (`average_precisions`); and the rules' code names, accepted in
   bulk under the author's rule of 2026-12-04, the list left for his review.
+- Version 0.2.29 records the declared coverage of a prediction set, which PROTEA #1430 adds to the
+  evaluator: the knowledge categories a set declares it writes rows for (`covered_knowledge_categories`,
+  which co-annotation from known GO terms declares as limited and partial knowledge), the results key and
+  the readers' label of a setting recorded outside that coverage
+  (`knowledge_categories_outside_the_declared_coverage`, `outside_the_declared_coverage`), its job events and
+  its code names, all accepted by the author on 2026-12-09.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
