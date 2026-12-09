@@ -55,10 +55,13 @@
 # rule of 2026-12-04, the list left for his review; version 0.2.26 records the names of PROTEA #1427's
 # native apply of the trees over the sources on the card of the reranker over sources, accepted in bulk
 # under the author's rule of 2026-12-09 for the apply's names composed of recorded names, the list left
-# for his review. See README.md, "Status".
+# for his review; version 0.2.27 records the names stage S8 of the literature ladder stores (its
+# sub-source labels, its pick candidates and the weights names of its readings, rung 7's groups, rung 8's
+# maxima and rung 9's ranker), accepted in bulk under the same rule, the list left for his review. See
+# README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.26
+version: 0.2.27
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -290,7 +293,10 @@ description: >-
   sources on a window (its operation and payload, its event, the keys of what it wrote, and the code
   names of the apply and of the reading it shares with the export), accepted in bulk under the author's
   rule of 2026-12-09 for the apply's names composed of names the model records, the list left for his
-  review.
+  review. Version 0.2.27 records the names stage S8 of the literature ladder stores: the sub-source labels
+  of its new members, the candidate labels of its picks on the fitting windows, and the weights names of
+  its readings, rung 7's groups, rung 8's maxima and rung 9's ranker, accepted in bulk under the same
+  rule, the list left for his review.
 concepts:
 - id: go_term
   status: accepted
@@ -4122,6 +4128,25 @@ concepts:
     names:
     - 'axis: ...'
     - 'method held still'
+  - where: "literature ladder driver, stage S8, the weights names of the new members' readings, accepted in bulk under the author's rule of 2026-12-09 for names composed of recorded names, the list left for his review"
+    names:
+    - 'ladder-toy-reading-ankh-base-full-length-raw-embedding-only-k1-as-nearest-neighbour-recipe-channels'
+    - 'ladder-toy-reading-ankh-base-level-1-raw-embedding-only-k1-as-level-experimental'
+    - 'ladder-toy-reading-ankh-base-level-3-raw-embedding-only-k1-as-level-plus-curated-inference'
+    - 'ladder-toy-reading-co-annotation-max-shrinkage-1-as-co-annotation-truth'
+    - 'ladder-toy-reading-co-annotation-max-shrinkage-10-as-co-annotation-truth'
+    - 'ladder-toy-reading-co-annotation-max-shrinkage-100-as-co-annotation-truth'
+    - 'ladder-toy-reading-co-annotation-noisy-or-shrinkage-1-as-co-annotation-truth'
+    - 'ladder-toy-reading-co-annotation-noisy-or-shrinkage-10-as-co-annotation-truth'
+    - 'ladder-toy-reading-co-annotation-noisy-or-shrinkage-100-as-co-annotation-truth'
+    - 'ladder-toy-reading-count-map-families-permissive-lexico-93k-as-count-map-truth'
+    - 'ladder-toy-reading-homology-bitscore-vote-channel-curated-as-bitscore-vote-curated'
+    - 'ladder-toy-reading-homology-bitscore-vote-channel-orthology-electronic-as-bitscore-vote-orthology-electronic'
+    - 'ladder-toy-reading-homology-bitscore-vote-channel-reviewed-field-electronic-as-bitscore-vote-reviewed-field-electronic'
+    - 'ladder-toy-reading-homology-bitscore-vote-channel-truth-as-bitscore-vote-truth'
+    - 'ladder-toy-reading-own-annotation-ranker-as-own-annotations-ranked-recipe-channels'
+    - 'ladder-toy-reading-supervised-head-multilayer-perceptron-as-supervised-head-multilayer-perceptron'
+    - 'ladder-toy-reading-supervised-head-per-term-logistic-as-supervised-head-per-term-logistic'
   ladder_order: 70
   ladder_position: '5'
 - id: operating_point_reading
@@ -4516,6 +4541,39 @@ concepts:
     - 'ScoredSource'
     - 'declared_thresholds'
     - 'tests/test_calibration_fit_keeps_finished_windows_in_files.py'
+  - where: "literature ladder driver, stage S8, the sub-source labels of the new members (sources[].label of fit_regime_calibration; sub_sources[].label and fit_inputs.label_in_weights of fit_calibrated_maximum; the inputs keys of apply_regime_calibration and apply_calibrated_maximum), accepted in bulk under the author's rule of 2026-12-09 for names composed of recorded names, the list left for his review"
+    names:
+    - 'bitscore_vote_truth'
+    - 'bitscore_vote_curated'
+    - 'bitscore_vote_orthology_electronic'
+    - 'bitscore_vote_reviewed_field_electronic'
+    - 'depth_5_similarity_vote'
+    - 'level_experimental'
+    - 'level_plus_curated_inference'
+    - 'nearest_neighbour_recipe_channels'
+    - 'count_map_truth'
+    - 'co_annotation_truth'
+    - 'own_annotations_ranked_recipe_channels'
+    - 'supervised_head_per_term_logistic'
+    - 'supervised_head_multilayer_perceptron'
+  - where: "literature ladder driver, stage S8, the weights names of rung 7's groups (version 2, each also with the raw order kept within blocks), accepted in bulk under the author's rule of 2026-12-09 for names composed of recorded names, the list left for his review"
+    names:
+    - 'ladder-toy-regime-calibration-version-2-bitscore-homology-vote'
+    - 'ladder-toy-regime-calibration-version-2-bitscore-homology-vote-keep-raw-order-within-blocks'
+    - 'ladder-toy-regime-calibration-version-2-co-annotation'
+    - 'ladder-toy-regime-calibration-version-2-co-annotation-keep-raw-order-within-blocks'
+    - 'ladder-toy-regime-calibration-version-2-count-map'
+    - 'ladder-toy-regime-calibration-version-2-count-map-keep-raw-order-within-blocks'
+    - 'ladder-toy-regime-calibration-version-2-fused-declaration'
+    - 'ladder-toy-regime-calibration-version-2-fused-declaration-keep-raw-order-within-blocks'
+    - 'ladder-toy-regime-calibration-version-2-own-annotation-ranker'
+    - 'ladder-toy-regime-calibration-version-2-own-annotation-ranker-keep-raw-order-within-blocks'
+    - 'ladder-toy-regime-calibration-version-2-per-category-depth-sets'
+    - 'ladder-toy-regime-calibration-version-2-per-category-depth-sets-keep-raw-order-within-blocks'
+    - 'ladder-toy-regime-calibration-version-2-supervised-heads'
+    - 'ladder-toy-regime-calibration-version-2-supervised-heads-keep-raw-order-within-blocks'
+    - 'ladder-toy-regime-calibration-version-2-version-one'
+    - 'ladder-toy-regime-calibration-version-2-version-one-keep-raw-order-within-blocks'
   deprecated_names:
   - 'parity_check'
   - 'fit_windows'
@@ -4670,6 +4728,29 @@ concepts:
   - where: "PROTEA #1420, the fits keep finished windows in files and drop what only the fit reads, code names accepted in bulk on 2026-12-08 under the author's rule of 2026-12-04, the list left for his review: in protea/core/operations/fit_calibrated_maximum.py, rung 8's windows restored and written to files"
     names:
     - 'restored_windows'
+  - where: "literature ladder driver, stage S8, the weights names of rung 8's maxima (version 2, without each new unit, and the three comparators; each also with the raw order kept within blocks), accepted in bulk under the author's rule of 2026-12-09 for names composed of recorded names, the list left for his review"
+    names:
+    - 'ladder-toy-identity-gate-version-2'
+    - 'ladder-toy-identity-gate-version-2-convex-mix-per-aspect'
+    - 'ladder-toy-identity-gate-version-2-homology-then-neighbour-cascade'
+    - 'ladder-toy-identity-gate-version-2-identity-weighted-mix'
+    - 'ladder-toy-identity-gate-version-2-keep-raw-order-within-blocks'
+    - 'ladder-toy-identity-gate-version-2-without-bitscore-homology-vote'
+    - 'ladder-toy-identity-gate-version-2-without-bitscore-homology-vote-keep-raw-order-within-blocks'
+    - 'ladder-toy-identity-gate-version-2-without-co-annotation'
+    - 'ladder-toy-identity-gate-version-2-without-co-annotation-keep-raw-order-within-blocks'
+    - 'ladder-toy-identity-gate-version-2-without-count-map'
+    - 'ladder-toy-identity-gate-version-2-without-count-map-keep-raw-order-within-blocks'
+    - 'ladder-toy-identity-gate-version-2-without-fused-declaration'
+    - 'ladder-toy-identity-gate-version-2-without-fused-declaration-keep-raw-order-within-blocks'
+    - 'ladder-toy-identity-gate-version-2-without-own-annotation-ranker'
+    - 'ladder-toy-identity-gate-version-2-without-own-annotation-ranker-keep-raw-order-within-blocks'
+    - 'ladder-toy-identity-gate-version-2-without-per-category-depth-sets'
+    - 'ladder-toy-identity-gate-version-2-without-per-category-depth-sets-keep-raw-order-within-blocks'
+    - 'ladder-toy-identity-gate-version-2-without-supervised-head-multilayer-perceptron'
+    - 'ladder-toy-identity-gate-version-2-without-supervised-head-multilayer-perceptron-keep-raw-order-within-blocks'
+    - 'ladder-toy-identity-gate-version-2-without-supervised-head-per-term-logistic'
+    - 'ladder-toy-identity-gate-version-2-without-supervised-head-per-term-logistic-keep-raw-order-within-blocks'
   deprecated_names:
   - 'recipe.sources'
   - 'no_runner_up'
@@ -6104,6 +6185,16 @@ concepts:
   - where: PROTEA calibration and identity gate, accepted job events
     names:
     - 'pick_on_fitting_windows.picked'
+  - where: "literature ladder driver, stage S8, the candidate labels of its picks on the fitting windows (pick_on_fitting_windows candidates[].label and reference): the co-annotation reading's six and the order within blocks' two, accepted in bulk under the author's rule of 2026-12-09 for names composed of recorded names, the list left for his review"
+    names:
+    - 'noisy_or_shrinkage_1'
+    - 'noisy_or_shrinkage_10'
+    - 'noisy_or_shrinkage_100'
+    - 'max_shrinkage_1'
+    - 'max_shrinkage_10'
+    - 'max_shrinkage_100'
+    - 'isotonic'
+    - 'keep_raw_order_within_blocks'
 - id: confirmation_comparison
   status: accepted
   label_en: confirmation comparison
@@ -7031,6 +7122,9 @@ concepts:
     - 'scores_differing_at_four_decimals'
     - 'rendered_as_the_reference'
     - 'at_full_precision'
+  - where: "literature ladder driver, stage S8, the weights name of rung 9's ranker, accepted in bulk under the author's rule of 2026-12-09 for names composed of recorded names, the list left for his review"
+    names:
+    - 'ladder-toy-own-annotation-ranker'
   ladder_order: 120
   ladder_position: '9'
   method_family: explainable-units
