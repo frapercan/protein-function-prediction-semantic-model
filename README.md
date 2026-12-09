@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.23, under review.
+Version 0.2.24, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -571,6 +571,12 @@ Version 0.2.23, under review.
   the card's list of accepted choice labels. The pull request's code names, its test class and three
   tests, are recorded in bulk under his rule of 2026-12-04, the list left for his review. 6 names in
   2 where labels, all new to the model.
+- Version 0.2.24 records the names of protea-contracts #58, release 2.0.0 (feature schema `v7`, 135
+  columns): the nine source feature families of the trees over the sources, their 57 columns and the
+  declared values of `maximum_winner`, on the card of the reranker over sources, with the module's two
+  code names; and `whiten_above_storage_noise`, the sixth search-space transform, which the space
+  statistics justify in 11 of the 17 bank configurations PROTEA recorded. The author accepted them on
+  2026-12-09 in one addendum. 83 names in 6 where labels.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

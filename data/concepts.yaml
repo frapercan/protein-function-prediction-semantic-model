@@ -46,10 +46,13 @@
 # 2026-12-07 and 2026-12-08, the code names in bulk under his rule of 2026-12-04; version 0.2.23 records
 # the two choices of the regime calibration that PROTEA #1423 declares, the reading of co-annotation from
 # known GO terms and the order within a map's blocks, accepted by the author on 2026-12-08, on the card of
-# the fitting-window image of the adoption rule. See README.md, "Status".
+# the fitting-window image of the adoption rule; version 0.2.24 records the names of protea-contracts #58,
+# release 2.0.0: the nine source feature families of the trees over the sources with their 57 columns, and
+# the sixth search-space transform, whitening above the storage noise, accepted by the author on 2026-12-09
+# in one addendum. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.23
+version: 0.2.24
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -264,7 +267,11 @@ description: >-
   ladder declaration on the regime calibration's rung, accepted by the author on 2026-12-08 for PROTEA
   #1423: the reading of co-annotation from known GO terms (its join and its shrinkage) and the order
   within a map's blocks (a calibration that keeps the raw order within each block against the plain
-  one), with the pull request's code names in bulk under his rule of 2026-12-04.
+  one), with the pull request's code names in bulk under his rule of 2026-12-04. Version 0.2.24 records
+  the names of protea-contracts #58 (release 2.0.0, feature schema v7): the nine source feature families
+  of the trees over the sources and their 57 columns, the declared values of the column maximum_winner,
+  and whiten_above_storage_noise, the sixth search-space transform, accepted by the author on 2026-12-09
+  in one addendum.
 concepts:
 - id: go_term
   status: accepted
@@ -3936,6 +3943,7 @@ concepts:
   - whiten
   - remove_dominant_directions
   - remove_dominant_directions_fixed_count
+  - whiten_above_storage_noise
   external_match: >-
     Mu and Viswanath 2018 (all-but-the-top); Su et al. (whitening); Bouras and Edwards 2026 (preprint)
   current_names:
@@ -3946,9 +3954,13 @@ concepts:
   - where: PROTEA, accepted names
     names:
     - search_space
+  - where: "protea-contracts #58, release 2.0.0, accepted by the author on 2026-12-09 in one addendum: the sixth EmbeddingTransform value, whitening through the covariance's own eigenvalues, each floored at the rounding variance of the bank's float16 storage; PROTEA #1425 implements it"
+    names:
+    - 'whiten_above_storage_noise'
   review_note: >-
-    A sixth value, whiten_above_storage_noise, enters only if the space statistics count directions
-    below the shrinkage or the storage floor, and then with the contracts' second release.
+    The sixth value, whiten_above_storage_noise, entered with the contracts' release 2.0.0: the space
+    statistics PROTEA recorded count directions below the shrinkage or the storage floor in 11 of its 17
+    bank configurations.
   ladder_order: 80
   ladder_position: '6'
   method_family: embedding-reranker
@@ -5231,6 +5243,98 @@ concepts:
   - where: "ladder design, accepted key of the trees' fit record (fit_reranker_over_sources), recorded when the pooled argmin round sits at the round bound; the bound becomes a recorded fit value (5,000 by default), and the full run doubles it"
     names:
     - 'round_bound_hit'
+  - where: "protea-contracts #58, release 2.0.0 (feature schema v7, 135 columns, digest 8e9b2908e40b), accepted by the author on 2026-12-09 in one addendum: the nine feature families of the trees over the sources (FEATURE_FAMILIES in src/protea_contracts/feature_schema.py); calibrated_maximum names one of them as well as the concept of its card"
+    names:
+    - 'source_calibrated'
+    - 'source_raw'
+    - 'source_presence'
+    - 'source_channels'
+    - 'homology_evidence'
+    - 'donor_admission'
+    - 'calibrated_maximum'
+    - 'term_information'
+    - 'own_representation_sources'
+  - where: "protea-contracts #58, accepted the same day: the 57 feature columns of those families, numeric and categorical, each documented by a FeatureDoc in src/protea_contracts/_source_feature_docs.py and declared absent from the retrieval-path research export, which writes them as NaN; the export over a window's stored sources fills them"
+    names:
+    - 'calibrated_own_annotations'
+    - 'calibrated_homology_vote'
+    - 'calibrated_neighbor'
+    - 'calibrated_term_frequency'
+    - 'calibrated_own_annotations_ranked'
+    - 'calibrated_head_per_term_logistic'
+    - 'calibrated_head_multilayer_perceptron'
+    - 'calibrated_count_map'
+    - 'calibrated_own_encoder_neighbor'
+    - 'calibrated_co_annotation'
+    - 'sources_proposing'
+    - 'raw_homology_vote'
+    - 'raw_neighbor'
+    - 'raw_term_frequency'
+    - 'raw_own_annotations_ranked'
+    - 'raw_head_per_term_logistic'
+    - 'raw_head_multilayer_perceptron'
+    - 'raw_count_map'
+    - 'raw_own_encoder_neighbor'
+    - 'raw_co_annotation'
+    - 'present_own_annotations'
+    - 'present_homology_vote'
+    - 'present_neighbor'
+    - 'present_own_annotations_ranked'
+    - 'present_head_per_term_logistic'
+    - 'present_head_multilayer_perceptron'
+    - 'present_count_map'
+    - 'present_own_encoder_neighbor'
+    - 'present_co_annotation'
+    - 'channel_own_annotations'
+    - 'channel_homology_vote'
+    - 'channel_neighbor'
+    - 'channels_proposing_own_annotations'
+    - 'channels_proposing_homology_vote'
+    - 'channels_proposing_neighbor'
+    - 'homology_identity_local'
+    - 'homology_identity_global'
+    - 'homology_bits'
+    - 'homology_log10_evalue'
+    - 'homology_total_weight'
+    - 'homology_hits_carrying'
+    - 'homology_twin'
+    - 'donor_route'
+    - 'donor_identity_band'
+    - 'maximum_calibrated'
+    - 'maximum_winner'
+    - 'maximum_runner_up'
+    - 'information_accretion'
+    - 'calibrated_theme_count_map'
+    - 'raw_theme_count_map'
+    - 'present_theme_count_map'
+    - 'calibrated_residue_words_neighbor'
+    - 'raw_residue_words_neighbor'
+    - 'present_residue_words_neighbor'
+    - 'calibrated_theme_mass_neighbor'
+    - 'raw_theme_mass_neighbor'
+    - 'present_theme_mass_neighbor'
+  - where: "protea-contracts #58, accepted the same day: the declared values of the categorical column maximum_winner, the sources whose calibrated probability the maximum took; the other categorical columns take values PROTEA already stores (the evidence channels and recipe_channels, the admission routes and no_donor, the homology bands)"
+    names:
+    - 'own_annotations'
+    - 'homology_vote'
+    - 'neighbor'
+    - 'term_frequency'
+    - 'own_annotations_ranked'
+    - 'head_per_term_logistic'
+    - 'head_multilayer_perceptron'
+    - 'count_map'
+    - 'own_encoder_neighbor'
+    - 'co_annotation'
+    - 'theme_count_map'
+    - 'residue_words_neighbor'
+    - 'theme_mass_neighbor'
+  - where: "protea-contracts #58, accepted the same day: the feature schema's version string (SCHEMA_VERSION)"
+    names:
+    - 'v7'
+  - where: "protea-contracts #58, code names accepted the same day: the module that documents the source families and its registry, kept apart so feature_docs.py stays within its size budget"
+    names:
+    - 'protea_contracts._source_feature_docs'
+    - 'SOURCE_FEATURE_DOCS'
   deprecated_names:
   - 'lafa_classifier'
   - 'lafa_self_prior'
