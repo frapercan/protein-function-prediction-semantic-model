@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.26, under review.
+Version 0.2.27, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -593,6 +593,13 @@ Version 0.2.26, under review.
   and the code names of the apply and of the reading it shares with the export. The author accepted
   them in bulk on 2026-12-09, under his rule for the apply's names composed of names the model
   records; the list is left for his review.
+- Version 0.2.27 records the names stage S8 of the literature ladder stores: the sub-source labels of
+  its new members (13, on the card of the regime calibration), the candidate labels of its picks on
+  the fitting windows (the co-annotation reading's six and the order within blocks' two), and the
+  weights names of its readings (17), rung 7's groups (16), rung 8's maxima (21) and rung 9's ranker.
+  They are accepted in bulk under the author's rule of 2026-12-09 for names composed of names the
+  model records; the list is left for his review. One reading name, whose arm key carries the token
+  k5 the model does not record, waits for his word.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
