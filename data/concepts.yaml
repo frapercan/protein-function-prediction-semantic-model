@@ -64,10 +64,14 @@
 # 2026-12-04, the list left for his review); version 0.2.29 records the declared coverage of a prediction
 # set that PROTEA #1430 adds to the evaluator (covered_knowledge_categories, the results key and the
 # readers' label of a setting outside that coverage, its job events and its code names, accepted by the
-# author on 2026-12-09). See README.md, "Status".
+# author on 2026-12-09); version 0.2.30 records the trees over the sources fitted on a cluster and read
+# back of PROTEA #1446 (the payload field trees_dir, accepted by the author on 2026-12-10, and the
+# stage's job, files, record keys, document key, event and code names) and the trees' progress events
+# of PROTEA #1445, those in bulk under his rule of 2026-12-04, the list left for his review. See
+# README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.29
+version: 0.2.30
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -311,7 +315,13 @@ description: >-
   for his review. Version 0.2.29 records the declared coverage of a prediction set, which PROTEA #1430
   adds to the evaluator: the knowledge categories a set declares it writes rows for
   (covered_knowledge_categories), the results key and the readers' label of a setting recorded outside
-  that coverage, its job events and its code names, all accepted by the author on 2026-12-09.
+  that coverage, its job events and its code names, all accepted by the author on 2026-12-09. Version
+  0.2.30 records the trees over the sources fitted on a cluster and read back, which PROTEA #1446 adds:
+  the payload field that names a cluster fit's folder (trees_dir), accepted by the author on 2026-12-10;
+  the stage's modules, command line, job, files and record keys, the weights document's key and the job
+  event that name the run (cluster_fit), and the code names; and the job events of PROTEA #1445 that
+  report a fit's progress, with their code names, those accepted in bulk under the author's rule of
+  2026-12-04, the list left for his review.
 concepts:
 - id: go_term
   status: accepted
@@ -5526,6 +5536,80 @@ concepts:
     names:
     - 'weighted_vote_by_out_of_fold_average_precision'
     - 'consensus'
+  - where: "PROTEA #1446, the trees over the sources fitted on a cluster and read back, accepted by the author on 2026-12-10: the field of FitRerankerOverSourcesPayload (protea/core/operations/fit_reranker_over_sources.py) that names the folder of a cluster stage's fit, on the host the job runs on, as head_dir names a head's for load_head_weights; beside it record_sha256, which the model records, names the sha256 of the fit's record"
+    names:
+    - 'trees_dir'
+  - where: "PROTEA #1446, accepted in bulk under the author's rule of 2026-12-04, the list left for his review: the modules of the trees as files and of their cluster stage (protea/core/reranker_sources/files.py and train.py), the stage's command line, and the flags of that command line beside --out and --revision, which the model records: the folder of the export's copy, the sha256 of its manifest and the objective"
+    names:
+    - 'protea.core.reranker_sources.files'
+    - 'protea.core.reranker_sources.train'
+    - 'python -m protea.core.reranker_sources.train'
+    - '--export'
+    - '--manifest-sha256'
+    - '--objective'
+  - where: "PROTEA #1446, accepted under the same rule: the cluster job, its positional arguments beside PYTHON, CODE_DIR, MANIFEST_SHA256, OUT and REVISION, which the model records, the two objectives OBJECTIVE takes beside both, which the model records (LightGBM's names, which the fit's payload takes), and the line that ends a job whose every fit succeeded"
+    names:
+    - 'deploy/cluster/reranker_over_sources_fit.sh'
+    - 'EXPORT_DIR'
+    - 'OBJECTIVE'
+    - 'binary'
+    - 'lambdarank'
+    - 'RERANKER_OVER_SOURCES_FITTED'
+  - where: "PROTEA #1446, accepted under the same rule: the files of a cluster fit's folder, which is written once, its record last: each fold model and the full model as LightGBM's model text, each grid point's inner curves, what the nested selection read, every row's out-of-fold score in the export's order, and the record; the arrays of curves.npz and of selection.npz beside pooled_curve and candidates, which the model records"
+    names:
+    - 'models/fold-<f>.txt'
+    - 'models/full.txt'
+    - 'curves.npz'
+    - 'selection.npz'
+    - 'out-of-fold.npy'
+    - 'trees.json'
+    - 'point_<p>'
+    - 'fold_<f>_curve'
+    - 'fold_<f>_candidates'
+    - 'full_candidates'
+  - where: "PROTEA #1446, accepted under the same rule: the keys of trees.json, the record a cluster fit writes last, and of its blocks, beside the ones the model records (status, objective, search, parameters, folds, outer_folds, full, rows, files, revision, environment, seconds, and their keys but LightGBM's parameter names, and the export's fold_assignment and fitting_windows): the export the fit read and its manifest's sha256, a choice's grid point, and the Python and LightGBM versions of the environment"
+    names:
+    - 'export'
+    - 'manifest_sha256'
+    - 'point'
+    - 'python'
+    - 'lightgbm'
+  - where: "PROTEA #1446, accepted under the same rule: the key of the trees' weights document that names a cluster stage's run, absent from a fit made on the platform and no part of a fit's identity (content_digest), and the job event that carries it; its keys beside record_sha256, revision, environment and seconds, which the model records: the rows whose stored out-of-fold scores the read gave again by their models, and the largest gap between a stored score and its model's"
+    names:
+    - 'cluster_fit'
+    - 'fit_reranker_over_sources.cluster_fit'
+    - 'reproduced_rows'
+    - 'largest_gap'
+  - where: "PROTEA #1446, code names accepted under the same rule: the refusal, functions and constants of protea/core/reranker_sources/files.py (the export's manifest name and row reader moved there from the operations, with KEY_COLUMNS, which the model records), and, in protea/core/operations/fit_reranker_over_sources.py, the read of a cluster fit and the choice between it and a fit made on the platform"
+    names:
+    - 'FilesRefused'
+    - 'held_to_the_export'
+    - 'read_fitted'
+    - 'write_fitted'
+    - 'read_export_manifest'
+    - 'export_paths'
+    - 'search_document'
+    - 'sha256_of'
+    - 'tree_rows'
+    - 'MANIFEST'
+    - 'TREES_READ'
+    - 'FITTED_RECORD'
+    - 'REPRODUCED_ROWS'
+    - 'REPRODUCED_TOLERANCE'
+    - 'cluster_trees'
+    - 'trees_of'
+  - where: "PROTEA #1445, accepted under the same rule: the job events of the trees' fit that report its progress, as each grid point's inner curves end and as each outer fold's model is trained, their field beside step, point, leaves, minimum_leaf, rounds, fold and training_rows, which the model records (the steps the fit reports, one fewer than the job's); and the code names of the search a fit makes, of its progress and its steps and the job's, and of the nested selection's and the curves' reports"
+    names:
+    - 'fit_reranker_over_sources.curve'
+    - 'fit_reranker_over_sources.fold'
+    - 'steps'
+    - 'TreeSearch'
+    - 'SEARCH'
+    - 'Progress'
+    - 'fit_steps'
+    - 'job_steps'
+    - 'on_fold'
+    - 'on_curve'
   deprecated_names:
   - 'lafa_classifier'
   - 'lafa_self_prior'
