@@ -69,10 +69,12 @@
 # stage's job, files, record keys, document key, event and code names) and the trees' progress events
 # of PROTEA #1445, those in bulk under his rule of 2026-12-04, the list left for his review; version
 # 0.2.31 records the names of the platform's deploy 18, under the same rule: the trees' pin role and
-# fitted method code of PROTEA #1447, the heads by evidence group of PROTEA #1432, #1438 and #1448, the
-# stratum mixture's members choice and member kinds of PROTEA #1440 and #1450, and the own-annotation
-# ranker's image-run method named by its fit of PROTEA #1449, whose fixed code is retired. See
-# README.md, "Status".
+# fitted method code of PROTEA #1447; the heads by evidence group of PROTEA #1432, #1437, #1438, #1439
+# and #1448 (the label rule and its records, the export's event, the blocks' method codes, the training
+# populations' names, and the flag rule fields of a declared set of photo members, whose digest names a
+# population); the stratum mixture's members choice and member kinds of PROTEA #1440 and #1450; and the
+# own-annotation ranker's image-run method named by its fit of PROTEA #1449, whose fixed code is
+# retired. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
 version: 0.2.31
@@ -329,13 +331,17 @@ description: >-
   18, under the same rule: the pin role under which the trees' fitted method pins their weights, which
   PROTEA #1447 adds to the roles a set is read at its own fit's thresholds by, and the trees' fitted
   method code; the label rule by evidence group of PROTEA #1432 (its value, its vocabulary rule, its
-  group column and the keys of its label record), the field of PROTEA #1438 that names the group whose
-  block an apply scores, and the labels of PROTEA #1448 that name a reading of each block; the stratum
-  mixture's one choice of PROTEA #1440 (mixture_members, also an accepted choice label of the ladder
-  declaration) with its code names, and the kinds of PROTEA #1450 it takes a member from
+  group column, the keys of its label record and the names of its mask columns), the event of PROTEA
+  #1437 that reports each part of the labels an export reads and the record of how the members of a
+  training set by evidence group were drawn, the field of PROTEA #1438 that names the group whose block
+  an apply scores, the method codes of the blocks and each label rule's canonical population, the names
+  of PROTEA #1439 for any other training population and the flag rule fields of a declared set of photo
+  members, whose digest names it, and the labels of PROTEA #1448 that name a reading of each block; the
+  stratum mixture's one choice of PROTEA #1440 (mixture_members, also an accepted choice label of the
+  ladder declaration) with its code names, and the kinds of PROTEA #1450 it takes a member from
   (MEMBER_KINDS), the trees over the sources among them; and the own-annotation ranker's image-run
-  method named by its fit, of PROTEA #1449, whose fixed code, short name and store key become
-  deprecated names.
+  method named by its fit, of PROTEA #1449, whose fixed code, short name and store key become deprecated
+  names.
 concepts:
 - id: go_term
   status: accepted
@@ -3948,6 +3954,11 @@ concepts:
   - where: protea-contracts, accepted names
     names:
     - donor_set_id
+  - where: "PROTEA #1439, accepted in bulk under the author's rule of 2026-12-04, the list left for his review: the fields of declare_photo_member_set's payload that declare the flag rule a set of photo members is chosen by, a member admitted when it carries at least one flag of the first (no condition when it is empty), every flag of the second and no flag of the third, payload fields since PROTEA #1314; with sample, which the model records, they are the declaration whose digest names a head's training population (DECLARATION_FIELDS in protea/core/heads/definitions.py)"
+    names:
+    - 'any_of'
+    - 'all_of'
+    - 'none_of'
 - id: window_sample
   status: accepted
   label_en: window sample
@@ -5339,9 +5350,34 @@ concepts:
     - 'triples'
     - 'terms_held'
     - 'no_data_rows'
+  - where: "PROTEA #1432, accepted under the same rule: the name of a mask column of a training set by evidence group, its group and its aspect joined by a colon, one per group and aspect (TrainingSet.mask_names, built in protea/core/heads/files.py), which the keys of members.labelled in a head's record head.json take (protea/core/heads/train.py); a training set of the experimental rule names its mask columns by the aspects alone"
+    names:
+    - '<evidence group>:<aspect>'
+  - where: "PROTEA #1437, accepted under the same rule: the job event export_head_training_set emits under the label rule by evidence group each time a part of the labels is read and written, and its field that counts the parts written so far, beside members, which the model records; and the block of the training manifest's members that says how the members of a training set by evidence group were drawn, with its keys beside rule, candidates and labelled_in_no_group, which the model records: the members left out for want of a stored vector, and the members trained on that lie outside the instance's fold assignment, each taking its own group's fold (protea/core/operations/export_head_training_set.py)"
+    names:
+    - 'export_head_training_set.part'
+    - 'part'
+    - 'drawn'
+    - 'without_a_vector'
+    - 'outside_fold_assignment'
   - where: "PROTEA #1438, accepted under the same rule: the field of apply_supervised_head's payload (ApplySupervisedHeadPayload in protea/core/operations/apply_supervised_head.py) that names the evidence group whose block of a head fitted by evidence group the apply scores, one method per group, spelled as the group column of PROTEA #1432; the one name the names gate reports for the heads by evidence group"
     names:
     - 'evidence_group'
+  - where: "PROTEA #1438, accepted under the same rule: the method codes of the blocks of a head fitted by evidence group, one method per group, each the head's code followed by its group, hyphens for underscores (method_code in protea/core/heads/definitions.py), and their short names at a cut; a block's code is followed by its training population's name where that is not the rule's canonical one. Only the multilayer perceptron is fitted by evidence group. And the canonical population of each label rule, which a head's method code and recipe leave unnamed (CANONICAL_POPULATION_OF): every annotated member for the rule by evidence group, and every experimental member for the experimental rule, so named since PROTEA #1435"
+    names:
+    - 'multilayer-perceptron-truth'
+    - 'multilayer-perceptron-curated'
+    - 'multilayer-perceptron-phylogenetic'
+    - 'multilayer-perceptron-orthology-electronic'
+    - 'multilayer-perceptron-reviewed-field-electronic'
+    - 'multilayer-perceptron-signature-electronic'
+    - 'multilayer-perceptron-<evidence group, hyphenated>-<cut>'
+    - 'every-annotated-member'
+    - 'every-experimental-member'
+  - where: "PROTEA #1439, accepted under the same rule: the name of a head's training population that is not its rule's canonical one, read from the rule that declared its members' set, so that one rule names one population at every cut (population_name in protea/core/heads/definitions.py): a sample is named by its size and any other rule by its members, each followed by the first eight hex characters of the rule's digest (declaration_digest); a head's method code and recipe carry the name. PROTEA #1435 named a sample by its members' count and the first eight hex characters of its set's content sha256"
+    names:
+    - 'sample-<size>-<8 hex of the declaration digest>'
+    - 'members-<8 hex of the declaration digest>'
   - where: "PROTEA #1448, accepted under the same rule: the labels of a reading of rung 10 (comparison_arm) that names one block of a head fitted by evidence group, by the head and the group its method code names, spelled with underscores (LABELS in protea/core/ladder_declaration.py); each joins two recorded names, the head multilayer_perceptron and an evidence channel. The per-term logistic has no block, and no_data enters no group"
     names:
     - 'multilayer_perceptron_truth'

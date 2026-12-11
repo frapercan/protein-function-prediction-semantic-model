@@ -625,16 +625,25 @@ Version 0.2.31, under review.
   PROTEA #1447 adds to the roles by which a set is read at the thresholds its own fit declared, and the
   trees' fitted method code (`reranker-over-sources-<12 hex of the content digest>`). On the card of the
   supervised head, the label rule by evidence group of PROTEA #1432
-  (`own_graph_cut_state_by_evidence_group`, its vocabulary rule, its group column and the keys of its
-  label record), the field of PROTEA #1438 that names the group whose block an apply scores
-  (`evidence_group`), and the six labels of PROTEA #1448 that name a reading of each block
-  (`multilayer_perceptron_truth` and five more). On the card of the stratum mixture, its one choice of
-  PROTEA #1440 (`mixture_members`, also an accepted choice label of the ladder declaration) with its code
-  names, and the kinds of PROTEA #1450 it takes a member from (`MEMBER_KINDS`), the trees over the
-  sources among them. On the card of the own-annotation ranker, its image-run method named by its fit,
-  of PROTEA #1449 (`own-annotation-ranker-<12 hex of the content digest>-container`, its short name,
-  the fit's code, the store key of a bundle input and `refuse_another_fit`); the fixed code that PROTEA
-  #1385 recorded, its short name and its store key become deprecated names.
+  (`own_graph_cut_state_by_evidence_group`, its vocabulary rule, its group column, the keys of its label
+  record and the names of its mask columns, `<evidence group>:<aspect>`); the event of PROTEA #1437 that
+  reports each part of the labels an export reads (`export_head_training_set.part`) and the record of how
+  the members of a training set by evidence group were drawn (`drawn`); the field of PROTEA #1438 that
+  names the group whose block an apply scores (`evidence_group`), the method codes of the blocks
+  (`multilayer-perceptron-truth` and five more, with their short names) and each label rule's canonical
+  population (`every-annotated-member`, `every-experimental-member`); the names of PROTEA #1439 for any
+  other training population (`sample-<size>-<8 hex of the declaration digest>`,
+  `members-<8 hex of the declaration digest>`); and the six labels of PROTEA #1448 that name a reading of
+  each block (`multilayer_perceptron_truth` and five more). On the card of the donor pool breadth, the
+  flag rule fields of a declared set of photo members (`any_of`, `all_of`, `none_of`), payload fields
+  since PROTEA #1314, whose digest names a head's training population since PROTEA #1439. On the card of
+  the stratum mixture, its one choice of PROTEA #1440 (`mixture_members`, also an accepted choice label
+  of the ladder declaration) with its code names, and the kinds of PROTEA #1450 it takes a member from
+  (`MEMBER_KINDS`), the trees over the sources among them. On the card of the own-annotation ranker, its
+  image-run method named by its fit, of PROTEA #1449
+  (`own-annotation-ranker-<12 hex of the content digest>-container`, its short name, the fit's code, the
+  store key of a bundle input and `refuse_another_fit`); the fixed code that PROTEA #1385 recorded, its
+  short name and its store key become deprecated names.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
