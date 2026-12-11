@@ -707,6 +707,9 @@ protein_function_prediction:out_of_fold_artifact a skos:Concept ;
 
 protein_function_prediction:own_annotation_ranker a skos:Concept ;
     skos:definition "Rung 9, the champion: gradient-boosted trees that rank a protein's own annotation candidates from their features, refit on the fitting windows with their rounds and leaves chosen by nested selection in the shared folds."@en ;
+    skos:hiddenLabel "bundle-inputs/own-annotation-ranker-container/<window>/<sha256>/<file>",
+        "own-annotation-ranker-container",
+        "own-annotation-ranker-container-<cut>" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "Ranker der eigenen Annotationen"@de,
         "own-annotation ranker"@en,
@@ -1297,7 +1300,7 @@ protein_function_prediction:world_source a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.30" ;
+    dcterms:hasVersion "0.2.31" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
