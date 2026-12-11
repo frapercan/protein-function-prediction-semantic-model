@@ -67,11 +67,12 @@
 # author on 2026-12-09); version 0.2.30 records the trees over the sources fitted on a cluster and read
 # back of PROTEA #1446 (the payload field trees_dir, accepted by the author on 2026-12-10, and the
 # stage's job, files, record keys, document key, event and code names) and the trees' progress events
-# of PROTEA #1445, those in bulk under his rule of 2026-12-04, the list left for his review. See
+# of PROTEA #1445, those in bulk under his rule of 2026-12-04, the list left for his review; version
+# 0.2.31 records the trees' pin role and fitted method code of PROTEA #1447, under the same rule. See
 # README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.30
+version: 0.2.31
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -321,7 +322,9 @@ description: >-
   the stage's modules, command line, job, files and record keys, the weights document's key and the job
   event that name the run (cluster_fit), and the code names; and the job events of PROTEA #1445 that
   report a fit's progress, with their code names, those accepted in bulk under the author's rule of
-  2026-12-04, the list left for his review.
+  2026-12-04, the list left for his review. Version 0.2.31 records the pin role under which the trees'
+  fitted method pins their weights, which PROTEA #1447 adds to the roles a set is read at its own fit's
+  thresholds by, and the trees' fitted method code, under the same rule.
 concepts:
 - id: go_term
   status: accepted
@@ -5610,6 +5613,10 @@ concepts:
     - 'job_steps'
     - 'on_fold'
     - 'on_curve'
+  - where: "PROTEA #1447, accepted under the same rule: the pin role under which the trees' fitted method pins their weights, an accepted value of APPLIED_PIN_ROLES (protea/core/operating_point/declared_for.py), so a set of the trees is read at the thresholds its own fit declared; and the trees' fitted method code, its prefix the kind's name (method_name_of_kind in protea/core/operations/_calibration_records.py), as the stratum mixture's"
+    names:
+    - 'reranker-over-sources'
+    - 'reranker-over-sources-<12 hex of the content digest>'
   deprecated_names:
   - 'lafa_classifier'
   - 'lafa_self_prior'

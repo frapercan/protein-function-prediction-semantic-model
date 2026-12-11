@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.30, under review.
+Version 0.2.31, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -620,6 +620,10 @@ Version 0.2.30, under review.
   event that name the run (`cluster_fit`), and the code names; and the job events of PROTEA #1445 that
   report a fit's progress (`fit_reranker_over_sources.curve` and `.fold`), with their code names, those
   accepted in bulk under the author's rule of 2026-12-04, the list left for his review.
+- Version 0.2.31 records, on the same card, the pin role under which the trees' fitted method pins their
+  weights (`reranker-over-sources`), which PROTEA #1447 adds to the roles by which a set is read at the
+  thresholds its own fit declared, and the trees' fitted method code
+  (`reranker-over-sources-<12 hex of the content digest>`), under the same rule.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
