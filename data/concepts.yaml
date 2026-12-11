@@ -5353,14 +5353,14 @@ concepts:
   - where: "PROTEA #1432, accepted under the same rule: the name of a mask column of a training set by evidence group, its group and its aspect joined by a colon, one per group and aspect (TrainingSet.mask_names, built in protea/core/heads/files.py), which the keys of members.labelled in a head's record head.json take (protea/core/heads/train.py); a training set of the experimental rule names its mask columns by the aspects alone"
     names:
     - '<evidence group>:<aspect>'
-  - where: "PROTEA #1437, accepted under the same rule: the job event export_head_training_set emits under the label rule by evidence group each time a part of the labels is read and written, and its field that counts the parts written so far, beside members, which the model records; and the block of the training manifest's members that says how the members of a training set by evidence group were drawn, with its keys beside rule, candidates and labelled_in_no_group, which the model records: the members left out for want of a stored vector, and the members trained on that lie outside the instance's fold assignment, each taking its own group's fold (protea/core/operations/export_head_training_set.py)"
+  - where: "PROTEA #1437, accepted under the same rule: the job event export_head_training_set emits under the label rule by evidence group each time a part of the labels is read and written, and its field that counts the parts read so far, beside members, which the model records; and the block of the training manifest's members that says how the members of a training set by evidence group were drawn, with its keys beside rule, candidates and labelled_in_no_group, which the model records: the members left out for want of a stored vector, and the members trained on that lie outside the instance's fold assignment, each taking the fold of its fold group (protea/core/operations/export_head_training_set.py)"
     names:
     - 'export_head_training_set.part'
     - 'part'
     - 'drawn'
     - 'without_a_vector'
     - 'outside_fold_assignment'
-  - where: "PROTEA #1438, accepted under the same rule: the field of apply_supervised_head's payload (ApplySupervisedHeadPayload in protea/core/operations/apply_supervised_head.py) that names the evidence group whose block of a head fitted by evidence group the apply scores, one method per group, spelled as the group column of PROTEA #1432; the one name the names gate reports for the heads by evidence group"
+  - where: "PROTEA #1438, accepted under the same rule: the field of apply_supervised_head's payload (ApplySupervisedHeadPayload in protea/core/operations/apply_supervised_head.py) that names the evidence group whose block of a head fitted by evidence group the apply scores, one method per group, spelled as the group column of PROTEA #1432, and also a key of the block's method recipe (method_spec in apply_supervised_head.py); the one name the names gate reports for the heads by evidence group"
     names:
     - 'evidence_group'
   - where: "PROTEA #1438, accepted under the same rule: the method codes of the blocks of a head fitted by evidence group, one method per group, each the head's code followed by its group, hyphens for underscores (method_code in protea/core/heads/definitions.py), and their short names at a cut; a block's code is followed by its training population's name where that is not the rule's canonical one. Only the multilayer perceptron is fitted by evidence group. And the canonical population of each label rule, which a head's method code and recipe leave unnamed (CANONICAL_POPULATION_OF): every annotated member for the rule by evidence group, and every experimental member for the experimental rule, so named since PROTEA #1435"
@@ -5374,7 +5374,7 @@ concepts:
     - 'multilayer-perceptron-<evidence group, hyphenated>-<cut>'
     - 'every-annotated-member'
     - 'every-experimental-member'
-  - where: "PROTEA #1439, accepted under the same rule: the name of a head's training population that is not its rule's canonical one, read from the rule that declared its members' set, so that one rule names one population at every cut (population_name in protea/core/heads/definitions.py): a sample is named by its size and any other rule by its members, each followed by the first eight hex characters of the rule's digest (declaration_digest); a head's method code and recipe carry the name. PROTEA #1435 named a sample by its members' count and the first eight hex characters of its set's content sha256"
+  - where: "PROTEA #1439, accepted under the same rule: the name of a head's training population that is not its rule's canonical one, read from the rule that declared its members' set, so that one rule names one population at every cut (population_name in protea/core/heads/definitions.py): a sample is named sample-<size>-<8 hex> and any other rule members-<8 hex>, <8 hex> being the first eight hex characters of the rule's digest (declaration_digest); a head's method code and recipe carry the name. PROTEA #1435 named a sample by its members' count and the first eight hex characters of its set's content sha256"
     names:
     - 'sample-<size>-<8 hex of the declaration digest>'
     - 'members-<8 hex of the declaration digest>'
@@ -5681,7 +5681,7 @@ concepts:
     - 'job_steps'
     - 'on_fold'
     - 'on_curve'
-  - where: "PROTEA #1447, accepted under the same rule: the pin role under which the trees' fitted method pins their weights, an accepted value of APPLIED_PIN_ROLES (protea/core/operating_point/declared_for.py), so a set of the trees is read at the thresholds its own fit declared; and the trees' fitted method code, its prefix the kind's name (method_name_of_kind in protea/core/operations/_calibration_records.py), as the stratum mixture's"
+  - where: "PROTEA #1447, accepted under the same rule: the pin role under which the trees' fitted method pins their weights, an accepted value of APPLIED_PIN_ROLES (protea/core/operating_point/declared_for.py), so a set of the trees is read at the thresholds its own fit declared; and the trees' fitted method code, written since PROTEA #1427: the kind's slug followed by the first twelve hex characters of the fit's content digest (method_code in protea/core/operations/_calibration_records.py)"
     names:
     - 'reranker-over-sources'
     - 'reranker-over-sources-<12 hex of the content digest>'
