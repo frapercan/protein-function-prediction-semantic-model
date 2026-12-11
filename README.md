@@ -620,10 +620,21 @@ Version 0.2.31, under review.
   event that name the run (`cluster_fit`), and the code names; and the job events of PROTEA #1445 that
   report a fit's progress (`fit_reranker_over_sources.curve` and `.fold`), with their code names, those
   accepted in bulk under the author's rule of 2026-12-04, the list left for his review.
-- Version 0.2.31 records, on the same card, the pin role under which the trees' fitted method pins their
-  weights (`reranker-over-sources`), which PROTEA #1447 adds to the roles by which a set is read at the
-  thresholds its own fit declared, and the trees' fitted method code
-  (`reranker-over-sources-<12 hex of the content digest>`), under the same rule.
+- Version 0.2.31 records the names of the platform's deploy 18, under the same rule. On the same card,
+  the pin role under which the trees' fitted method pins their weights (`reranker-over-sources`), which
+  PROTEA #1447 adds to the roles by which a set is read at the thresholds its own fit declared, and the
+  trees' fitted method code (`reranker-over-sources-<12 hex of the content digest>`). On the card of the
+  supervised head, the label rule by evidence group of PROTEA #1432
+  (`own_graph_cut_state_by_evidence_group`, its vocabulary rule, its group column and the keys of its
+  label record), the field of PROTEA #1438 that names the group whose block an apply scores
+  (`evidence_group`), and the six labels of PROTEA #1448 that name a reading of each block
+  (`multilayer_perceptron_truth` and five more). On the card of the stratum mixture, its one choice of
+  PROTEA #1440 (`mixture_members`, also an accepted choice label of the ladder declaration) with its code
+  names, and the kinds of PROTEA #1450 it takes a member from (`MEMBER_KINDS`), the trees over the
+  sources among them. On the card of the own-annotation ranker, its image-run method named by its fit,
+  of PROTEA #1449 (`own-annotation-ranker-<12 hex of the content digest>-container`, its short name,
+  the fit's code, the store key of a bundle input and `refuse_another_fit`); the fixed code that PROTEA
+  #1385 recorded, its short name and its store key become deprecated names.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

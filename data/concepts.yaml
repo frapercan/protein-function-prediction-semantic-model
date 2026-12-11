@@ -68,7 +68,10 @@
 # back of PROTEA #1446 (the payload field trees_dir, accepted by the author on 2026-12-10, and the
 # stage's job, files, record keys, document key, event and code names) and the trees' progress events
 # of PROTEA #1445, those in bulk under his rule of 2026-12-04, the list left for his review; version
-# 0.2.31 records the trees' pin role and fitted method code of PROTEA #1447, under the same rule. See
+# 0.2.31 records the names of the platform's deploy 18, under the same rule: the trees' pin role and
+# fitted method code of PROTEA #1447, the heads by evidence group of PROTEA #1432, #1438 and #1448, the
+# stratum mixture's members choice and member kinds of PROTEA #1440 and #1450, and the own-annotation
+# ranker's image-run method named by its fit of PROTEA #1449, whose fixed code is retired. See
 # README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
@@ -322,9 +325,17 @@ description: >-
   the stage's modules, command line, job, files and record keys, the weights document's key and the job
   event that name the run (cluster_fit), and the code names; and the job events of PROTEA #1445 that
   report a fit's progress, with their code names, those accepted in bulk under the author's rule of
-  2026-12-04, the list left for his review. Version 0.2.31 records the pin role under which the trees'
-  fitted method pins their weights, which PROTEA #1447 adds to the roles a set is read at its own fit's
-  thresholds by, and the trees' fitted method code, under the same rule.
+  2026-12-04, the list left for his review. Version 0.2.31 records the names of the platform's deploy
+  18, under the same rule: the pin role under which the trees' fitted method pins their weights, which
+  PROTEA #1447 adds to the roles a set is read at its own fit's thresholds by, and the trees' fitted
+  method code; the label rule by evidence group of PROTEA #1432 (its value, its vocabulary rule, its
+  group column and the keys of its label record), the field of PROTEA #1438 that names the group whose
+  block an apply scores, and the labels of PROTEA #1448 that name a reading of each block; the stratum
+  mixture's one choice of PROTEA #1440 (mixture_members, also an accepted choice label of the ladder
+  declaration) with its code names, and the kinds of PROTEA #1450 it takes a member from
+  (MEMBER_KINDS), the trees over the sources among them; and the own-annotation ranker's image-run
+  method named by its fit, of PROTEA #1449, whose fixed code, short name and store key become
+  deprecated names.
 concepts:
 - id: go_term
   status: accepted
@@ -5318,6 +5329,27 @@ concepts:
     - '_vectors'
     - 'declare_targets'
     - 'make_head_world'
+  - where: "PROTEA #1432, the label rule by evidence group, accepted in bulk under the author's rule of 2026-12-04, the list left for his review: the rule's value, which a payload's label_rule names (EVIDENCE_LABEL_RULE in protea/core/heads/evidence_labels.py); the value of the vocabulary rule of a head grouped by evidence, one output block per group (GROUPED_VOCABULARY_RULE in protea/core/heads/definitions.py); the group column of a grouped training set's labels.parquet and terms.parquet (GROUP_COLUMN in protea/core/heads/files.py); and the keys of the rule's label record, which the training set's manifest holds beside label_rule, members, members_denied_a_term, parts and groups (and per group labelled, pairs and build): the groups in their order, the members labelled in no group, the (member, GO id, group) triples, each group's terms held per aspect, and the no_data rows, which enter no group"
+    names:
+    - 'own_graph_cut_state_by_evidence_group'
+    - 'evidence_group_held_terms'
+    - 'evidence_group'
+    - 'evidence_groups'
+    - 'labelled_in_no_group'
+    - 'triples'
+    - 'terms_held'
+    - 'no_data_rows'
+  - where: "PROTEA #1438, accepted under the same rule: the field of apply_supervised_head's payload (ApplySupervisedHeadPayload in protea/core/operations/apply_supervised_head.py) that names the evidence group whose block of a head fitted by evidence group the apply scores, one method per group, spelled as the group column of PROTEA #1432; the one name the names gate reports for the heads by evidence group"
+    names:
+    - 'evidence_group'
+  - where: "PROTEA #1448, accepted under the same rule: the labels of a reading of rung 10 (comparison_arm) that names one block of a head fitted by evidence group, by the head and the group its method code names, spelled with underscores (LABELS in protea/core/ladder_declaration.py); each joins two recorded names, the head multilayer_perceptron and an evidence channel. The per-term logistic has no block, and no_data enters no group"
+    names:
+    - 'multilayer_perceptron_truth'
+    - 'multilayer_perceptron_curated'
+    - 'multilayer_perceptron_phylogenetic'
+    - 'multilayer_perceptron_orthology_electronic'
+    - 'multilayer_perceptron_reviewed_field_electronic'
+    - 'multilayer_perceptron_signature_electronic'
   ladder_order: 130
   ladder_position: '10'
   method_family: embedding-reranker
@@ -6270,6 +6302,7 @@ concepts:
     - 'lexicon_variant'
     - 'co_annotation_reading'
     - 'order_within_blocks'
+    - 'mixture_members'
   - where: PROTEA calibration and identity gate, accepted keys of the pick's payload and result
     names:
     - 'choice'
@@ -7167,15 +7200,11 @@ concepts:
     - 'window_entry'
     - 'FIXED_CATEGORIES'
     - 'write_obo'
-  - where: "PROTEA #1385, rung 9's apply through the method runtime image, its bundle and its parity, accepted image-run method code, ending in -container as every image-run code does (route step B1's rule), and its short name at a cut"
-    names:
-    - 'own-annotation-ranker-container'
-    - 'own-annotation-ranker-container-<cut>'
   - where: "PROTEA #1385, rung 9's apply through the method runtime image, its bundle and its parity, accepted pin role of the fit an image-run method applies, the declaration's field that names the weights kind it applies, and export_bundle_inputs' payload field (and result key) naming that fit"
     names:
     - 'own-annotation-ranker'
     - 'applies_weights'
-  - where: "PROTEA #1385, rung 9's apply through the method runtime image, its bundle and its parity, accepted bundle files, keys of model-inputs.json, columns of term-ancestors.parquet, the store key of a bundle input, and the image's build argument that pins LightGBM to the version poetry.lock pins"
+  - where: "PROTEA #1385, rung 9's apply through the method runtime image, its bundle and its parity, accepted bundle files, keys of model-inputs.json, columns of term-ancestors.parquet, and the image's build argument that pins LightGBM to the version poetry.lock pins"
     names:
     - 'booster.txt'
     - 'model-inputs.json'
@@ -7183,7 +7212,6 @@ concepts:
     - 'term-ancestors.parquet'
     - 'model_weights_sha256'
     - 'booster_sha256'
-    - 'bundle-inputs/own-annotation-ranker-container/<window>/<sha256>/<file>'
     - 'LIGHTGBM_VERSION'
   - where: "PROTEA #1385, rung 9's apply through the method runtime image, its bundle and its parity, accepted module, script and test modules"
     names:
@@ -7249,6 +7277,17 @@ concepts:
   - where: "literature ladder driver, stage S8, the weights name of rung 9's ranker, accepted in bulk under the author's rule of 2026-12-09 for names composed of recorded names, the list left for his review"
     names:
     - 'ladder-toy-own-annotation-ranker'
+  - where: "PROTEA #1449, accepted in bulk under the author's rule of 2026-12-04, the list left for his review: the image-run method that applies a fit of the ranker is named by that fit, so each fit is a method of its own. Its code is the fit's code plus -container, ending in -container as every image-run code does (route step B1's rule; CODE in protea/core/method_runtime/own_annotation_ranker.py, a pattern), with its short name at a cut; the fit's code, as every fitted method's code is spelled (method_code in protea/core/operations/_calibration_records.py), which the method reproduces; the store key of a bundle input, under the method's code; and the refusal of a bundle whose inputs name another fit than the one its code names (refuse_another_fit in protea/core/operations/build_method_bundle.py). They replace the fixed code that PROTEA #1385 recorded, its short name and its store key, now deprecated names, which the methods and bundle inputs written before keep"
+    names:
+    - 'own-annotation-ranker-<12 hex of the content digest>-container'
+    - 'own-annotation-ranker-<12 hex of the content digest>-container-<cut>'
+    - 'own-annotation-ranker-<12 hex of the content digest>'
+    - 'bundle-inputs/own-annotation-ranker-<12 hex of the content digest>-container/<window>/<sha256>/<file>'
+    - 'refuse_another_fit'
+  deprecated_names:
+  - 'own-annotation-ranker-container'
+  - 'own-annotation-ranker-container-<cut>'
+  - 'bundle-inputs/own-annotation-ranker-container/<window>/<sha256>/<file>'
   ladder_order: 120
   ladder_position: '9'
   method_family: explainable-units
@@ -8850,6 +8889,16 @@ concepts:
     - 'EVIDENCE_TYPES'
     - 'METHOD_NAME_OF_KIND'
     - 'EXPLAINING_KINDS'
+  - where: "PROTEA #1440, accepted in bulk under the author's rule of 2026-12-04, the list left for his review: the stratum mixture's one choice of the ladder declaration, which members a mixture takes, picked on the images of mixtures that differ in their members alone and confirmed on rung stratum_mixture with no stack version (CHOICE_RUNGS in protea/core/ladder_declaration.py), the pick's result keeping each candidate's members under the key the mixture's recipe already records; and the code names of the pick on the fitting windows that reads it, in protea/core/operations/pick_on_fitting_windows.py: the choice's constant, the refusal of a stratum mixture under another choice or of another kind under this one, a candidate mixture's members and the rest of its recipe, and the refusal of candidates whose mixtures do not differ in their members alone"
+    names:
+    - 'mixture_members'
+    - 'MEMBERS_CHOICE'
+    - 'refuse_kinds_outside_the_choice'
+    - 'members_image'
+    - 'refuse_unless_members_apart'
+  - where: "PROTEA #1450, accepted under the same rule: the weights kinds the mixture reads a member's fit as, the lower kinds (LOWER_KINDS: regime calibrations, calibrated maxima and the own-annotation ranker) and the trees over the sources (MEMBER_KINDS in protea/core/operations/fit_stratum_mixture.py), as the coverage guarantee's FINAL_KINDS is recorded on its card"
+    names:
+    - 'MEMBER_KINDS'
   ladder_order: 190
   ladder_position: '13'
   method_family: embedding-reranker
