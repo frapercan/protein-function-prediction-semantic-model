@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.32, under review.
+Version 0.2.33, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -667,6 +667,22 @@ Version 0.2.32, under review.
   PROTEA #1462, #1463 and #1464: the reading-inputs file's columns, the code digests in the evidence
   files' metadata, the fields, parameter and statuses the explanation route serves, the keys of
   `explained_by`, and the route of a weights row's document.
+- Version 0.2.33 records the rest of the names of the platform's deploy 19, under the same rule. On the
+  card of the regime calibration, what PROTEA #1460 added to the three fits through a cluster file stage
+  after its review: the stage record's `code_closure` (every `protea/` file the stage loaded, with its
+  sha256, and one sha256 over them, which the platform's read holds to its own checkout), the run
+  environment's `numpy_blas`, the keys of `cluster_fit` `code_closure_sha256` and
+  `served_model_largest_gap`, and the module `protea.core.calibration_files.served`, which holds the
+  model a fit serves to the rows it was fitted on; on the card of the stratum mixture, the table
+  header's `cluster_fit`, which names the cluster run of a table read back instead of `code_revision`.
+  On the card of the prediction set, PROTEA #1466's `stored_form`, the form a set's rows are stored in,
+  which its detail serves (`wide`, `compact` or `both`, null while the set holds no rows), and the wide
+  export's refusal (409) of a set stored in the compact form, of a set holding both forms and of a set
+  still being written (`wide_export_refusal`, `still_being_written`), with the code names, web names and
+  test files its body lists. On the card of the annotation world model, `binding_only_function` is
+  described by the platform truth's binding rule (`binding_and_ancestors_t1`: protein binding and its
+  ancestors, a descendant being real function), which PROTEA #1455 now applies in place of the
+  laboratory's.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

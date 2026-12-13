@@ -80,10 +80,15 @@
 # whitening record, the manifest, the load and the cluster stage); a head's embedding base in its method
 # code, of PROTEA #1458; the evidence tokens of PROTEA #1459; the three calibration fits through a
 # cluster file stage, of PROTEA #1460; and the explanations computed on request of PROTEA #1462, #1463
-# and #1464. See README.md, "Status".
+# and #1464; version 0.2.33 records the rest of deploy 19's names, under the same rule: what PROTEA #1460
+# added after its review (the code a cluster stage ran, numpy's BLAS build, two keys of cluster_fit, the
+# module that holds a served model to its rows, and the mixture table header's cluster_fit); the form a
+# prediction set's rows are stored in, which its detail serves, and the wide export's refusal, of PROTEA
+# #1466; and binding_only_function described by the platform truth's binding rule, which PROTEA #1455
+# now applies. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
-version: 0.2.32
+version: 0.2.33
 description: >-
   Version 0.2: the concept candidates of the closure map of 2026-11-20, imported as they were found and
   written in English, whose names the author has not chosen yet; the concepts of the literature ladder,
@@ -363,7 +368,16 @@ description: >-
   job and success line); and the explanations computed on request of PROTEA #1462, #1463 and #1464 (the
   reading-inputs file's columns, the code digests in the evidence files' metadata, the fields, parameter
   and statuses the explanation route serves, the keys of what explained a row, and the route of a
-  weights row's document).
+  weights row's document). Version 0.2.33 records the rest of the names of the platform's deploy 19,
+  under the same rule: what PROTEA #1460 added after its review to the three calibration fits through a
+  cluster file stage (the code the stage ran, named in its record, numpy's BLAS build in the run's
+  environment, the keys of cluster_fit for that code's sha256 and for the largest gap of the model the
+  weights serve, the module that holds that model to its rows, and the key of the stratum mixture's table
+  header that names the cluster run); the form a prediction set's rows are stored in, which its detail
+  serves, and the wide export's refusal of a set stored in the compact form, of a set holding both forms
+  and of a set still being written, of PROTEA #1466, with their code names, web names and test files;
+  and the description of binding_only_function, the world model's flag of a protein whose function side
+  the binding rule drops, now the platform truth's rule, which PROTEA #1455 applies.
 concepts:
 - id: go_term
   status: accepted
@@ -3104,6 +3118,33 @@ concepts:
   - where: "PROTEA #1394, the feature coverage parity rule and the two execution meta keys of ADR-D69's consequences, accepted key of a prediction set's meta, execution class in protea/core/method_seal.py, written by the world model's and the reader's applies: the uri and sha256 of every file an apply read besides its input sets (the world model's export with the targets' neighbour lists, the token export), which follow from the pinned weights, the input sets and the recipe"
     names:
     - 'input_artifacts'
+  - where: "PROTEA #1466, the wide export refuses a compact set and names its three-column export, accepted in bulk under the author's rule for a deploy's names, the list left for his review: the key of a prediction set's detail (GET /v1/embeddings/prediction-sets/{set_id}) that names the form the set's rows are stored in, and its values: wide when the set holds neighbour-transfer rows (go_prediction) alone, the rows the wide export writes; compact when it holds compact rows (prediction_score) alone, one per protein with its GO terms and their scores, exported in three columns; and both when it holds both, which one set never should and no export serves. It is null while the set holds no rows. The web reads it to point a set's download at the export that serves it"
+    names:
+    - 'stored_form'
+    - 'wide'
+    - 'compact'
+    - 'both'
+  - where: "PROTEA #1466, accepted under the same rule: the function that says why the wide export (GET /v1/embeddings/prediction-sets/{set_id}/predictions.tsv, the neighbour-transfer rows of go_prediction) writes no file for a set, which the route then answers with 409: a set still being written by its job, whose rows may not all be stored yet; a set stored in the compact form, whose refusal names the three-column route that exports its scores; and a set holding both forms, whose compact rows the file would leave out. The refusals are sentences and add no keys; a set with no rows in either form answers the header line alone once its job has finished, as before (wide_export_refusal in protea/services/_embeddings_predictions_helpers.py, re-exported from protea.services.embeddings_service). And the check that a set is still being written: no summary kept and a job not finished, the state its counts read as provisional in (still_being_written in protea/services/_prediction_set_summary.py)"
+    names:
+    - 'wide_export_refusal'
+    - 'still_being_written'
+  - where: "PROTEA #1466, code names its body lists, accepted under the same rule, in protea/core/operations/_method_score_predictions.py: the values of the three forms; each table's unique key after the set, in whose order a probe reads the first of the set's rows, so that it reads one row of the set's range in an index and never a whole table; and the probe of which forms a set holds, two such probes, which the evaluator's check of a scored set, the three-column export and the wide export read alike, through stored_form for the last. Its private helpers are not recorded"
+    names:
+    - 'WIDE_FORM'
+    - 'COMPACT_FORM'
+    - 'BOTH_FORMS'
+    - 'KEY_AFTER_THE_SET'
+    - 'forms_held'
+  - where: "PROTEA #1466, web code names its body lists, accepted under the same rule: the type of a set's stored form (apps/web/lib/api.ts) and the property of the set page's download button that carries it (apps/web/app/[locale]/instrument/functional-annotation/[id]/page.tsx); and the test ids of the page's lines that say why a compact set downloads its three columns and why a set holding both forms offers no file"
+    names:
+    - 'StoredForm'
+    - 'storedForm'
+    - 'compact-set-download-note'
+    - 'both-forms-download-note'
+  - where: "PROTEA #1466, accepted under the same rule: the test files: on Postgres, the wide export refuses with 409 a compact set, native or scored, naming the three-column route, which then serves its stored scores, a set holding both forms and a set still being written until its job has finished, streams a wide set as before and answers a set without rows with the header line alone, each read with its detail's stored form; and the set page points a compact set's download at its three columns, with the aspect, and offers no file for a set holding both forms or still being written"
+    names:
+    - 'tests/test_the_wide_export_refuses_a_compact_set.py'
+    - 'apps/web/tests/aCompactSetDownloadsItsThreeColumns.test.tsx'
   deprecated_names:
   - '/v1/embeddings/prediction-sets/{set_id}/predictions-cafa.tsv'
   - 'predictions_cafa_<id>.tsv'
@@ -4713,6 +4754,15 @@ concepts:
     - 'protea.core.fit_files'
     - 'deploy/cluster/calibration_fit.sh'
     - 'CALIBRATION_FITTED'
+  - where: "PROTEA #1460, after its review, accepted under the same rule: the key of the stage's record (calibration-fit.json) that names the code the stage ran, under files every protea/ file it loaded (its import closure, read from sys.modules after the fit) with its sha256, and under sha256 one sha256 over them (code_closure in protea/core/fit_files.py); the platform's read hashes the same files in its own checkout and refuses a fit any of whose files differ, naming them; the key of the run's environment beside processor, c_library and variables that names numpy's BLAS build by its name, version and configuration; and the keys of cluster_fit beside export_manifest_sha256 and the ones the model records: the sha256 of the code the stage ran, and the largest gap between the model the weights serve and the rows it was fitted on, per source for a regime calibration"
+    names:
+    - 'code_closure'
+    - 'numpy_blas'
+    - 'code_closure_sha256'
+    - 'served_model_largest_gap'
+  - where: "PROTEA #1460, after its review, accepted under the same rule: the module that holds the model a cluster fit serves to the rows it was fitted on, a batch at a time and without fitting it again: a regime calibration's full maps, the calibrated maximum's full combination and the stratum mixture's table; the weights a rule fits on every row at once (a convex mix's alphas, a weighted vote's average precisions, the mixture's weights) are not held"
+    names:
+    - 'protea.core.calibration_files.served'
   deprecated_names:
   - 'parity_check'
   - 'fit_windows'
@@ -6165,7 +6215,7 @@ concepts:
     - 'dated_rows.parquet'
     - 'calibration.json'
     - 'world-model-training/<cut>/<manifest sha256>/<file>'
-  - where: "PROTEA #1455, accepted under the same rule: the column of members.parquet and targets.parquet that flags a protein whose named molecular function terms all lie under protein binding, so that it keeps no molecular function term (the binding rule); the keys of calibration.json beside rule, span_days and cut_date, which the model records: the date the rebuilt past ends at, the experimental rows without a date (counted as earlier) and the rebuilt past's pseudo-gains; and the keys of the export's result, the targets without a stored sequence and the (protein, GO term) pairs of the states, the second also a count of the manifest"
+  - where: "PROTEA #1455, accepted under the same rule: the column of members.parquet and targets.parquet that flags a protein whose closed molecular function side, once its NOT terms are applied, holds nothing but protein binding (GO:0005515) and its ancestors, so that it keeps no molecular function term, and the count of the same name among the manifest's build counts: the platform truth's binding rule (binding_and_ancestors_t1, applied by drop_propagated_binding_only_mfo), which the export applies at the cut and in the rebuilt past, and under which a descendant of protein binding is real function; the keys of calibration.json beside rule, span_days and cut_date, which the model records: the date the rebuilt past ends at, the experimental rows without a date (counted as earlier) and the rebuilt past's pseudo-gains; and the keys of the export's result, the targets without a stored sequence and the (protein, GO term) pairs of the states, the second also a count of the manifest. Version 0.2.32 described the laboratory's rule, protein binding and its descendants on the direct GO terms, which the author replaced with the platform truth's on 2026-12-13"
     names:
     - 'binding_only_function'
     - 'earlier_date'
@@ -9260,6 +9310,9 @@ concepts:
     names:
     - 'fit_stratum_mixture.exported'
     - 'fit_stratum_mixture.cluster_fit'
+  - where: "PROTEA #1460, after its review, accepted under the same rule: the key of the header of a table's parquet rendering that names, for a table read back from a cluster stage, the run it was fitted by: its record's sha256, the revision the stage was given and the sha256 of the code it ran (record_sha256, revision and code_closure_sha256, which the model records), written instead of code_revision, the platform's revision, which names the code of a table fitted on the platform. cluster_fit is the key the model records for the trees and for the documents of the three fits"
+    names:
+    - 'cluster_fit'
   - where: "PROTEA #1463, the stratum mixture without explanation rows, accepted under the same rule, stored names no report listed and the names gate cannot see: the key of the evidence file's schema metadata that holds the sha256 of the mixture's code that writes an explanation and reads it back (apply.py and table.py of protea/core/stratum_mixture); under other code no explanation is given"
     names:
     - 'mixture_code_sha256'
