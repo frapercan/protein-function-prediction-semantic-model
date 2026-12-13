@@ -682,7 +682,20 @@ Version 0.2.33, under review.
   test files its body lists. On the card of the annotation world model, `binding_only_function` is
   described by the platform truth's binding rule (`binding_and_ancestors_t1`: protein binding and its
   ancestors, a descendant being real function), which PROTEA #1455 now applies in place of the
-  laboratory's.
+  laboratory's. On the same card, the world model's second half. PROTEA #1469 fits it on a cluster
+  from an export: the stage's command line (`python -m protea.core.world_model.build`), its argument
+  `TERM_CODES_DIR`, the part values `inner:<f>` and `inner:<a>-<b>` and its success line
+  `WORLD_MODEL_DONE`; its modules; its files (`parity-scores.parquet`, `sample.json`,
+  `inner/<part>.json`) and the keys of `world-model.json` (`bounds`, `inner_criteria`, `pooled_choice`,
+  `parity_scores`, `twins.targets_with_a_twin_by_category`); and the export's payload fields
+  (`donor_set_id`, `term_codes_weights_ids`), files (`donors.parquet`, `earlier_states.parquet`,
+  `neighbours.parquet`), columns and manifest keys (`neighbours.silent_donors`,
+  `targets.declared_population`). PROTEA #1470 loads, applies and runs it in an image: the load's
+  payload field `world_model_dir`, the image-run method `annotation-world-model-container`, the store
+  folder `world-model/<cut>/<sha256>/`, the bundle's files (`export-manifest.json`, `term-codes.npz`,
+  `vectors.parquet`, `embedding.json`), a weights meta key, the modules, the job events and a recipe
+  key. The code names both bodies list are recorded; names no report listed are marked in their
+  where labels.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
