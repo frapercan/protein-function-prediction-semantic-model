@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.31, under review.
+Version 0.2.32, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -644,6 +644,29 @@ Version 0.2.31, under review.
   (`own-annotation-ranker-<12 hex of the content digest>-container`, its short name, the fit's code, the
   store key of a bundle input and `refuse_another_fit`); the fixed code that PROTEA #1385 recorded, its
   short name and its store key become deprecated names.
+- Version 0.2.32 records the names of the platform's deploy 19, under the same rule. On the card of the
+  annotation world model, PROTEA #1455's seven losses (`centroid`, `decoding`, `latent`, `reconstruction`,
+  `term_codec`, `readback`, `slot_gaussianity`), the labels of a reading of rung 12c
+  (`text_and_ontology`, `latent_loss_weight_0_25`, `latent_loss_weight_0`), the training set's files,
+  columns, record keys and store key (`world-model-training/<cut>/<manifest sha256>/<file>`), its job
+  event, the bundle's document (`world-model.json`) and keys, the fit's criteria, setting and record
+  (`world_fit.json`), and the export's code names; its two choices, `term_code_sources` and
+  `latent_loss_weight`, join the accepted choice labels of the ladder declaration. On the cards of the GO
+  term codes and of their signal subspace, PROTEA #1456's identity keys (`archived_obo_sha256`,
+  `construction`), document key, arrays, whitening record keys and rule values, and the web's label of
+  `term_ontology_vectors`; and PROTEA #1457's manifest entry keys, payload field (`term_codes_dir`),
+  meta key, weights name (`term-codes-<source, hyphenated>-<cut>`), job events, build files, command line
+  and cluster arguments. On the card of the supervised head, PROTEA #1458's base part of a method code
+  (`ankh-base-1022-tokens`) and the two heads' codes on that base. On the card of the evidence tokens,
+  PROTEA #1459's payload fields, photo columns, token families, the class `extra:other_neighbour_donors`,
+  files, store key, columns, manifest keys and job event. On the cards of the regime calibration, the
+  calibrated maximum and the stratum mixture, PROTEA #1460's payload fields (`export_inputs`, `fit_dir`,
+  `reproduces_weights_id`), job events, files, store key (`fit-inputs/...`), record keys, modules,
+  command line, job and success line (`CALIBRATION_FITTED`). On the cards of the count map, the stratum
+  mixture, the prediction explanation and the model weights, the explanations computed on request of
+  PROTEA #1462, #1463 and #1464: the reading-inputs file's columns, the code digests in the evidence
+  files' metadata, the fields, parameter and statuses the explanation route serves, the keys of
+  `explained_by`, and the route of a weights row's document.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
