@@ -695,7 +695,20 @@ Version 0.2.33, under review.
   folder `world-model/<cut>/<sha256>/`, the bundle's files (`export-manifest.json`, `term-codes.npz`,
   `vectors.parquet`, `embedding.json`), a weights meta key, the modules, the job events and a recipe
   key. The code names both bodies list are recorded; names no report listed are marked in their
-  where labels.
+  where labels. On the cards of the rungs, the ladder labels the full run may need, which PROTEA #1467
+  declares before the final revision. On the neighbourhood vote (rung 4), the labels at depth 60, one
+  per scoring (`depth_60_embedding_only` and four more), the depth criterion's contingency, and the
+  fifth scoring `kernel_fraction_fitted_bandwidth`: the kernel fraction under a bandwidth fitted on the
+  fitting windows, which a scoring configuration names in its params block `kernel_fraction`
+  (`bandwidth`; `fitted_on`, windows spelt `<start cut>-<end cut>` that close at or before cut 211; and
+  `max_k_position` or `max_sequence_rank`, the depth it was fitted at), with the module
+  `protea.core.operations._kernel_bandwidth` and the code names its body lists. On the homology vote
+  (rung 2b), `top_hit_identity` as the homology variant's first candidate; on the nearest neighbour
+  (rung 3), the literal `experimental_truth_depth_3`, the experimental donors' literal at three
+  neighbours. And the labels of the comparisons reported and never adopted: `literal_against_recipe`
+  on GO term frequency and on own annotations (rungs 0 and 1), `fantasia_literal_against_ours` on the
+  nearest neighbour, and `<model label>_whiten_against_raw`, a model's whitened reading against its
+  raw one, on the recipe across language models (rung 6b).
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here

@@ -85,9 +85,13 @@
 # module that holds a served model to its rows, and the mixture table header's cluster_fit); the form a
 # prediction set's rows are stored in, which its detail serves, and the wide export's refusal, of PROTEA
 # #1466; binding_only_function described by the platform truth's binding rule, which PROTEA #1455 now
-# applies; and the world model's second half: its fit on a cluster from an export, with the export's
-# neighbour lists, of PROTEA #1469, and its load, its apply and its image, of PROTEA #1470. See
-# README.md, "Status".
+# applies; the world model's second half: its fit on a cluster from an export, with the export's
+# neighbour lists, of PROTEA #1469, and its load, its apply and its image, of PROTEA #1470; and the
+# ladder labels the full run may need, declared before the final revision, of PROTEA #1467, on the cards
+# of their rungs: rung 4's labels at depth 60 and its scoring under a fitted bandwidth, with the block of
+# a scoring configuration that names that bandwidth and the code that checks and fits it; a homology
+# variant candidate; the experimental donors' literal at three neighbours; and the labels of the
+# comparisons reported only at rungs 0, 1, 3 and 6b. See README.md, "Status".
 id: protein_function_prediction_semantic_model
 title: Semantic model of protein function prediction
 version: 0.2.33
@@ -379,13 +383,20 @@ description: >-
   serves, and the wide export's refusal of a set stored in the compact form, of a set holding both forms
   and of a set still being written, of PROTEA #1466, with their code names, web names and test files;
   the description of binding_only_function, the world model's flag of a protein whose function side the
-  binding rule drops, now the platform truth's rule, which PROTEA #1455 applies; and the world model's
+  binding rule drops, now the platform truth's rule, which PROTEA #1455 applies; the world model's
   second half: of PROTEA #1469, its fit on a cluster from an export (the stage's command line, argument,
   part values and success line, its modules, files and document keys, the export's payload fields,
   files, columns and manifest keys, and the code names its body lists), and of PROTEA #1470, its load,
   its apply as a pure function and its image (the load's payload field, the image-run method, the store
   folder and the files of a bundle, a weights meta key, the modules, the code names its body lists, the
-  job events and a recipe key).
+  job events and a recipe key); and the ladder labels the full run may need, which PROTEA #1467 declares
+  before the final revision, on the cards of their rungs: rung 4's labels at depth 60, the depth
+  criterion's contingency, and its fifth scoring, the kernel fraction under a bandwidth fitted on the
+  fitting windows, with the block of a scoring configuration that names that bandwidth (its keys and the
+  spelling of a window), the module of the block and of the fit, and the code names its body lists; the
+  homology variant's first candidate at rung 2b, the top hit's rule; the experimental donors' literal at
+  three neighbours at rung 3; and the labels of the comparisons reported and never adopted at rungs 0, 1,
+  3 and 6b, each saying what it sets against what.
 concepts:
 - id: go_term
   status: accepted
@@ -6972,6 +6983,9 @@ concepts:
   - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted validator of run_term_frequency's payload, by the author's decision of 2026-11-30 on the names its list had left out: the direct variant counts the reviewed experimental population. It replaces the_literal_counts_lafas_population, now retired"
     names:
     - 'the_literal_counts_the_reviewed_experimental_population'
+  - where: "PROTEA #1467, the ladder labels the full run may need, declared before the final revision, accepted in bulk on 2026-12-14 under the author's rule for a deploy's names, the list left for his review: the label of rung 0's comparison reported and never adopted (reported_only in LABELS, protea/core/ladder_declaration.py), which sets the literal variant, direct, against the recipe variant, propagated, two runs of run_term_frequency compared on the axis method_id. The comparison of the literal's cap against the grid floor, which design v2 3.1 drew between rung 0's two variants, is this one and takes no label of its own, as the author decided on 2026-12-14: the built literal also differs in its rows and its denominator, and run_term_frequency has no cap option. Rung 1's comparison of its literal against its recipe takes the same label"
+    names:
+    - 'literal_against_recipe'
   deprecated_names:
   - 'term-frequency-lafa-direct-container'
   - 'lafa_direct'
@@ -7044,6 +7058,9 @@ concepts:
   - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted code name of run_own_annotations, by the author's decision of 2026-11-30 on the names its list had left out: the targets' own GO terms as the own-graph frame states t0, from t0's rows alone. It replaces lafa_positives, now retired"
     names:
     - 'own_graph_positives'
+  - where: "PROTEA #1467, the ladder labels the full run may need, declared before the final revision, accepted in bulk on 2026-12-14 under the author's rule for a deploy's names, the list left for his review: the label of rung 1's comparison reported and never adopted (reported_only in LABELS, protea/core/ladder_declaration.py), which sets the literal variant, a target's own annotations of every own channel, against the recipe variant, its own annotations of the recipe's four channels, two runs of run_own_annotations compared on the axis method_id. Rung 0's comparison of its literal against its recipe takes the same label"
+    names:
+    - 'literal_against_recipe'
   deprecated_names:
   - 'own-annotations-nonexp-lafa-container'
   - 'own-annotations-recipe-channels-lafa-container'
@@ -7337,6 +7354,9 @@ concepts:
     - 'bits-identity-211-every-member-phylogenetic-container'
     - 'bits-identity-211-every-member-orthology-container'
     - 'bits-identity-211-every-member-reviewed-field-container'
+  - where: "PROTEA #1467, the ladder labels the full run may need, declared before the final revision, accepted in bulk on 2026-12-14 under the author's rule for a deploy's names, the list left for his review: the label of a reading of rung 2b (comparison_arm in LABELS, protea/core/ladder_declaration.py) that is the homology variant's first candidate, the top hit's rule: run_homology_transfer with rule top_hit_identity and local identity, method code homology-top-hit, which the model records. Over the donors of level 1, the experimental members, through the truth channel, that run is rung 2a's literal set, which the transfer hands back, so that candidate is read from rung 2a's reading, whose row refuses a second declaration; the label is declared only on a run whose donors make a set of its own. Its spelling is the rule's, which the model records on rung 2a's card"
+    names:
+    - 'top_hit_identity'
   deprecated_names:
   - 'self_scores_id'
   - 'left_out_without_a_self_score'
@@ -7414,6 +7434,12 @@ concepts:
     names:
     - 'reviewed_experimental_truth'
     - 'experimental_truth'
+  - where: "PROTEA #1467, the ladder labels the full run may need, declared before the final revision, accepted in bulk on 2026-12-14 under the author's rule for a deploy's names, the list left for his review: the label of a literal variant of rung 3 (literal_variant in LABELS, protea/core/ladder_declaration.py), beside fantasia and the two the model records: the experimental donors' literal read at three neighbours, its own run (the donors of level 1, the experimental members, through the truth channel, a unified search at limit_per_entry 3 with the target's own accession left out after retrieval, self_exclusion accession_after_retrieval, scored embedding_only at depth 3), whose key differs from the five-neighbour reading's, experimental_truth, by the label alone"
+    names:
+    - 'experimental_truth_depth_3'
+  - where: "PROTEA #1467, accepted under the same rule: the label of rung 3's comparison reported and never adopted (reported_only), which sets the FANTASIA literal, fantasia, against the recipe variant, compared on the axes aspect_separated_knn and donor_policy"
+    names:
+    - 'fantasia_literal_against_ours'
   deprecated_names:
   - 'NEIGHBOUR_KIND'
   - 'lafa'
@@ -7492,6 +7518,45 @@ concepts:
   - where: "PROTEA #1377, a receipt says only what the run record supports, and a result's strip only what it records, merged as c3689945, accepted test file: each depth a scored set read, rendered in English and in Spanish, with its messages in the five locales"
     names:
     - 'apps/web/tests/aScoredSetSaysTheDepthItRead.test.tsx'
+  - where: "PROTEA #1467, the ladder labels the full run may need, declared before the final revision, accepted in bulk on 2026-12-14 under the author's rule for a deploy's names, the list left for his review: the labels of a reading of rung 4 (comparison_arm in LABELS, protea/core/ladder_declaration.py) at depth 60, one per scoring, the depth criterion's contingency: when depth 30 does not suffice, predict_go_terms writes the neighbourhoods 60 deep (limit_per_entry 60), score_prediction_set reads them at depth 60 (max_k_position 60) and the sweep is read again. They join the labels depth_<k>_<scoring> at depths 1, 2, 3, 5, 10, 20 and 30; depth 90 is still refused"
+    names:
+    - 'depth_60_embedding_only'
+    - 'depth_60_vote_fraction'
+    - 'depth_60_similarity_vote'
+    - 'depth_60_kernel_fraction'
+    - 'depth_60_kernel_fraction_fitted_bandwidth'
+  - where: "PROTEA #1467, accepted under the same rule: the fifth scoring of rung 4's labels, beside embedding_only, vote_fraction, similarity_vote and kernel_fraction, which the model records, and the scoring part of the labels depth_<k>_kernel_fraction_fitted_bandwidth: the kernel fraction under a scoring configuration that names a bandwidth fitted on the fitting windows (its params block kernel_fraction), where kernel_fraction weighs with goPredSim's 0.5"
+    names:
+    - 'kernel_fraction_fitted_bandwidth'
+  - where: "PROTEA #1467, accepted under the same rule: the block of a scoring configuration's params (ScoringConfig.params, VALID_PARAM_KEYS in protea/infrastructure/orm/models/embedding/scoring_config.py) that names the bandwidth h with which the kernel fraction (neighbor_kernel_fraction) weighs a donor at distance d, h / (h + d): stored with the configuration, served by the scoring configuration routes and recorded in a scored set's meta.scoring.params, which is method identity, so that fits on different windows, or at different depths, are different methods; without it the bandwidth is goPredSim's 0.5, bit for bit. The block is there only for a fitted bandwidth and holds exactly three keys: the bandwidth, a positive finite number; the fitting windows it was fitted on, required, one or more and none named twice, each spelt by its two cuts in ASCII digits without a leading zero (for example 194-211) and closing at or before cut 211; and the depth it was fitted at, one of max_k_position and max_sequence_rank, a positive integer, named as a scoring names its depth (the fields of score_prediction_set's payload). A scoring at any other depth, or at the same number in the other unit, is refused before anything is written. The platform checks the block and records it; the windows are the laboratory's statement, since no operation reads the rows a bandwidth was fitted on"
+    names:
+    - 'kernel_fraction'
+    - 'bandwidth'
+    - 'fitted_on'
+    - '<start cut>-<end cut>'
+    - 'max_k_position'
+    - 'max_sequence_rank'
+  - where: "PROTEA #1467, accepted under the same rule: the module of the block and of the laboratory's fit of the bandwidth, which takes the bandwidth of largest leave-one-protein-out likelihood over the candidate rows of every cell together, each row's kernel fraction read as the probability that the window gains its GO term for its target, searched over log h from a thousandth of the smallest positive distance to a thousand times the largest; it leaves out the rows whose kernel fraction does not move with h, and refuses a window closing after cut 211 and a maximum at an end of the searched range"
+    names:
+    - 'protea.core.operations._kernel_bandwidth'
+  - where: "PROTEA #1467, code names its body lists, accepted under the same rule: in protea/core/operations/_kernel_bandwidth.py, the last cut whose labels a fit may read (211), the block's key in params, the reader of a window that refuses one misspelt or closing after cut 211, the check of a block, a configuration's bandwidth read at the depth a scoring reads (0.5 when it names none), the fit, its record and the record's fields (the bandwidth, the windows, the depth it was fitted at, the rows whose kernel fraction moves with h, those of them the windows gained, and the log-likelihood), and the keys a block names its depth by; and in protea/core/operations/_donor_recount.py, the h a scoring's neighbourhood request carries to the kernel fraction, and a row's donor distances within the depth, in position order"
+    names:
+    - 'LAST_FITTING_CUT'
+    - 'PARAMS_BLOCK'
+    - 'fitting_window'
+    - 'check_kernel_fraction_params'
+    - 'kernel_bandwidth_of'
+    - 'fit_kernel_bandwidth'
+    - 'KernelBandwidthFit'
+    - 'KernelBandwidthFit.bandwidth'
+    - 'KernelBandwidthFit.fitted_on'
+    - 'KernelBandwidthFit.cut'
+    - 'KernelBandwidthFit.rows'
+    - 'KernelBandwidthFit.gained'
+    - 'KernelBandwidthFit.log_likelihood'
+    - 'DEPTH_KEYS'
+    - 'NeighbourhoodRequest.kernel_bandwidth'
+    - 'distances_within'
   ladder_order: 60
   ladder_position: '4'
   method_family: embedding-reranker
@@ -7517,6 +7582,9 @@ concepts:
   - where: "PROTEA #1372, every name says what the thing is, never a competition's, accepted label of the axis of rung 6b in the ladder's declarations: the arm over the reviewed experimental donors against the arm over the experimental donors. It replaces lafa_literal_against_cafa5_literal, now retired, which a stored declaration may still carry and PROTEA reads under the current label"
     names:
     - 'reviewed_experimental_against_experimental_donors'
+  - where: "PROTEA #1467, the ladder labels the full run may need, declared before the final revision, accepted in bulk on 2026-12-14 under the author's rule for a deploy's names, the list left for his review: the form of the label of rung 6b's comparison reported and never adopted (reported_only in LABELS, protea/core/ladder_declaration.py) that sets a model's whitened reading, the comparison arm <model label>_whiten, a search under the whiten transform, against its raw one, the comparison arm <model label>, compared on the axis embedding_transform: one label for each model read both ways (ProtT5-XL and ESM-2 3B), a model label being read from an embedding configuration's model name, lowercase, other characters as underscores. The model labels already admit the form, under a key apart from the comparison of the model against Ankh base, which takes the bare model label"
+    names:
+    - '<model label>_whiten_against_raw'
   deprecated_names:
   - 'lafa_literal_against_cafa5_literal'
   ladder_order: 90
