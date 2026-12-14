@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.32, under review.
+Version 0.2.33, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -667,6 +667,48 @@ Version 0.2.32, under review.
   PROTEA #1462, #1463 and #1464: the reading-inputs file's columns, the code digests in the evidence
   files' metadata, the fields, parameter and statuses the explanation route serves, the keys of
   `explained_by`, and the route of a weights row's document.
+- Version 0.2.33 records the rest of the names of the platform's deploy 19, under the same rule. On the
+  card of the regime calibration, what PROTEA #1460 added to the three fits through a cluster file stage
+  after its review: the stage record's `code_closure` (every `protea/` file the stage loaded, with its
+  sha256, and one sha256 over them, which the platform's read holds to its own checkout), the run
+  environment's `numpy_blas`, the keys of `cluster_fit` `code_closure_sha256` and
+  `served_model_largest_gap`, and the module `protea.core.calibration_files.served`, which holds the
+  model a fit serves to the rows it was fitted on; on the card of the stratum mixture, the table
+  header's `cluster_fit`, which names the cluster run of a table read back instead of `code_revision`.
+  On the card of the prediction set, PROTEA #1466's `stored_form`, the form a set's rows are stored in,
+  which its detail serves (`wide`, `compact` or `both`, null while the set holds no rows), and the wide
+  export's refusal (409) of a set stored in the compact form, of a set holding both forms and of a set
+  still being written (`wide_export_refusal`, `still_being_written`), with the code names, web names and
+  test files its body lists. On the card of the annotation world model, `binding_only_function` is
+  described by the platform truth's binding rule (`binding_and_ancestors_t1`: protein binding and its
+  ancestors, a descendant being real function), which PROTEA #1455 now applies in place of the
+  laboratory's. On the same card, the world model's second half. PROTEA #1469 fits it on a cluster
+  from an export: the stage's command line (`python -m protea.core.world_model.build`), its argument
+  `TERM_CODES_DIR`, the part values `inner:<f>` and `inner:<a>-<b>` and its success line
+  `WORLD_MODEL_DONE`; its modules; its files (`parity-scores.parquet`, `sample.json`,
+  `inner/<part>.json`) and the keys of `world-model.json` (`bounds`, `inner_criteria`, `pooled_choice`,
+  `parity_scores`, `twins.targets_with_a_twin_by_category`); and the export's payload fields
+  (`donor_set_id`, `term_codes_weights_ids`), files (`donors.parquet`, `earlier_states.parquet`,
+  `neighbours.parquet`), columns and manifest keys (`neighbours.silent_donors`,
+  `targets.declared_population`). PROTEA #1470 loads, applies and runs it in an image: the load's
+  payload field `world_model_dir`, the image-run method `annotation-world-model-container`, the store
+  folder `world-model/<cut>/<sha256>/`, the bundle's files (`export-manifest.json`, `term-codes.npz`,
+  `vectors.parquet`, `embedding.json`), a weights meta key, the modules, the job events and a recipe
+  key. The code names both bodies list are recorded; names no report listed are marked in their
+  where labels. On the cards of the rungs, the ladder labels the full run may need, which PROTEA #1467
+  declares before the final revision. On the neighbourhood vote (rung 4), the labels at depth 60, one
+  per scoring (`depth_60_embedding_only` and four more), the depth criterion's contingency, and the
+  fifth scoring `kernel_fraction_fitted_bandwidth`: the kernel fraction under a bandwidth fitted on the
+  fitting windows, which a scoring configuration names in its params block `kernel_fraction`
+  (`bandwidth`; `fitted_on`, windows spelt `<start cut>-<end cut>` that close at or before cut 211; and
+  `max_k_position` or `max_sequence_rank`, the depth it was fitted at), with the module
+  `protea.core.operations._kernel_bandwidth` and the code names its body lists. On the homology vote
+  (rung 2b), `top_hit_identity` as the homology variant's first candidate; on the nearest neighbour
+  (rung 3), the literal `experimental_truth_depth_3`, the experimental donors' literal at three
+  neighbours. And the labels of the comparisons reported and never adopted: `literal_against_recipe`
+  on GO term frequency and on own annotations (rungs 0 and 1), `fantasia_literal_against_ours` on the
+  nearest neighbour, and `<model label>_whiten_against_raw`, a model's whitened reading against its
+  raw one, on the recipe across language models (rung 6b).
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
