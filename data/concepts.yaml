@@ -7539,7 +7539,7 @@ concepts:
   - where: "PROTEA #1467, accepted under the same rule: the module of the block and of the laboratory's fit of the bandwidth, which takes the bandwidth of largest leave-one-protein-out likelihood over the candidate rows of every cell together, each row's kernel fraction read as the probability that the window gains its GO term for its target, searched over log h from a thousandth of the smallest positive distance to a thousand times the largest; it leaves out the rows whose kernel fraction does not move with h, and refuses a window closing after cut 211 and a maximum at an end of the searched range"
     names:
     - 'protea.core.operations._kernel_bandwidth'
-  - where: "PROTEA #1467, code names its body lists, accepted under the same rule: in protea/core/operations/_kernel_bandwidth.py, the last cut whose labels a fit may read (211), the block's key in params, the reader of a window that refuses one misspelt or closing after cut 211, the check of a block, a configuration's bandwidth read at the depth a scoring reads (0.5 when it names none), the fit, its record and the record's fields (the bandwidth, the windows, the depth it was fitted at, the rows whose kernel fraction moves with h, those of them the windows gained, and the log-likelihood), and the keys a block names its depth by; and in protea/core/operations/_donor_recount.py, the h a scoring's neighbourhood request carries to the kernel fraction, and a row's donor distances within the depth, in position order"
+  - where: "PROTEA #1467, code names its body lists, accepted under the same rule: in protea/core/operations/_kernel_bandwidth.py, the last cut whose labels a fit may read (211), the block's key in params, the reader of a window that refuses one misspelt or closing after cut 211, the check of a block, a configuration's bandwidth read at the depth a scoring reads (0.5 when it names none), the fit, its record and the record's fields (the bandwidth, the windows, the depth it was fitted at, the rows whose kernel fraction moves with h, those of them the windows gained, and the log-likelihood), the block the record names its bandwidth with, and the keys a block names its depth by; and in protea/core/operations/_donor_recount.py, the h a scoring's neighbourhood request carries to the kernel fraction, and a row's donor distances within the depth, in position order"
     names:
     - 'LAST_FITTING_CUT'
     - 'PARAMS_BLOCK'
@@ -7554,6 +7554,7 @@ concepts:
     - 'KernelBandwidthFit.rows'
     - 'KernelBandwidthFit.gained'
     - 'KernelBandwidthFit.log_likelihood'
+    - 'KernelBandwidthFit.params'
     - 'DEPTH_KEYS'
     - 'NeighbourhoodRequest.kernel_bandwidth'
     - 'distances_within'
