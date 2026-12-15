@@ -9743,7 +9743,7 @@ concepts:
     read from it is read from presence bits, never from annotation dates. ADR-D74 adopts ADR-D56's
     principles and supersedes its tables for the world model.
   examples:
-  - 'knowledge-presence/211/<manifest sha256>/: the store of mark 211, 117 snapshots with its back extension'
+  - 'knowledge-presence/211/<manifest sha256>/: a store of mark 211, the fitting instance''s'
   current_names:
   - where: "PROTEA #1474, the knowledge presence store (design step 8 of the knowledge-state data model), accepted in bulk under the author's rule for a deploy's names, the list left for his review: the package that builds and reads a store, standard library and pyarrow only, and its modules: the presence key and the photo columns it reads, the declared assigner alias table with each name's first snapshot and the continuity report, the obo file of a snapshot, the snapshot list, the spill of every key row by accession partition on disk and its reduction one partition at a time, the manifest and the builder's files, the passes that build a store with their command line, the naming of every GO id per snapshot and axis before anything is merged, the knowledge states on one axis with the binding rule on target states only, the window frame read from a store, the store opened verified, the reader (design section 9.1) and the instance views. The lattice, the observation mask and the events have cards of their own"
     names:
@@ -9828,19 +9828,19 @@ concepts:
     - 'continuity'
     - 'discontinuity'
     - 'file_sizes'
-  - where: "PROTEA #1474, accepted under the same rule: the reasons a store is refused, the keys of the manifest's refusals, any of which non-empty refuses it: an assigner that vanishes while another appears with no declared alias or real source change, keys whose rows fall in two evidence channels, photos whose keys the store does not reproduce, photos whose row counts per channel differ from the store's, and lattice points outside their declared bands"
+  - where: "PROTEA #1474, accepted under the same rule: the reasons a store is refused, the keys of the manifest's refusals, any of which non-empty refuses it: an assigner that vanishes while another appears with no declared alias or real source change, keys whose rows fall in two evidence channels, photos whose keys the store does not reproduce, photos whose row counts per channel differ from the store's, and snapshots that disagree with the declared lattices of the opening cuts (a declared release with another GOA date, or an opening cut whose three points are in the store and are not the declared ones)"
     names:
     - 'undeclared_assigner_changes'
     - 'keys_with_two_channels'
     - 'photos_not_reproduced'
     - 'photo_row_counts_differ'
     - 'lattice_disagreements'
-  - where: "PROTEA #1474, accepted under the same rule: the reasons the naming of a snapshot's GO ids gives a changed or dropped id, counted per snapshot in the manifest's naming report (REASONS in protea/core/knowledge_presence/naming.py): renamed by an alternative id, renamed by replaced_by, and dropped because no live GO term names it"
+  - where: "PROTEA #1474, accepted under the same rule: the reasons the naming of a snapshot's GO ids gives a changed or dropped id, counted per snapshot in the manifest's naming report (REASONS in protea/core/knowledge_presence/naming.py): renamed by an alt_id, renamed by a replaced_by (one step each), and dropped because the id names no live GO term after that step (an obsolete successor is never followed, consider never read)"
     names:
     - 'renamed_alt_id'
     - 'renamed_replaced_by'
     - 'dropped_not_live'
-  - where: "PROTEA #1475, the knowledge presence store as a declared set (ADR-D74, design step 9), accepted under the same rule: the table that holds one row per store the cluster built and the platform loaded (migration 9c3ef359ca60), declared in scripts/check_sets.py, and its columns beside id, mark_release, manifest, manifest_sha256, short_name, description, code_revision, job_id and created_at: the loaded photo of the mark; the store's folder in the artifact store by URI and the sha256 of its content files' record, which two builds of the same inputs share; the manifest's URI; the build id; the presence key's rule; the sha256 of the alias table as the manifest records it; the member rule history and transitions read; the counts of snapshots, presence keys and member runs; and the builder's files by sha256 and its cluster job, beside the builder's revision"
+  - where: "PROTEA #1475, the knowledge presence store as a declared set (ADR-D74, design step 9), accepted under the same rule: the table that holds one row per store the cluster built and the platform loaded (migration 9c3ef359ca60), declared in scripts/check_sets.py, and its columns beside id, mark_release, manifest, manifest_sha256, short_name, description, code_revision and job_id, which the model records, and builder_revision and created_at, which other tables held before it and the model does not record: the loaded photo of the mark; the store's folder in the artifact store by URI and the sha256 of its content files' record, which two builds of the same inputs share; the manifest's URI; the build id; the presence key's rule; the sha256 of the alias table as the manifest records it; the member rule history and transitions read; the counts of snapshots, presence keys and member runs; and the builder's files by sha256 and its cluster job"
     names:
     - 'knowledge_presence_set'
     - 'mark_cut_photo_id'
@@ -9923,7 +9923,7 @@ concepts:
     wrapper wrote them. An intermediate snapshot is a row of its store's set, with no annotation row and
     no ontology snapshot loaded (decision 8).
   current_names:
-  - where: "PROTEA #1475, the knowledge presence store as a declared set (ADR-D74, design step 9), accepted in bulk under the author's rule for a deploy's names, the list left for his review: the table that holds one row per snapshot of a store, intermediate snapshots included (migration 9c3ef359ca60), and its columns beside release, kind, photo_manifest_sha256 and cut_photo_id, which the model records or mentions: the store's row; the snapshot's bit in the presence words, snapshots in GOA date order; its GOA date; the member kind of its photo; its GAF by URL and sha256; its paired GO release (the date of its go-basic.obo) and that file's sha256; its paired UniProt release, its publication date and its archive's sha256; the days from the paired UniProt release and from the paired GO release to the GOA date, parity covariates (invariant 24); the sha256 of its secondary-accession and protein-existence tables, null when its merges are unknown; and the photo's rows and the distinct keys they make at the snapshot. A snapshot of kind photo, and only one, names its loaded cut photo"
+  - where: "PROTEA #1475, the knowledge presence store as a declared set (ADR-D74, design step 9), accepted in bulk under the author's rule for a deploy's names, the list left for his review: the table that holds one row per snapshot of a store, intermediate snapshots included (migration 9c3ef359ca60), and its columns beside release, kind and photo_manifest_sha256, which the model records: the store's row; the snapshot's bit in the presence words, snapshots in GOA date order; its GOA date; the member kind of its photo; its GAF by URL and sha256; its paired GO release (the date of its go-basic.obo) and that file's sha256; its paired UniProt release, its publication date and its archive's sha256; the days from the paired UniProt release and from the paired GO release to the GOA date, parity covariates (invariant 24); the sha256 of its secondary-accession and protein-existence tables, null when its merges are unknown; the photo's rows and the distinct keys they make at the snapshot; and the loaded cut photo a snapshot of kind photo is, null for every other kind"
     names:
     - 'knowledge_presence_snapshot'
     - 'set_id'
@@ -10004,13 +10004,12 @@ concepts:
   top_category: data
   definition_en: >-
     The three snapshots a snapshot reads its history from: the GOA releases nearest to 1,096, 730 and 365
-    days before it among the releases strictly before it (the earlier of two equally near), built as
-    truth-only photos. The distances the fitting instance's four opening cuts show are declared as bands,
-    so that a store built to an earlier mark reads the same bands as the instance's store; a training
-    snapshot reads lattice history only when each of its three distances falls inside its band, and is
-    otherwise masked, with its flag.
+    days before it among the releases strictly before it (the earlier of two equally near). The distances
+    the fitting instance's four opening cuts show are declared as bands, so that a store built to an
+    earlier mark reads the same bands as the instance's store; a training snapshot reads lattice history
+    only when each of its three distances falls inside its band, and is otherwise masked, with its flag.
   current_names:
-  - where: "PROTEA #1474, the knowledge presence store (design step 8 of the knowledge-state data model), accepted in bulk under the author's rule for a deploy's names, the list left for his review: the module of the lattice, its declared bands and the eligible training snapshots (invariant 17); the key of the store's manifest that records it; and the keys of that record: the lookback days, the declared bands, each instance's lattice with whether its points are in their bands, the training snapshots eligible before each opening cut, and the disagreements between the declared lattices and the ones the store's snapshots give, which refuse the store"
+  - where: "PROTEA #1474, the knowledge presence store (design step 8 of the knowledge-state data model), accepted in bulk under the author's rule for a deploy's names, the list left for his review: the module of the lattice, its declared bands and the eligible training snapshots (invariant 17); the key of the store's manifest that records it; and the keys of that record: the lookback days, the declared bands, each instance's lattice with whether its points are in their bands, the training snapshots eligible before each opening cut, and where the store's snapshots disagree with the declared lattices, which refuses the store"
     names:
     - 'protea.core.knowledge_presence.lattice'
     - 'lattice'
@@ -10039,11 +10038,12 @@ concepts:
   top_category: data
   definition_en: >-
     The GOA releases of an instance between its first lattice point and its mark, each built on a cluster
-    as a truth-only photo from its GAF, its paired Swiss-Prot archive (the latest UniProt release
-    published at or before its GOA date, decision 25) and the go-basic.obo of its paired GO release, with
-    the paired release's secondary accessions, and closed by a snapshot manifest; the releases before the
-    lattice (the back extension) are appended to the same stream. A login node streams the sources in
-    order under a quota preflight, and a raw GAF is deleted only once its snapshot manifest verifies it.
+    as a truth-only photo (a loaded photo runs only its secondary-accession pass) from its GAF, its paired
+    Swiss-Prot archive (the latest UniProt release published at or before its GOA date, decision 25) and
+    the go-basic.obo of its paired GO release, with the paired release's secondary accessions, and closed
+    by a snapshot manifest; the releases before the lattice (the back extension) are appended to the same
+    stream. A login node streams the sources in order under a quota preflight, and a raw GAF is deleted
+    only once its snapshot manifest verifies it.
   current_names:
   - where: "PROTEA #1473, the series wrapper (design step 4 of the knowledge-state data model), accepted in bulk under the author's rule for a deploy's names, the list left for his review: the module both scripts ask, on a compute node and on the login node (the release lists, the quota preflight of decision 24 and the snapshot manifest); the job that builds the truth-only photos of a release list in one job, each with its secondary-accession pass and its snapshot manifest, and the stream that fetches the sources on the login node; their arguments beside PYTHON, CODE_DIR and REVISION, which the model records (the list, the mark, the folders of the sources, of the measured photos and of the photos, the builders at once, the largest window); their environment, with its defaults (the fileset whose quota is read, how often a missing download is looked for, and how long a stream waits with nothing moving); the lines that close a series all of whose releases are complete and a stream that has fetched every release; and the line a stopped stream leaves"
     names:
@@ -10085,7 +10085,7 @@ concepts:
     - 'series'
     - 'back_extension'
     - 'loaded_photo'
-  - where: "PROTEA #1473, accepted under the same rule: the snapshot manifest, one per release beside its photo, and the value of its key manifest; its keys beside manifest, release, role, photo, revision and status, which the model records: the mark, the GOA release's date, URL, bytes and sha256, the paired UniProt release with its archive, the paired GO release with its obo file and the data-version its header gives, the release list by name and sha256, the refusals and failures, and where the snapshot's merges come from with the secondary-accession tables' sha256; the status of a release the photo or the fetch refused, beside complete and refused, which the model records, the status of one a pass or a download failed; and the markers the login node's stream writes per release: its verified download, a refusal by a guard, a failed download"
+  - where: "PROTEA #1473, accepted under the same rule: the snapshot manifest, one per release beside its photo, and the value of its key manifest; its keys beside manifest, release, photo, revision and status, which the model records, and role, recorded above: the mark, the GOA release's date, URL, bytes and sha256, the paired UniProt release with its archive, the paired GO release with its obo file and the data-version its header gives, the release list by name and sha256, the refusals and failures, and where the snapshot's merges come from with the secondary-accession tables' sha256; the status of a release the photo or the fetch refused, beside complete and refused, which the model records, the status of one a pass or a download failed; and the markers the login node's stream writes per release: its verified download, a refusal by a guard, a failed download"
     names:
     - 'snapshot.json'
     - 'truth-photo-series-snapshot'

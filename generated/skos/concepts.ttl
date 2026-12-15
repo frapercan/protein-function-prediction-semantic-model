@@ -564,7 +564,7 @@ protein_function_prediction:knowledge_event a skos:Concept ;
 
 protein_function_prediction:knowledge_presence_store a skos:Concept ;
     skos:definition "Every annotation key ever seen in the snapshots of an instance up to its mark (accession, GO id as written, evidence code, NOT, assigner after a declared alias table, electronic kind of an IEA row), with one presence bit per snapshot, the members of every snapshot as runs and the snapshots themselves; built on a cluster from truth photos as a file stage named by its manifest's sha256, and declared on the platform as a set (ADR-D74). Presence in the GAF is the truth it holds: what a snapshot holds about a protein is the set of keys its photo holds, so every state, event and history read from it is read from presence bits, never from annotation dates. ADR-D74 adopts ADR-D56's principles and supersedes its tables for the world model."@en ;
-    skos:example "knowledge-presence/211/<manifest sha256>/: the store of mark 211, 117 snapshots with its back extension" ;
+    skos:example "knowledge-presence/211/<manifest sha256>/: a store of mark 211, the fitting instance's" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "knowledge presence store"@en,
         "almacén de presencia del conocimiento"@es ;
@@ -619,7 +619,7 @@ protein_function_prediction:literature_ladder a skos:Concept ;
     protein_function_prediction_schema:top_category "activity" .
 
 protein_function_prediction:lookback_lattice a skos:Concept ;
-    skos:definition "The three snapshots a snapshot reads its history from: the GOA releases nearest to 1,096, 730 and 365 days before it among the releases strictly before it (the earlier of two equally near), built as truth-only photos. The distances the fitting instance's four opening cuts show are declared as bands, so that a store built to an earlier mark reads the same bands as the instance's store; a training snapshot reads lattice history only when each of its three distances falls inside its band, and is otherwise masked, with its flag."@en ;
+    skos:definition "The three snapshots a snapshot reads its history from: the GOA releases nearest to 1,096, 730 and 365 days before it among the releases strictly before it (the earlier of two equally near). The distances the fitting instance's four opening cuts show are declared as bands, so that a store built to an earlier mark reads the same bands as the instance's store; a training snapshot reads lattice history only when each of its three distances falls inside its band, and is otherwise masked, with its flag."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "lookback lattice"@en,
         "retícula retrospectiva"@es ;
@@ -911,7 +911,7 @@ protein_function_prediction:regime_calibration a skos:Concept ;
     protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:release_series a skos:Concept ;
-    skos:definition "The GOA releases of an instance between its first lattice point and its mark, each built on a cluster as a truth-only photo from its GAF, its paired Swiss-Prot archive (the latest UniProt release published at or before its GOA date, decision 25) and the go-basic.obo of its paired GO release, with the paired release's secondary accessions, and closed by a snapshot manifest; the releases before the lattice (the back extension) are appended to the same stream. A login node streams the sources in order under a quota preflight, and a raw GAF is deleted only once its snapshot manifest verifies it."@en ;
+    skos:definition "The GOA releases of an instance between its first lattice point and its mark, each built on a cluster as a truth-only photo (a loaded photo runs only its secondary-accession pass) from its GAF, its paired Swiss-Prot archive (the latest UniProt release published at or before its GOA date, decision 25) and the go-basic.obo of its paired GO release, with the paired release's secondary accessions, and closed by a snapshot manifest; the releases before the lattice (the back extension) are appended to the same stream. A login node streams the sources in order under a quota preflight, and a raw GAF is deleted only once its snapshot manifest verifies it."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "release series"@en,
         "serie de versiones publicadas"@es ;
