@@ -9868,13 +9868,15 @@ concepts:
     - 'ck_knowledge_presence_set_digests'
     - 'ck_knowledge_presence_set_rules'
     - 'ck_knowledge_presence_set_counts'
-  - where: "PROTEA #1475, accepted under the same rule: the operation that registers a store built on the cluster as a declared set, a job on protea.jobs, label-free, refusing before it writes anything a folder that is not the manifest the payload names, a content file that does not hash as recorded, a refused store, another format, records that disagree with snapshots.parquet, anything after the mark, a store whose builder files differ from the deployed revision's (invariant 28) and a store whose photos are not the loaded ones; its module; its payload field beside manifest_sha256, which the model records, the store's folder as fetched from the cluster; its job events when the manifest was loaded before and when the store is registered; and the key of its result beside set_id, short_name, mark_release, snapshots, presence_keys, member_runs, store_uri, manifest_uri and skipped that names the sets loaded before whose content files are byte-identical to this store's"
+  - where: "PROTEA #1475, accepted under the same rule: the operation that registers a store built on the cluster as a declared set, a job on protea.jobs, label-free, refusing before it writes anything a folder that is not the manifest the payload names, a content file that does not hash as recorded, a refused store, another format, records that disagree with snapshots.parquet or among themselves (out of ordinal order, another build id, or code, electronic-kind and channel lists other than the running revision's), anything after the mark, a store whose builder files differ from the deployed revision's (invariant 28) and a store whose photo snapshots are not the loaded photos, paired with the GO release of their ontology; its module; its payload field beside manifest_sha256, which the model records, the store's folder as fetched from the cluster; its job events when the manifest was loaded before and when the store is registered; and the keys of its result beside set_id, short_name, mark_release, snapshots, presence_keys, member_runs, manifest_uri and skipped, which the model records or older results use: where the store's files are in the artifact store, the keys put again because an earlier put did not finish, and the sets loaded before whose content files are byte-identical to this store's"
     names:
     - 'load_knowledge_presence'
     - 'protea.core.operations.load_knowledge_presence'
     - 'store_dir'
     - 'load_knowledge_presence.already_loaded'
     - 'load_knowledge_presence.done'
+    - 'store_uri'
+    - 'replaced'
     - 'same_content_as'
   - where: "PROTEA #1476, the readings of a store before any fit (design section 8.5), accepted under the same rule: the payload field of the export's form presence and of both readings that names the declared store; where a reading of a store is written in the artifact store, by the store's short name, the reading and the sha256 of its record, with the prefix of every reading and the record's file; and the module both readings share"
     names:
