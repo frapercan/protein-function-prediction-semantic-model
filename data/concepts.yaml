@@ -9840,7 +9840,7 @@ concepts:
     - 'renamed_alt_id'
     - 'renamed_replaced_by'
     - 'dropped_not_live'
-  - where: "PROTEA #1475, the knowledge presence store as a declared set (ADR-D74, design step 9), accepted under the same rule: the table that holds one row per store the cluster built and the platform loaded (migration 9c3ef359ca60), declared in scripts/check_sets.py, and its columns beside id, mark_release, manifest, manifest_sha256, short_name, description, code_revision and job_id, which the model records, and builder_revision and created_at, which other tables held before it and the model does not record: the loaded photo of the mark; the store's folder in the artifact store by URI and the sha256 of its content files' record, which two builds of the same inputs share; the manifest's URI; the build id; the presence key's rule; the sha256 of the alias table as the manifest records it; the member rule history and transitions read; the counts of snapshots, presence keys and member runs; and the builder's files by sha256 and its cluster job"
+  - where: "PROTEA #1475, the knowledge presence store as a declared set (ADR-D74, design step 9), accepted under the same rule: the table that holds one row per store the cluster built and the platform loaded (migration 9c3ef359ca60), declared in scripts/check_sets.py, and its columns beside id, mark_release, manifest, manifest_sha256, short_name, description, code_revision and job_id, which the model records: the loaded photo of the mark; the store's folder in the artifact store by URI and the sha256 of its content files' record, which two builds of the same inputs share; the manifest's URI; the build id; the presence key's rule; the sha256 of the alias table as the manifest records it; the member rule history and transitions read; the counts of snapshots, presence keys and member runs; the builder's revision, its files by sha256 and its cluster job; and when the row was written. builder_revision, created_at, manifest_uri and store_sha256 were columns of older tables too, which the model had not recorded"
     names:
     - 'knowledge_presence_set'
     - 'mark_cut_photo_id'
@@ -9854,8 +9854,10 @@ concepts:
     - 'snapshots'
     - 'presence_keys'
     - 'member_runs'
+    - 'builder_revision'
     - 'builder_files_sha256'
     - 'builder_job_id'
+    - 'created_at'
   - where: "PROTEA #1475, accepted under the same rule: the one value of key_rule, the presence key of the store's format 1 (decision 4: accession, GO id as written, evidence code, NOT, assigner after the alias table, electronic kind; KEY_RULES in protea/infrastructure/orm/models/annotation/knowledge_presence.py and KEY_RULE_OF_FORMAT in protea/core/operations/load_knowledge_presence.py). The one value of member_rule, truth_only, the truth-only member rule (invariant 25), is recorded on the observation mask's card"
     names:
     - 'accession_term_code_negation_assigner_electronic_kind'
@@ -9881,9 +9883,10 @@ concepts:
     - 'knowledge-presence-readings'
     - 'record.json'
     - 'protea.core.operations._presence_readings'
-  - where: "PROTEA #1476, accepted under the same rule: the construction check (invariant 9, decision 9, which replaces Q21), a job on protea.training that fits nothing: for each fitting window of the own-graph frame whose two ends are photos the store holds, the window's truth is built again from the store by the platform's own frame and compared pair by pair with the truth the window stored, in each of its six buckets, and every difference is attributed to the first cause that holds of its protein; beside the windows, the store's naming, continuity, restoration and discontinuity reports. Its operation, its modules (the comparison and the reports), its job events per window and at the end, the name of the reading, its file of differences with its columns beside evaluation_set_id, accession, go_id and cause (the bucket and the side that holds the pair), the buckets beside nk, lk, pk and known, which the model records (pk_known and removed), the sides (held by the store only or by the stored truth only), the causes, the target populations a window may restrict its targets to beside superset_at_t0 and swissprot_same_sequence, the keys of its record beside windows (its reports, and the naming of every snapshot on the axis of the store's mark and on its own), and the keys of its result beside set_id, windows, differences, record_sha256, prefix and files"
+  - where: "PROTEA #1476, accepted under the same rule: the construction check (invariant 9, decision 9, which replaces Q21), a job on protea.training that fits nothing: for each fitting window of the own-graph frame whose two ends are photos the store holds, the window's truth is built again from the store by the platform's own frame and compared pair by pair with the truth the window stored, in each of its six buckets, and every difference is attributed to the first cause that holds of its protein; beside the windows, the store's naming, continuity, restoration and discontinuity reports. Its operation, its modules (the comparison and the reports), its job events per window and at the end, the name of the reading, its file of differences with its columns beside evaluation_set_id, accession, go_id and cause (the bucket and the side that holds the pair), the buckets beside nk, lk, pk and known, which the model records (pk_known and removed), the sides (held by the store only or by the stored truth only), the causes, the target populations a window may restrict its targets to beside superset_at_t0 and swissprot_same_sequence, the keys of its record beside windows (its reports, and the naming of every snapshot on the axis of the store's mark and on its own), and the keys of its result beside set_id, windows, differences, record_sha256, prefix and files. And its payload field beside knowledge_presence_set_id, the fitting windows by id, a spelling older payloads used too"
     names:
     - 'check_presence_against_window_truth'
+    - 'evaluation_set_ids'
     - 'protea.core.operations.check_presence_against_window_truth'
     - 'protea.core.knowledge_presence.truth_check'
     - 'protea.core.knowledge_presence.reports'
@@ -9923,7 +9926,7 @@ concepts:
     wrapper wrote them. An intermediate snapshot is a row of its store's set, with no annotation row and
     no ontology snapshot loaded (decision 8).
   current_names:
-  - where: "PROTEA #1475, the knowledge presence store as a declared set (ADR-D74, design step 9), accepted in bulk under the author's rule for a deploy's names, the list left for his review: the table that holds one row per snapshot of a store, intermediate snapshots included (migration 9c3ef359ca60), and its columns beside release, kind and photo_manifest_sha256, which the model records: the store's row; the snapshot's bit in the presence words, snapshots in GOA date order; its GOA date; the member kind of its photo; its GAF by URL and sha256; its paired GO release (the date of its go-basic.obo) and that file's sha256; its paired UniProt release, its publication date and its archive's sha256; the days from the paired UniProt release and from the paired GO release to the GOA date, parity covariates (invariant 24); the sha256 of its secondary-accession and protein-existence tables, null when its merges are unknown; the photo's rows and the distinct keys they make at the snapshot; and the loaded cut photo a snapshot of kind photo is, null for every other kind"
+  - where: "PROTEA #1475, the knowledge presence store as a declared set (ADR-D74, design step 9), accepted in bulk under the author's rule for a deploy's names, the list left for his review: the table that holds one row per snapshot of a store, intermediate snapshots included (migration 9c3ef359ca60), and its columns beside release, kind and photo_manifest_sha256, which the model records: the store's row; the snapshot's bit in the presence words, snapshots in GOA date order; its GOA date; the member kind of its photo; its GAF by URL and sha256; its paired GO release (the date of its go-basic.obo) and that file's sha256; its paired UniProt release, its publication date and its archive's sha256; the days from the paired UniProt release and from the paired GO release to the GOA date, parity covariates (invariant 24); the sha256 of its secondary-accession and protein-existence tables, null when its merges are unknown; the photo's rows and the distinct keys they make at the snapshot; and the loaded cut photo a snapshot of kind photo is, null for every other kind. obo_sha256 and cut_photo_id were columns of older tables too, which the model had not recorded"
     names:
     - 'knowledge_presence_snapshot'
     - 'set_id'
@@ -9973,7 +9976,7 @@ concepts:
     - 'known'
     - 'unknown'
     - 'reproduced'
-  - where: "PROTEA #1473, the secondary-accession pass of a photo (decision 5), accepted under the same rule: the module that reads the paired UniProt release's flat file inside its Swiss-Prot archive (its AC and PE lines) before the archive is deleted, never today's UniProt; the pass of a cut photo's build that runs it (python -m protea.core.cut_photo.build secondaries, with its flag naming the archive); its tables, a (secondary, primary) pair per line, sorted, and each entry's primary accession with the level of its PE line, with their columns beside accession, which the model records; its record, whose keys beside entries, pairs and outputs, which the model records, are the merge identity, the flat file read, the source archive, the count of secondary accessions, of those that two entries list and of those also primary, and the entries per existence level; the merge identity's values, the flat file read, the fallback when the archive holds none (decision 5 (b): merges read from accession strings alone and counted as unknown, no table written), and not_read, a photo whose pass did not run; and the key of a cut photo's manifest that names it"
+  - where: "PROTEA #1473, the secondary-accession pass of a photo (decision 5), accepted under the same rule: the module that reads the paired UniProt release's flat file inside its Swiss-Prot archive (its AC and PE lines) before the archive is deleted, never today's UniProt; the pass of a cut photo's build that runs it (python -m protea.core.cut_photo.build secondaries, with its flag naming the archive); its tables, a (secondary, primary) pair per line, sorted, and each entry's primary accession with the level of its PE line, with their columns beside accession, which the model records; its record, whose keys beside entries, pairs and outputs, which the model records, are the sha256 of the archive the pass read (a key of the photo's other pass records too), the merge identity, the flat file read, the source archive, the count of secondary accessions, of those that two entries list and of those also primary, and the entries per existence level; the merge identity's values, the flat file read, the fallback when the archive holds none (decision 5 (b): merges read from accession strings alone and counted as unknown, no table written), and not_read, a photo whose pass did not run; and the key of a cut photo's manifest that names it"
     names:
     - 'protea.core.cut_photo.secondaries'
     - 'secondaries'
@@ -9984,6 +9987,7 @@ concepts:
     - 'secondary'
     - 'primary'
     - 'existence'
+    - 'archive_sha256'
     - 'merge_identity'
     - 'flat_file'
     - 'source_file'
