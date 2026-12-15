@@ -11,7 +11,7 @@ everywhere.
 
 ## Status
 
-Version 0.2.33, under review.
+Version 0.2.34, under review.
 
 - Version 0 imported the 35 concept candidates found while mapping the project for its closure
   (2026-11-20), as they were found and written in English. Their canonical names are not chosen
@@ -709,6 +709,43 @@ Version 0.2.33, under review.
   on GO term frequency and on own annotations (rungs 0 and 1), `fantasia_literal_against_ours` on the
   nearest neighbour, and `<model label>_whiten_against_raw`, a model's whitened reading against its
   raw one, on the recipe across language models (rung 6b).
+- Version 0.2.34 adds the concepts of the knowledge-state data model, which the author accepted on
+  2026-12-14, with the names PROTEA's first train for it stores, accepted in bulk under the same rule.
+  Nine cards: the knowledge presence store (`knowledge_presence_store`: every annotation key ever seen
+  in the snapshots of an instance up to its mark, with one presence bit per snapshot, built on a
+  cluster as a file stage named by its manifest's sha256 and declared on the platform as a set,
+  ADR-D74), the knowledge snapshot (`knowledge_snapshot`), the lookback lattice (`lookback_lattice`),
+  the release series (`release_series`), the observation mask (`observation_mask`), the knowledge event
+  (`knowledge_event`), the removal cause (`removal_cause`), the evidence action (`evidence_action`) and
+  the transition horizon (`transition_horizon`). PROTEA #1473, the series wrapper: the release lists
+  under `deploy/cluster/release_lists/`, their columns and roles (`lattice`, `series`,
+  `back_extension`, `loaded_photo`), the jobs `cut_photo_truth_series.sh` and
+  `fetch_release_series.sh` with their arguments, environment and success lines, the snapshot manifest
+  `snapshot.json`, and a snapshot's secondary-accession pass (`secondaries.tsv`,
+  `protein_existence.tsv`, `secondaries.json`, the merge identity and its fallback
+  `accession_chains_only`). PROTEA #1474, the store: the package `protea.core.knowledge_presence` and
+  its modules; the cluster stage `knowledge_presence.sh` and its success line
+  `KNOWLEDGE_PRESENCE_BUILT`; the folder `knowledge-presence/<mark>/<manifest sha256>/` and its files
+  (`keys.parquet` with its presence words `presence_low` and `presence_high`, `members.parquet`,
+  `snapshots.parquet`, `support.parquet`, `reference_fanout.parquet`) and their columns; the
+  manifest's keys and the reasons it refuses a store; and the vocabulary of the events: `gain`,
+  `censored`, `flicker`, `recoded`, `evidence_upgrade` and `evidence_downgrade`, the origins of a gain
+  (`merged_in`, `new_assertion`, `group_upgrade`, `negation_lifted`, `group_downgrade`, `unexplained`,
+  and `graph_only` in the window frame) and its kinds (`first_appearance`, `reassertion`), the causes
+  of a loss (`protein_left`, `protein_merged`, `sequence_changed`, `negation`, `group_change`,
+  `retraction`, with the flag `left_membership`), the action's fields and the horizon's, with its
+  bands (`hole`, `within_half_a_year`, `within_two_years`, `beyond_two_years`). PROTEA #1475, the
+  store as a declared set: the tables `knowledge_presence_set` and `knowledge_presence_snapshot`, their
+  columns and checks, the key rule, and the loader `load_knowledge_presence` with its payload field,
+  job events and result key. PROTEA #1476, its consumers: the world model export's form `presence`
+  (payload fields `form`, `presence`, `knowledge_presence_set_id` and `transition_panel_share`; files
+  `direct_rows.parquet`, `states_by_group.parquet`, `history.parquet` and `transitions.parquet`; the
+  column `held_at_cut`; manifest and calibration keys; the cluster argument `PAST`), and the two
+  readings before any fit, `check_presence_against_window_truth` and `measure_knowledge_transitions`,
+  with their files, causes, buckets, populations and blocks. The knowledge transition is re-pointed to
+  ADR-D74, which adopts ADR-D56's principles and supersedes its tables for the world model; the file
+  stage names the two new stages; and the rebuilt past of a cut, the export's default form `dates`, is
+  marked for retirement at the cleanup.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
