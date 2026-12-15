@@ -338,6 +338,14 @@ protein_function_prediction:evaluation_window a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:evidence_action a skos:Concept ;
+    skos:definition "The evidence of the new key behind a gain whose origin is a new assertion: its evidence group, its evidence code, its assigner after the alias table and, for an IEA row, its electronic kind. It is a fact of the later snapshot, known there and never an input at the earlier one."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "evidence action"@en,
+        "acción de evidencia"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:evidence_channel a skos:Concept ;
     skos:definition "The declared class of the evidence of a GOA row in a cut (ADR-D59). Read on a donated annotation, it is the transfer channel the literature ladder names in its donor policy."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -394,12 +402,14 @@ protein_function_prediction:feature_coverage_parity_rule a skos:Concept ;
     protein_function_prediction_schema:top_category "method" .
 
 protein_function_prediction:file_stage a skos:Concept ;
-    skos:definition "A step of the platform that runs away from the server, on files only and with no database: it checks the digests of what it reads, records the digests of what it writes, and prints its success line only when every step succeeded. Every cluster job runs one: the measure and the build of a cut photo, the homology table of a cut, its self scores and the homology diagnostics of the toy windows, the banks, and the training and the vectors of the segment encoder, with the UniRef50 sample it is pretrained on."@en ;
+    skos:definition "A step of the platform that runs away from the server, on files only and with no database: it checks the digests of what it reads, records the digests of what it writes, and prints its success line only when every step succeeded. Every cluster job runs one: the measure and the build of a cut photo, the homology table of a cut, its self scores and the homology diagnostics of the toy windows, the banks, and the training and the vectors of the segment encoder, with the UniRef50 sample it is pretrained on; and, from version 0.2.34, the truth-only photos of a release series and the knowledge presence store built from them, a file stage named by its manifest's sha256 (knowledge-presence)."@en ;
     skos:example "cut_photo_build.sh: the build of a cut photo",
+        "cut_photo_truth_series.sh: the truth-only photos of a release list, each with its snapshot manifest",
         "embedding_bank.sh and lexicon_bank.sh: the banks",
         "homology_build.sh: the homology table of a cut",
         "homology_diagnostics.sh: the homology diagnostics of the toy windows",
         "homology_self_scores.sh: the self scores of the homology vote",
+        "knowledge_presence.sh: the knowledge presence store of a mark",
         "own_encoder_bank.sh: the segment encoder" ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "file stage"@en,
@@ -544,8 +554,33 @@ protein_function_prediction:knowledge_cut a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "data" .
 
+protein_function_prediction:knowledge_event a skos:Concept ;
+    skos:definition "What one (protein, evidence group, GO term) triple does between two snapshots of a knowledge presence store, read on the cut axis (every snapshot under the opening cut's release of the Gene Ontology) or in the window frame (each end under its own): a gain, absent at the earlier snapshot and present in the later target state, with one origin and its kind (a first appearance or a reassertion, with the number of earlier snapshots that observed it); a loss, with one cause; a flicker; a recoding; an evidence upgrade or downgrade; or a censoring. Every event is known at the later snapshot and carries the knowledge category of its protein at the earlier one."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "knowledge event"@en,
+        "evento de conocimiento"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:knowledge_presence_store a skos:Concept ;
+    skos:definition "Every annotation key ever seen in the snapshots of an instance up to its mark (accession, GO id as written, evidence code, NOT, assigner after a declared alias table, electronic kind of an IEA row), with one presence bit per snapshot, the members of every snapshot as runs and the snapshots themselves; built on a cluster from truth photos as a file stage named by its manifest's sha256, and declared on the platform as a set (ADR-D74). Presence in the GAF is the truth it holds: what a snapshot holds about a protein is the set of keys its photo holds, so every state, event and history read from it is read from presence bits, never from annotation dates. ADR-D74 adopts ADR-D56's principles and supersedes its tables for the world model."@en ;
+    skos:example "knowledge-presence/211/<manifest sha256>/: a store of mark 211, the fitting instance's" ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "knowledge presence store"@en,
+        "almacén de presencia del conocimiento"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:knowledge_snapshot a skos:Concept ;
+    skos:definition "One GOA release a knowledge presence store holds: one of the loaded photos, a point of the lookback lattice or a release of the series, with its GOA date, its GAF, photo, obo file and UniProt archive by sha256 and the days from its paired GO and UniProt releases to its GOA date; it is read with the secondary accessions and protein existence levels of its paired UniProt release when the series wrapper wrote them. An intermediate snapshot is a row of its store's set, with no annotation row and no ontology snapshot loaded (decision 8)."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "knowledge snapshot"@en,
+        "instantánea del conocimiento"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:knowledge_transition a skos:Concept ;
-    skos:definition "The change of the annotations of a protein between two releases (ADR-D56)."@en ;
+    skos:definition "The change of the annotations of a protein between two snapshots of a knowledge presence store, read from presence bits as knowledge events per protein, evidence group and GO term, each with its horizon (ADR-D74, which adopts ADR-D56's principles and supersedes its tables for the world model). ADR-D56 and its transitions dataset are deferred until the cleanup. Version 0.2.34 re-points the card to that record; it named the change between two releases, by ADR-D56, before."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
     skos:prefLabel "knowledge transition"@en,
         "transición de conocimiento"@es ;
@@ -582,6 +617,14 @@ protein_function_prediction:literature_ladder a skos:Concept ;
         "escalera de la literatura"@es ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "activity" .
+
+protein_function_prediction:lookback_lattice a skos:Concept ;
+    skos:definition "The three snapshots a snapshot reads its history from: the GOA releases nearest to 1,096, 730 and 365 days before it among the releases strictly before it (the earlier of two equally near). The distances the fitting instance's four opening cuts show are declared as bands, so that a store built to an earlier mark reads the same bands as the instance's store; a training snapshot reads lattice history only when each of its three distances falls inside its band, and is otherwise masked, with its flag."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "lookback lattice"@en,
+        "retícula retrospectiva"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:mark_release a skos:Concept ;
     skos:definition "The last GOA release the universe may read, 227."@en ;
@@ -677,6 +720,14 @@ protein_function_prediction:nested_selection a skos:Concept ;
     protein_function_prediction_schema:external_match "Nested cross-validation" ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
+
+protein_function_prediction:observation_mask a skos:Concept ;
+    skos:definition "Whether a snapshot observes a (protein, evidence group) pair, so that an absence there can be read as a fact: the truth and curated groups are observed for every accession at every snapshot (an accession holding such a row is a member, so a non-member holds none), every other group only for the snapshot's members under the truth-only member rule (in Swiss-Prot, or holding a truth or curated row), the same rule at every snapshot whatever the kind of its photo. A pair unobserved at one end of a transition is censored, neither gained nor lost."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "observation mask"@en,
+        "máscara de observación"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:ontology_snapshot a skos:Concept ;
     skos:definition "A loaded GO release: its GO terms and the relations between them, as the release published them."@en ;
@@ -858,6 +909,22 @@ protein_function_prediction:regime_calibration a skos:Concept ;
     protein_function_prediction_schema:method_family "embedding-reranker" ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
+
+protein_function_prediction:release_series a skos:Concept ;
+    skos:definition "The GOA releases of an instance between its first lattice point and its mark, each built on a cluster as a truth-only photo (a loaded photo runs only its secondary-accession pass) from its GAF, its paired Swiss-Prot archive (the latest UniProt release published at or before its GOA date, decision 25) and the go-basic.obo of its paired GO release, with the paired release's secondary accessions, and closed by a snapshot manifest; the releases before the lattice (the back extension) are appended to the same stream. A login node streams the sources in order under a quota preflight, and a raw GAF is deleted only once its snapshot manifest verifies it."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "release series"@en,
+        "serie de versiones publicadas"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
+protein_function_prediction:removal_cause a skos:Concept ;
+    skos:definition "Why a GO term a protein held at the earlier snapshot is absent from its state at the later one, both ends observed: the first that matches of the protein leaving Swiss-Prot (an entry absent from the paired release at the later end, with no secondary accession there), the protein merged into another, its sequence changed, a negation, a change of evidence group with every supporting key still present, and otherwise a retraction. A protein outside Swiss-Prot that stops being a member leaves its photo with all its rows, so its losses are retractions flagged as left by membership."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "removal cause"@en,
+        "causa de una retirada"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:reranker_over_sources a skos:Concept ;
     skos:definition "Rung 11a, the first of the ladder's two learned combiners: gradient-boosted trees that rank each candidate (protein, GO term) from features over the stored sources' readings, fitted nested on the fitting windows. It belongs to the embedding-reranker family."@en ;
@@ -1175,6 +1242,14 @@ protein_function_prediction:top_hit_identity a skos:Concept ;
     protein_function_prediction_schema:status "accepted" ;
     protein_function_prediction_schema:top_category "method" .
 
+protein_function_prediction:transition_horizon a skos:Concept ;
+    skos:definition "How far apart the two snapshots of a transition are: in days between their GOA dates, in atomic steps of the store (consecutive snapshots), and as a band after the spans of a hole (0 days), a series step, a pair of photos and a fitting or confirmation window: a hole, within half a year, within two years, or beyond two years."@en ;
+    skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
+    skos:prefLabel "transition horizon"@en,
+        "horizonte de una transición"@es ;
+    protein_function_prediction_schema:status "accepted" ;
+    protein_function_prediction_schema:top_category "data" .
+
 protein_function_prediction:transport_diagnostic a skos:Concept ;
     skos:definition "A threshold declared on raw scores on the fitting windows and read on another window: it shows how a raw scale travels from window to window, and decides nothing."@en ;
     skos:inScheme protein_function_prediction:protein_function_prediction_semantic_model ;
@@ -1300,7 +1375,7 @@ protein_function_prediction:world_source a skos:Concept ;
     protein_function_prediction_schema:top_category "data" .
 
 protein_function_prediction:protein_function_prediction_semantic_model a skos:ConceptScheme ;
-    dcterms:hasVersion "0.2.33" ;
+    dcterms:hasVersion "0.2.34" ;
     dcterms:title "Semantic model of protein function prediction"@en ;
     skos:hasTopConcept protein_function_prediction:adoption_rule,
         protein_function_prediction:annotation_set,
@@ -1334,6 +1409,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:embedding_bank,
         protein_function_prediction:embedding_configuration,
         protein_function_prediction:evaluation_window,
+        protein_function_prediction:evidence_action,
         protein_function_prediction:evidence_channel,
         protein_function_prediction:evidence_tokens,
         protein_function_prediction:experimental_evidence_codes,
@@ -1352,10 +1428,14 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:information_accretion_table,
         protein_function_prediction:knowledge_category,
         protein_function_prediction:knowledge_cut,
+        protein_function_prediction:knowledge_event,
+        protein_function_prediction:knowledge_presence_store,
+        protein_function_prediction:knowledge_snapshot,
         protein_function_prediction:knowledge_transition,
         protein_function_prediction:lexicon_bank,
         protein_function_prediction:literal_variant,
         protein_function_prediction:literature_ladder,
+        protein_function_prediction:lookback_lattice,
         protein_function_prediction:mark_release,
         protein_function_prediction:method,
         protein_function_prediction:method_family,
@@ -1365,6 +1445,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:nearest_neighbour,
         protein_function_prediction:neighbourhood_vote,
         protein_function_prediction:nested_selection,
+        protein_function_prediction:observation_mask,
         protein_function_prediction:ontology_snapshot,
         protein_function_prediction:operating_point_reading,
         protein_function_prediction:out_of_fold_artifact,
@@ -1380,6 +1461,8 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:recipe_across_language_models,
         protein_function_prediction:recipe_channels,
         protein_function_prediction:regime_calibration,
+        protein_function_prediction:release_series,
+        protein_function_prediction:removal_cause,
         protein_function_prediction:reranker_over_sources,
         protein_function_prediction:residue_vocabulary,
         protein_function_prediction:residue_word_fingerprint,
@@ -1407,6 +1490,7 @@ protein_function_prediction:protein_function_prediction_semantic_model a skos:Co
         protein_function_prediction:term_frequency,
         protein_function_prediction:theme,
         protein_function_prediction:top_hit_identity,
+        protein_function_prediction:transition_horizon,
         protein_function_prediction:transport_diagnostic,
         protein_function_prediction:universe_of_a_cut,
         protein_function_prediction:weighted_cosine_fusion,
