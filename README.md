@@ -737,7 +737,7 @@ Version 0.2.34, under review.
   bands (`hole`, `within_half_a_year`, `within_two_years`, `beyond_two_years`). PROTEA #1475, the
   store as a declared set: the tables `knowledge_presence_set` and `knowledge_presence_snapshot`, their
   columns and checks, the key rule, and the loader `load_knowledge_presence` with its payload field,
-  job events and result key. PROTEA #1476, its consumers: the world model export's form `presence`
+  job events and result keys. PROTEA #1476, its consumers: the world model export's form `presence`
   (payload fields `form`, `presence`, `knowledge_presence_set_id` and `transition_panel_share`; files
   `direct_rows.parquet`, `states_by_group.parquet`, `history.parquet` and `transitions.parquet`; the
   column `held_at_cut`; manifest and calibration keys; the cluster argument `PAST`), and the two
@@ -745,7 +745,8 @@ Version 0.2.34, under review.
   with their files, causes, buckets, populations and blocks. The knowledge transition is re-pointed to
   ADR-D74, which adopts ADR-D56's principles and supersedes its tables for the world model; the file
   stage names the two new stages; and the rebuilt past of a cut, the export's default form `dates`, is
-  marked for retirement at the cleanup.
+  marked for retirement at the cleanup, with the names PROTEA #1472 gave it: the rule
+  `earliest_annotation_dates`, its module and the calibration record's block `dating`.
 - Components and relations are defined in the schema and not filled yet.
 
 ## What is here
